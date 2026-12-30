@@ -221,6 +221,27 @@ h2,h1{margin:0;font-weight:800;font-size:var(--L);line-height:1.1;letter-spacing
 .ph h3{margin:0;font:800 var(--pf)/1.15 Jakarta,"Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:-.03em;text-wrap:balance}
 .ph button{flex:none;width:44px;height:44px;padding:9px;border:3px solid var(--brown);border-radius:.6em;background:#fff;color:var(--brown);cursor:pointer}
 .ph button:hover{background:var(--apricot)}
+/* she sees every step */
+.again{position:absolute;inset:0;overflow:hidden;visibility:hidden;background:#fee6d1;color:var(--brown)}
+.two6{position:absolute;display:flex;gap:var(--g6);padding:var(--g6);background:#6b4035;border:3px solid var(--brown);border-radius:12px;box-shadow:6px 7px 0 rgb(78 44 35/.15)}
+.phone .two6{flex-direction:column}.phone .two6 .try{left:50%;margin:0;padding:.25em .7em .3em .5em}
+.two6 .win{flex:none}
+.in6{position:absolute;left:0;top:0;width:2483px;height:957px;transform-origin:0 0}.in6 img{position:absolute;left:0;top:0;max-width:none}.in6.hrin>img{left:-1036px}
+.trays button{position:absolute;top:500px;width:140px;height:240px;padding:0;border:0;background:none;color:var(--brown);cursor:pointer}
+.trays b,.trays svg{position:absolute;left:104px;bottom:calc(68px - var(--t6)/2);width:var(--t6);height:var(--t6);margin-left:calc(var(--t6)/-2)}
+.trays b{display:grid;place-items:center;border:4px solid var(--brown);border-radius:26%;background:#fff;font:800 calc(var(--t6)*.64)/1 Jakarta,"Plus Jakarta Sans",system-ui,sans-serif}
+.trays svg{scale:1.22;opacity:0}.trays .ok svg{opacity:1}.trays .ok b{opacity:0}
+.trays .on svg use{color:#fff}.trays .on svg{filter:drop-shadow(0 0 0 3px #fff)}
+.trays button:hover svg,.trays button:hover b{translate:0 -5px}
+.two6 .try{left:50%;top:auto;bottom:var(--b6);translate:-50% 0;margin:0;font-size:var(--S);pointer-events:none}
+.tell{position:absolute;border:3px solid var(--brown);border-radius:.7em;background:#fff;font-size:var(--e6);line-height:1.25;transform-origin:var(--px) 115%;box-shadow:5px 6px 0 rgb(78 44 35/.17)}
+.tell::before,.tell::after{content:"";position:absolute;left:var(--px);top:100%;border:solid transparent;border-width:13px 11px 0;translate:-50% 0}
+.tell::before{border-top-color:var(--brown);border-width:17px 14px 0}.tell::after{border-top-color:#fff;margin-top:-1px}
+.tell header{display:flex;align-items:center;gap:.4em;padding:.28em .7em .32em;border-bottom:3px solid var(--brown);border-radius:.5em .5em 0 0;background:var(--apricot);font-weight:800;font-size:.86em}
+.tell header svg{width:1.2em;height:1.2em}
+.tell>div{display:flex;align-items:center;gap:.55em;padding:.5em .7em .6em}
+.tell>div svg{width:1.9em;height:1.9em;flex:none}
+.tell p{margin:0}.tell small{display:block;font-size:.86em;font-weight:500}.tell p b{display:block;font-weight:800;text-wrap:balance}
 .four{position:absolute;display:grid;gap:var(--fg);padding:var(--fg);background:#6b4035;border:3px solid var(--brown);border-radius:12px;box-shadow:6px 7px 0 rgb(78 44 35/.15)}
 .cell>b{display:block;padding-top:calc(var(--fg)*.7);height:calc(var(--fl) + var(--fg)*.2);font:800 calc(var(--fl)*.62)/1.3 Jakarta,"Plus Jakarta Sans",system-ui,sans-serif;color:#fff;text-align:center;white-space:nowrap}
 .win{position:relative;overflow:hidden;height:var(--fh);outline:3px solid var(--brown);background:#fff}
@@ -613,6 +634,11 @@ button:focus-visible{outline:3px solid var(--peach);outline-offset:2px;border-ra
     <ul class="people" id="people"><li><button><i style="background-image:url(img/face0.webp)"></i><span><b>Colleague</b><small style="font-size:1em">Not her boss</small></span></button></li><li><button><i style="background-image:url(img/face1.webp)"></i><span><b>Her boss</b><small style="font-size:1em">Decides first</small></span></button></li><li><button><i style="background-image:url(img/face2.webp)"></i><span><b>Her boss’s boss</b><small style="font-size:1em">Decides second</small></span></button></li></ul>
     <p class="try off" id="try4"><svg viewBox="0 0 44 50" aria-hidden="true"><use href="#point"/></svg>Try it: choose who sits here</p>
   </div>
+  <div class="again" id="again"><div class="two6" id="two6">
+    <div class="win" id="her6"><div class="in6"><img src="img/again.webp" alt="Loanna sits at her desk with a cup of tea. The door beside her is closed."></div></div>
+    <div class="win" id="hr6"><div class="in6 hrin"><img src="img/again.webp" alt="In the next room, the HR man reads a paper beside seven trays."><div class="trays" id="trays"><button type="button" style="left:12px" aria-label="Step 1: HR checked the papers"><b>1</b><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-ok"/></svg></button><button type="button" style="left:152px" aria-label="Step 2: HR reviewed the loan"><b>2</b><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-ok"/></svg></button><button type="button" style="left:292px" aria-label="Step 3: The house was valued"><b>3</b><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-ok"/></svg></button><button type="button" style="left:432px" aria-label="Step 4: The house papers are valid"><b>4</b><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-ok"/></svg></button><button type="button" style="left:572px" aria-label="Step 5: The loan committee agreed"><b>5</b><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-ok"/></svg></button><button type="button" style="left:712px" aria-label="Step 6: The signing day is set"><b>6</b><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-ok"/></svg></button><button type="button" style="left:852px" aria-label="Step 7: Signed, and the money is paid"><b>7</b><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-ok"/></svg></button></div><span class="f5" id="f6"><img src="img/folder5.webp" alt=""><img src="img/folder5-up.webp" alt=""></span></div><p class="try off" id="try6"><svg viewBox="0 0 44 50" aria-hidden="true"><use href="#point"/></svg>Try it: pick a tray</p></div>
+    <div class="tell" id="tell" role="status"><header><svg viewBox="0 0 40 38" aria-hidden="true"><path d="M4 19L20 5l16 14M9 16v18h22V16M17 34V24h6v10" fill="none" stroke="#4E2C23" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Loan Portal</header><div><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-ok"/></svg><p><small id="tellN"></small><b id="tellT"></b></p></div></div></div>
+  </div>
   <div class="out" id="out">
     <div class="sun" id="sun"></div><svg class="land" id="land" aria-hidden="true"></svg>
     <svg class="house" id="house" viewBox="0 0 520 480" aria-hidden="true" stroke="#4E2C23" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
@@ -660,7 +686,7 @@ button:focus-visible{outline:3px solid var(--peach);outline-offset:2px;border-ra
     <div class="b"><h2>But only her two bosses can say yes.</h2><p>Every yes keeps a name, a date and a note.</p></div>
     <div class="b"><h2>So HR never types it again.</h2><p>The form arrives complete, with both yeses.</p></div>
     <div class="b"><h2>But what if someone asks next year?</h2><p>No more searching. Her whole loan is one row, from start to finish.</p></div>
-    <div class="b"><h2>So she knows where her loan is.</h2><p>One page shows every finished step. No more asking around.</p></div>
+    <div class="b"><h2>So she knows where her loan is.</h2><p>The door is still closed. But her screen tells her every step.</p></div>
     <div class="b"><h2>Both bosses said yes. She never left her chair.</h2><p>Some papers still need a real signature. But nobody walks a form from door to door.</p></div>
     <div class="b"><h2>But Loanna is not the only one.</h2><p>These are real numbers from the real portal.</p></div>
     <div class="b"><h2>Now they all see the same loan.</h2><p>Nobody carries it. Nobody has to ask where it is.</p></div>
@@ -695,10 +721,10 @@ const pop=(t,a,b)=>{t=clamp((t-a)/(b-a));return t<=0?0:1+2.2*Math.pow(t-1,3)+1.2
 
 // The whole story is one film. Each scene plays its own piece of it and then waits.
 // LONG says how many seconds each scene takes. ENDS are the moments where they stop.
-const LONG=[2.2,2.4,2.6,4.9,3,3.5,5.2,5,4.3,5.5,3.5,4.4,4.1,3,4.6,4.2];
+const LONG=[2.2,2.4,2.6,4.9,3,3.5,5.2,5,4.3,5.5,3.5,4.4,4.8,3,4.6,4.2];
 const ENDS=LONG.map((_,i)=>+LONG.slice(0,i+1).reduce((a,b)=>a+b).toFixed(2)),from=i=>i?ENDS[i-1]:0;
 // Most pictures were drawn on an older clock. This gives, for each scene, the time on that clock.
-const CLOCK=[u=>0,u=>Math.max(0,u-.7),u=>1.6+u,u=>3.9+u*6.1/4.9,u=>10+u,u=>13+u*1.8/3.5,u=>14.8+u*5.7/5.2,u=>20.5+Math.min(u,1),u=>21.5+u*3.1/4.3,u=>24.6+u,u=>30.1+u,u=>33.6,u=>33.6+u,u=>37.7+Math.min(u,2.6),u=>40.3,u=>40.8+u];
+const CLOCK=[u=>0,u=>Math.max(0,u-.7),u=>1.6+u,u=>3.9+u*6.1/4.9,u=>10+u,u=>13+u*1.8/3.5,u=>14.8+u*5.7/5.2,u=>20.5+Math.min(u,1),u=>21.5+u*3.1/4.3,u=>24.6+u,u=>30.1+u,u=>33.6,u=>33.6+Math.min(u,4.1),u=>37.7+Math.min(u,2.6),u=>40.3,u=>40.8+u];
 let S=0,U=0;            // the scene, and the seconds inside it
 
 // Each pose: the point between the feet, inside its own picture. All poses are about 1000 units tall.
@@ -787,7 +813,7 @@ function film(t){
   const l=ease(t,14.85,15.9); $('bright').style.clipPath=`inset(0 ${100-100*l}% 0 0)`; $('bright').style.visibility=l>0?'visible':'hidden';
   stage.classList.toggle('lightup',l>.6);stage.classList.toggle('atcover',S===0||(S===1&&U<.45));
   if(l>0)drawBright(t);
-  drawRoom(t);drawData();drawOut(t);drawBack(t);drawCover();drawDark();
+  drawRoom(t);drawData();drawSteps();drawOut(t);drawBack(t);drawCover();drawDark();
 }
 
 // ---------- Part 2: the same hallway, now bright ----------
@@ -871,7 +897,7 @@ function drawBright(t){
   const o=hr?pop(t,32.2,32.6):0,O=phone?1.02:Math.min(.94,(678-(58-desk.oy)/desk.s)/176); show($('got'),clamp(o),phone?2700-320*O:2534-160*O,phone?632-176*O:502,O*Math.max(o,.01)); $('got').style.transformOrigin='50% 100%';
   [...$('got').querySelectorAll('.ln')].forEach((e,i)=>e.style.opacity=ease(t,32.6+i*.08,32.75+i*.08));
   // a page turns, and we are back at Loanna's desk
-  const w=clamp((t-33.65)/.95); $('page').style.visibility=w>0&&w<1?'visible':'hidden'; $('page').style.transform=`translateX(${w<.5?-101*(1-ease(w,0,.46)):101*ease(w,.54,1)}%)`;
+  const w=0; $('page').style.visibility=w>0&&w<1?'visible':'hidden'; $('page').style.transform=`translateX(${w<.5?-101*(1-ease(w,0,.46)):101*ease(w,.54,1)}%)`;
 }
 // The old walk from scene 3, but only as a pale memory. Her folder passes over it and goes to the door alone.
 const WALK=[[300,1470],[650,1404],[945,1350]],pale=[...$('mach').children];
@@ -1008,6 +1034,21 @@ function placeCover(edge){
   SHEETS.forEach((e,i)=>{at(e,{left:tip-wide-[.2,.62,1.12][i]*k,top:foot-[.05,.17,.03][i]*k,width:.17*k,height:.1275*k});e.style.display=phone?'none':''});
   if(phone)at(go,{left:x,top:foot+(H-foot-go.offsetHeight)*.45});else at(go,{left:x,top:end+Math.max(8,Math.min(H*.035,(base-.075*k-end-go.offsetHeight)*.45))});
 }
+// her folder goes on from step 3, where it stopped in scene 5. Her laptop tells her every step
+const STEPS=["HR checked the papers", "HR reviewed the loan", "The house was valued", "The house papers are valid", "The loan committee agreed", "The signing day is set", "Signed, and the money is paid"],trays=[...$('trays').children],HOPS=[1.5,2.3,3.1,3.9];
+let look=null;
+function drawSteps(){
+  const on=S===12||(S===13&&U<1.1),e=$('again');wipeIn(e,on?(S===12?ease(U,0,.8):1):0);if(!on)return;
+  let pos=2,hop=0;if(S===12&&look===null)HOPS.forEach(a=>{const v=ease(U,a,a+.4);pos+=v;hop+=Math.sin(Math.PI*v)});else if(look!==null){pos=look.at;hop=look.hop}else pos=6;
+  const all=S>12||look!==null||pos>=5.98,step=look!==null?look.to:Math.floor(pos+.02),[a,b]=$('f6').children,air=hop>.02;
+  a.style.opacity=air?0:1;b.style.opacity=air?1:0;$('f6').style.transform=`translate(${299+140*(pos-2)}px,${406-hop*120}px)`;
+  trays.forEach((e,i)=>{e.classList.toggle('ok',all||i<=step)});
+  const n=`Step ${step+1} of 7`;if($('tellN').textContent!==n){$('tellN').textContent=n;$('tellT').textContent=STEPS[step]}
+  const p=S===12?pop(U,.85,1.25):1,k=S===12&&look===null?HOPS.reduce((m,a)=>m+.07*Math.sin(Math.PI*clamp((U-a-.38)/.28)),1):1;$('tell').style.transform=`scale(${Math.max(p*k,.001)})`;
+}
+trays.forEach((e,i)=>e.addEventListener('click',()=>{
+  if(playing||here!==12)return;$('try6').classList.add('off');const from=look?look.at:6,me=look={at:from,to:i,hop:0},t0=performance.now(),d=still?0:420;
+  const f=n=>{if(look!==me||here!==12)return;const v=d?clamp((n-t0)/d):1;me.at=mix(from,i,ease(v,0,1));me.hop=from===i?0:Math.sin(Math.PI*v);drawSteps();if(v<1)requestAnimationFrame(f)};d?requestAnimationFrame(f):f(t0)}));
 const four={at:[[0,0],[0,0],[0,0],[0,0]],z:60,on:[...document.querySelectorAll('.in4 svg')]};
 function drawBack(t){
   const l=ease(t,40.85,41.7),e=$('back'); e.style.visibility=l>0?'visible':'hidden'; if(!l)return;
@@ -1071,6 +1112,15 @@ function placeMore(){
    const up=fh/z>=640?862-fh/z:phone?clamp(862-fh/z,0,212):862-fh/z;
    set(f,'--fg',g);set(f,'--fl',fl);set(f,'--fh',fh);f.style.gridTemplateColumns=`repeat(${cols},${cw}px)`;f.style.left=(phone?(W-f.offsetWidth)/2:edge)+'px';f.style.top=top+Math.max(0,(room-f.offsetHeight)/2)+'px';
    f.querySelectorAll('.in4').forEach((e,i)=>{e.style.transform=`translate(${-off*z}px,${-up*z}px) scale(${z})`;const c=e.parentNode;four.at[i]=[c.offsetLeft+c.parentNode.offsetLeft*(c.offsetParent===f?0:1)+(MID[i][0]-off)*z,c.offsetTop+(c.offsetParent===f?0:c.parentNode.offsetTop)+(MID[i][1]-up)*z]});four.z=135*z}
+  // scene 12: the two rooms of scene 5, now in the light
+  {words[12].style.width=phone?'':W-2*edge+'px';
+   const e=$('two6'),g=phone?6:clamp(W*.006,6,11),wide=(phone?W-32:W-2*edge)-6,top=head(12)+(phone?12:clamp(H*.03,10,26)),end=H-(phone?74:H<480?44:clamp(H*.075,46,62)),free=end-top-6;set(e,'--g6',g);
+   const win=(box,x,w,h,z,cut)=>{box.style.width=w+'px';box.style.height=h+'px';const k=957-h/z;box.firstElementChild.style.transform=`translate(${-x*z}px,${-k*cut*z}px) scale(${z})`;return k*cut};
+   let z,cut,z2;
+   if(phone){e.firstElementChild.style.marginRight='';z=(wide-2*g)/1036;z2=(wide-2*g)/1447;const f=free-3*g,h2=clamp(f*.44,Math.min(620*z2,f*.44),957*z2),h1=Math.min(f-h2,957*z);cut=win($('her6'),0,wide-2*g,h1,z,.3);win($('hr6'),0,wide-2*g,h2,z2,1);e.style.top=top+Math.max(0,(f-h1-h2)/2)+'px'}
+   else{const wall=W*.009;e.firstElementChild.style.marginRight=wall+'px';z=z2=Math.min((wide-3*g-wall)/2483,(free-2*g)/860);const h=Math.min(free-2*g,957*z);cut=win($('her6'),0,1036*z,h,z,.62);win($('hr6'),0,1447*z,h,z,.62);e.style.top=top+Math.max(0,(free-e.offsetHeight)/2)+'px'}
+   e.style.left=(phone?(W-e.offsetWidth)/2:edge)+'px';set($('hr6'),'--t6',Math.max(58,22/z2));set(e,'--b6',phone?5:Math.max(8,70*z2-10));
+   const q=$('tell'),b=$('her6'),f=clamp(z*30,12.5,20);set(e,'--e6',f);const w=Math.min(Math.max(455*z,f*13.2),b.offsetWidth-330*z-8),l=Math.min(345*z,b.offsetWidth-w-8);q.style.width=w+'px';q.style.left=b.offsetLeft+l+'px';q.style.top=Math.max(b.offsetTop+6,b.offsetTop+(392-cut)*z-q.offsetHeight-14)+'px';set(q,'--px',528*z-l)}
   // how it is built
   const b=$('plan');set(b,'--bx',phone?16:edge);set(b,'--bg',phone?0:W*.014);set(b,'--mb',phone?18:clamp(H*.045,10,44));set(b,'--pt',phone?20:Math.max(12,H*.055));set(b,'--pf',phone?clamp(H*.032,20,34):clamp(Math.min(W*.031,H*.062),22,60));const bt=$('ph').offsetTop+$('ph').offsetHeight;
   const flat=!phone&&H<480;b.classList.toggle('flat',flat);
@@ -1157,7 +1207,7 @@ function open(on){
 $('shut').addEventListener('click',()=>{open(false);$('how').focus()});$('shadeout').addEventListener('click',()=>open(false));
 function placeHow(){
   if(!(here in HOW))return; const h=$('how'); if(phone){h.style.left='16px';h.style.top='auto';h.style.bottom='21px'}
-  else{h.style.left=(here===10?parseFloat(words[10].style.marginLeft)+W*.54:Math.max(24,W*.05))+'px';h.style.bottom='auto';h.style.top=$('say').offsetTop+words[here].offsetTop+words[here].offsetHeight+12+'px'}
+  else{h.style.left=(here===10?parseFloat(words[10].style.marginLeft)+W*.54:Math.max(24,W*.05))+'px';h.style.bottom='auto';h.style.top=$('say').offsetTop+words[here].offsetTop+words[here].offsetHeight+12+'px';h.style.right='auto';if(here===12){h.style.left='auto';h.style.right=Math.max(24,W*.05)+'px';h.style.top=$('say').offsetTop+words[12].offsetTop+words[12].offsetHeight-h.offsetHeight+(H<480?-8:0)+'px';if(H<480)h.style.right=$('skip').offsetWidth+W*.05+10+'px',h.style.top=$('skip').offsetTop+'px'}}
 }
 $('how').addEventListener('click',()=>open($('how').getAttribute('aria-expanded')!=='true'));
 stage.classList.toggle('finger',touch);
@@ -1167,8 +1217,8 @@ $('dots').innerHTML=ENDS.map((_,i)=>`<li><button aria-label="Scene ${i+1}"></but
 const dots=[...$('dots').querySelectorAll('button')];
 function showCount(on){$('count').classList.toggle('shown',on);$('countb').setAttribute('aria-expanded',on)}
 $('countb').addEventListener('click',()=>showCount($('countb').getAttribute('aria-expanded')!=='true'));
-function mark(i){here=i;placeHow();words.forEach((e,k)=>e.classList.toggle('on',k===i));dots.forEach((e,k)=>{e.classList.toggle('past',k<i);e.classList.toggle('here',k===i);e.toggleAttribute('aria-current',k===i)});next.classList.remove('on');invite(false);pick=null;mine=null;asked=null;$('try5').classList.add('off');$('skip').classList.toggle('off',i===0||i>13);$('lock').classList.remove('no');$('try4').classList.add('off');open(false);$('how').classList.add('off');$('codeb').classList.add('off');stage.classList.toggle('has',i in HOW);stage.classList.toggle('known',i>2&&i<ENDS.length-1);showCount(false);$('countb').classList.add('off');$('builtb').classList.add('off');if(i!==6&&tried){tried=false;salary.value=10}}
-function rest(){playing=false;if(here===6&&!tried)invite(true);if(here===7&&!mine){$('tryText').textContent='Try it: change her answers';$('try').classList.remove('off')}if(here===14)$('countb').classList.remove('off');if(here===15)$('builtb').classList.remove('off');if(here===11)$('try5').classList.remove('off');if(here===9)$('try4').classList.remove('off');if(here in HOW)$('how').classList.remove('off');if(here in CODE){placeCode();$('codeb').classList.remove('off')}const last=here===ENDS.length-1;next.firstElementChild.textContent=last?'Start again':touch?'Swipe up':'Scroll';next.lastElementChild.style.display=last?'none':'';next.classList.toggle('on',here>0);if(ahead){ahead=0;play(here+1)}}
+function mark(i){here=i;placeHow();words.forEach((e,k)=>e.classList.toggle('on',k===i));dots.forEach((e,k)=>{e.classList.toggle('past',k<i);e.classList.toggle('here',k===i);e.toggleAttribute('aria-current',k===i)});next.classList.remove('on');invite(false);pick=null;mine=null;asked=null;look=null;$('try6').classList.add('off');$('try5').classList.add('off');$('skip').classList.toggle('off',i===0||i>13);$('lock').classList.remove('no');$('try4').classList.add('off');open(false);$('how').classList.add('off');$('codeb').classList.add('off');stage.classList.toggle('has',i in HOW);stage.classList.toggle('known',i>2&&i<ENDS.length-1);showCount(false);$('countb').classList.add('off');$('builtb').classList.add('off');if(i!==6&&tried){tried=false;salary.value=10}}
+function rest(){playing=false;if(here===6&&!tried)invite(true);if(here===7&&!mine){$('tryText').textContent='Try it: change her answers';$('try').classList.remove('off')}if(here===14)$('countb').classList.remove('off');if(here===15)$('builtb').classList.remove('off');if(here===11)$('try5').classList.remove('off');if(here===12&&!look)$('try6').classList.remove('off');if(here===9)$('try4').classList.remove('off');if(here in HOW)$('how').classList.remove('off');if(here in CODE){placeCode();$('codeb').classList.remove('off')}const last=here===ENDS.length-1;next.firstElementChild.textContent=last?'Start again':touch?'Swipe up':'Scroll';next.lastElementChild.style.display=last?'none':'';next.classList.toggle('on',here>0);if(ahead){ahead=0;play(here+1)}}
 // Plays the piece of the film that belongs to scene i. A second scroll plays the rest of it faster, so nothing is skipped.
 function play(i){
   if(i>=ENDS.length||i<0)return; const me=++run; mark(i); playing=true;
