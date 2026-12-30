@@ -65,4 +65,4 @@ The tests use a small stand-in for the Google services ([`fake-google.js`](tests
 - It is a sample, not a finished product. The tests cover the server code with stand-in services, not a live Google account.
 - The sign-in check needs one Google Workspace organization. It does not work for visitors from outside.
 
-Made by Fauzan Rachmansyah.
+Made by Fauzan Rahmansyah.
