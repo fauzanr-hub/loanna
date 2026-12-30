@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <title>Can Loanna get her loan approved without leaving her chair?</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A short office story. One scroll plays one scene.">
+<meta name="description" content="A short office story. One tap plays one scene.">
 <meta name="author" content="Fauzan Rahmansyah">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Can Loanna get her loan approved without leaving her chair?">
-<meta property="og:description" content="A short office story. One scroll plays one scene.">
+<meta property="og:description" content="A short office story. One tap plays one scene.">
 <meta property="og:image" content="https://fauzanr-hub.github.io/loanna/img/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -197,7 +197,6 @@ h2,h1{margin:0;font-weight:800;font-size:var(--L);line-height:1.1;letter-spacing
 .phone .row{display:flex;flex-direction:column;align-items:stretch;border:0;margin:0;padding:0;font-size:clamp(12.5px,2vw,16px)}
 .phone .row>div:first-child{display:contents}
 .phone .row p{min-height:1.3em;white-space:nowrap;order:3;margin-top:4px}
-.finger .next svg{rotate:180deg}
 .tight .nb,.tight .row p{display:none!important}
 .phone .box{order:2;height:var(--bh);margin-top:5px}
 .phone .tool{width:70px}
@@ -365,7 +364,7 @@ h2,h1{margin:0;font-weight:800;font-size:var(--L);line-height:1.1;letter-spacing
 .cover button{display:flex;align-items:center;gap:.55em;font:800 var(--M)/1.2 Jakarta,"Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;border:0;background:none;color:#2f1610;padding:.6em 0}
 .cover .main{padding:.72em 1.35em .8em;border-radius:.6em;background:var(--brown);color:#fff}
 .cover .main:hover{background:#3a1e18}.cover .alt{text-decoration:underline;text-decoration-thickness:2.5px;text-underline-offset:.28em}.cover .alt:hover{color:#fff}.phone .cover .alt:hover{color:var(--brown)}
-.cover .main svg{width:.8em;height:1.15em}
+.cover .main svg{width:1.2em;height:.85em}
 .cover button:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:.4em}
 .cover .by{font-size:var(--S);margin:.9em 0 0}
 .yes{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.2em .75em;width:var(--yw);padding:.75em .85em;border:3px solid var(--brown);border-radius:.7em;background:#fff;color:var(--brown);box-shadow:6px 7px 0 rgb(78 44 35/.2);font-size:var(--ys);font-weight:800;line-height:1.2}
@@ -479,8 +478,11 @@ h2,h1{margin:0;font-weight:800;font-size:var(--L);line-height:1.1;letter-spacing
 .phone .foot>div{padding:.5em .9em .6em}
 .next{position:absolute;right:max(20px,3%);bottom:22px;display:flex;align-items:center;gap:.6em;padding:.6em .3em;border:0;background:none;color:inherit;font:800 var(--S)/1.3 Jakarta,"Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
 .next.on{opacity:1;visibility:visible}
-.next svg{width:18px;height:26px;animation:nod 1.5s ease-in-out infinite}
-@keyframes nod{50%{translate:0 6px}}
+.next svg{width:22px;height:16px;animation:nod 1.5s ease-in-out infinite}
+@keyframes nod{50%{translate:5px 0}}
+.nudge{animation:nudge .5s}
+@keyframes nudge{30%{scale:1.16}60%{scale:.97}}
+.stage.tap{cursor:pointer}
 .lightup,.lightup .dots{color:var(--brown)}
 .dots{position:absolute;left:50%;bottom:20px;translate:-50% 0;display:flex;margin:0;padding:0;list-style:none;color:var(--apricot)}
 .dots button{display:block;width:26px;height:26px;padding:0;border:0;background:none;cursor:pointer;color:inherit}
@@ -518,7 +520,7 @@ button:focus-visible{outline:3px solid var(--peach);outline-offset:2px;border-ra
 .phone.known .next{width:46px;height:46px;padding:0;justify-content:center;border-radius:50%;border:2.5px solid currentColor}
 .phone.lightup.known .next{background:#fff}
 .phone.known .next span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.phone.known .next svg{width:15px;height:22px}
+.phone.known .next svg{width:22px;height:16px}
 .phone .how{height:36px;padding:0 .8em 0 .6em}.phone .how.codeb{padding-inline:.6em}
 /* the card is only as high as what it shows */
 .phone .card[data-show="6"] .panes>:not(.calc,.menu),.phone .card[data-show="7"] .panes>:not(.ask2,.calc),.phone .card[data-show="12"] .panes>:not(.track){display:none}
@@ -548,7 +550,153 @@ button:focus-visible{outline:3px solid var(--peach);outline-offset:2px;border-ra
 .small .line.hers>div{padding-block:.3em!important}
 .small .app{padding-block:.18em!important}.small .shared{margin-bottom:7px;padding-block:.2em}.small .shared img{width:32px}.small .made{font-size:12px;line-height:1.3}
 .small .lid svg{height:calc(var(--p)*.13)}.small .lid{font-size:11.5px}
-@media(prefers-reduced-motion:reduce){.hands,.next svg,.wave,.steam,.no{animation:none}.say>div,.say>.on{transition:none}}
+.stage .next,.stage.lightup .next,.phone.lightup.known .next{border:2.5px solid var(--brown);background:var(--peach);color:#2f1610}
+.stage:not(.phone) .next{padding:.42em .95em .5em 1.05em;border-radius:.6em;bottom:14px}.stage.phone:not(.known) .next{height:46px;padding:0 1.05em;bottom:16px;border-radius:2em}
+.stage .next:hover{background:#ef8a74}.stage.ending .next{background:#fff}.stage.ending .next:hover{background:var(--apricot)}
+/* ---------- the last page: techniques and tools ---------- */
+.behind{position:absolute;inset:0;overflow:hidden;visibility:hidden;background:var(--peach);color:#2f1610}
+.stage .say .seven17,.stage .say .seven17 h2{color:#2f1610}
+.skills{position:absolute;display:grid;margin:0;padding:0;list-style:none}
+.skills li{display:grid;grid-template-columns:var(--pw7) 1fr;min-height:0;border:3px solid var(--brown);border-radius:.8em;overflow:hidden;background:#fff;color:var(--brown);box-shadow:6px 7px 0 rgb(78 44 35/.28);font-size:var(--f7);line-height:1.3}
+.skills .pic{height:auto;border:0;border-right:3px solid var(--brown);border-radius:0}
+.skills .pic svg{right:auto;left:.5em;top:auto;bottom:.5em}
+.t7{display:grid;align-content:center;gap:.4em;padding:.5em 1em .6em;min-width:0}
+.t7 b{font-weight:800;font-size:1.32em;line-height:1.15;letter-spacing:-.015em;text-wrap:balance}
+.t7 p{margin:0;text-wrap:balance}
+.tools{display:flex;flex-wrap:wrap;gap:.35em;margin-top:.25em}
+.tools span{padding:.2em .6em .28em;border-radius:.4em;background:var(--brown);color:#fff;font-weight:800;font-size:.92em;white-space:nowrap}
+.bye2{position:absolute;display:flex;align-items:center;gap:1.4em}
+.bye2 p{margin:0;font-size:var(--S);line-height:1.4}.bye2 b,.bye2 p>span{display:block}.bye2 b{font-weight:800}
+.bye2 a{display:flex;align-items:center;gap:.5em;padding:.6em 1.1em .7em;border-radius:.6em;background:var(--brown);color:#fff;font:800 var(--S)/1.3 Jakarta,"Plus Jakarta Sans",system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+.bye2 a:hover{background:#2f1610}.bye2 a svg{width:1.05em;height:1.05em}.bye2 a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.phone .skills li{border-width:2.5px;border-radius:.9em;box-shadow:4px 5px 0 rgb(78 44 35/.25)}
+.phone .t7{gap:.12em;padding:.2em .8em .3em}.phone .t7 b{font-size:1.18em}.phone .tools{margin-top:.2em}.phone .tools span{font-size:.88em;padding:.1em .55em .16em}
+.phone .bye2{justify-content:space-between;gap:.6em}.phone .bye2 p{font-size:12.5px}.phone .bye2 a{padding:.55em .85em .62em}
+/* ---------- look inside: the screen and the code ---------- */
+.code [hidden]{display:none!important}
+.why .tabs{display:flex;margin-left:auto;border:2.5px solid var(--brown);border-radius:.5em;overflow:hidden;background:#fff;font-size:.82em}
+.why header .tabs button{width:auto;height:auto;padding:.36em 1.05em .44em;border:0;border-radius:0;background:none;font:800 1em/1.3 Jakarta,"Plus Jakarta Sans",system-ui,sans-serif}
+.why header .tabs button.on{background:var(--brown);color:#fff}
+.scr{padding:1.3em 1.5em 1.5em;background:#fde3cd}
+.hint2{display:flex;align-items:center;gap:.4em;margin:0 0 .8em!important;font-weight:800}
+.hint2 svg{width:1.5em;height:1.7em;flex:none}
+.phone .why header,.phone.stage .code header{padding:.5em .6em .55em .9em;gap:.5em;font-size:1.12em}
+.phone .code header>span{line-height:1.15;text-wrap:balance}
+.phone .skills .pic i{display:none}.phone .skills .pic{background:var(--apricot);display:grid;place-items:center}.phone .skills .pic svg{position:static;width:66%;height:auto;max-height:84%;padding:0;border:0;background:none}
+.small .say .seven17 p,.flat7 .t7 p{display:none}.flat7 .t7{padding:.3em .8em}.flat7 .tools{gap:.25em}
+.phone.ending .next{padding:0 .8em!important}.small .t7{gap:.05em}.small .tools span{line-height:1.15}
+.phone.small.ending .next{font-size:12.5px}
+@media (max-height:480px) and (orientation:landscape){.say>div:nth-child(13) p{font-size:14px}}
+/* ---------- the HR page: real software, so it leaves the style of the deck ---------- */
+@font-face{font-family:Inter;font-weight:100 900;src:url(img/inter-latin.woff2) format("woff2");font-display:swap}
+.scr.real{padding:.85em 1em 1.1em}.scr.real .hint2{margin-bottom:.6em!important}
+.browser{border:1px solid #b9c5ca;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 14px 34px rgb(35 20 14/.28)}
+.bbar{display:flex;align-items:center;gap:7px;height:34px;padding:0 13px;background:#e4eaec;border-bottom:1px solid #cfd8dc}
+.bbar>i{width:11px;height:11px;border-radius:50%;background:#e8705f}.bbar>i:nth-child(2){background:#e9b44c}.bbar>i:nth-child(3){background:#5fb58a}
+.bbar span{display:flex;align-items:center;gap:6px;margin-left:12px;flex:1;max-width:420px;height:22px;padding:0 11px;border-radius:11px;background:#fff;color:#5b6b75;font:500 12px/1 Inter,system-ui,sans-serif}.bbar .hi{width:11px;height:11px;flex:none}.bbar span{min-width:0;overflow:hidden;white-space:nowrap}
+.hr9{--t:#17616f;--t2:#114e5a;--tl:#e5f1f3;--ln:#dfe6ea;--mu:#5f6f7a;position:relative;height:var(--ah,520px);display:flex;flex-direction:column;overflow:hidden;background:#f3f6f8;color:#1c2830;font:400 13.5px/1.45 Inter,system-ui,sans-serif;letter-spacing:0}
+.hr9 *{letter-spacing:0}.hr9 b{font-weight:600}.hr9 small{display:block;font-size:12px;color:var(--mu)}.hr9 p{margin:0}.hr9 .hi{width:16px;height:16px;flex:none}
+.scr .hr9 button{font-family:Inter,system-ui,sans-serif;border-radius:7px;cursor:pointer}
+.hr9 button:focus-visible,.hr9 input:focus-visible{outline:2px solid var(--t);outline-offset:1px;border-radius:7px}
+.htop{display:flex;align-items:center;gap:11px;flex:none;height:56px;padding:0 20px;background:#fff;border-bottom:1px solid var(--ln)}
+.htop b{font-size:15px;line-height:1.2}.htop small{font-size:11.5px}.hlogo{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--tl);color:var(--t);flex:none}.hlogo .hi{width:19px;height:19px}
+.hme{margin-left:auto;display:flex;align-items:center;gap:9px;font-weight:500}.hme i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--t);color:#fff;font:600 12px/1 Inter,sans-serif}
+.hbody{flex:1;overflow:auto;padding:18px 20px 20px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.hhead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.scr .hr9 h4{margin:0;font:600 19px/1.3 Inter,system-ui,sans-serif}.hhead p{color:var(--mu)}
+.htools{display:flex;gap:9px}.htools label{min-width:0;display:flex;align-items:center;gap:8px;width:238px;padding:0 11px;border:1px solid #cbd5da;border-radius:7px;background:#fff;color:var(--mu)}
+.htools input{flex:1;min-width:0;height:34px;border:0;outline:0!important;background:none;color:#1c2830;font:400 13.5px Inter,system-ui,sans-serif}
+.scr .hr9 .hbtn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:35px;padding:0 15px;border:1px solid var(--t);background:var(--t);color:#fff;font-size:13px;font-weight:600;line-height:1.2}
+.scr .hr9 .hbtn:hover{background:var(--t2)}.scr .hr9 .hbtn:disabled{opacity:.65;cursor:default}.scr .hr9 .hbtn.red{background:#b4372c;border-color:#b4372c}
+.scr .hr9 .hghost{min-height:35px;padding:0 13px;border:1px solid #cbd5da;background:#fff;color:#3b4a54;font-size:13px;font-weight:500;line-height:1.2}.scr .hr9 .hghost:hover{background:#f3f6f8}
+.htabs{display:flex;gap:4px;margin:15px 0 12px;border-bottom:1px solid var(--ln);overflow-x:auto;scrollbar-width:none}
+.scr .hr9 .htabs button{display:flex;align-items:center;gap:7px;flex:none;padding:8px 12px 9px;margin-bottom:-1px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--mu);font-size:13px;font-weight:500;line-height:1.3}
+.scr .hr9 .htabs button:hover{background:none;color:#1c2830}.scr .hr9 .htabs button.on{background:none;color:var(--t);border-bottom-color:var(--t);font-weight:600}
+.htabs span{padding:1px 7px;border-radius:9px;background:#e3e9ec;color:#44545e;font-size:11.5px;font-weight:600}.htabs .on span{background:var(--tl);color:var(--t)}
+.htable{border:1px solid var(--ln);border-radius:9px;background:#fff;overflow:hidden;box-shadow:0 1px 2px rgb(20 40 50/.05)}
+.hrow{display:grid;grid-template-columns:.75fr 1.15fr 1.25fr 1.15fr .95fr 74px;align-items:center;gap:14px;padding:9px 16px;border-top:1px solid #e9eef1;cursor:pointer}
+.hrow:not(.hh):hover{background:#f4f9fa}.hrow.hh{border-top:0;padding-block:9px;background:#f8fafb;color:var(--mu);font-size:11.5px;font-weight:600;cursor:default}
+.hno{font-weight:500;font-variant-numeric:tabular-nums}.hrow em{display:block;height:6px;max-width:130px;margin:5px 0 4px;border-radius:3px;background:#e3e9ec;overflow:hidden}.hrow em i{display:block;height:100%;border-radius:3px;background:var(--t)}
+.htag{display:inline-block;padding:2px 9px;border-radius:10px;background:#e9edf0;color:#46545e;font-size:12px;font-weight:500;white-space:nowrap}.htag.am{background:#fdf1d8;color:#83560a}.htag.gr{background:#def3e6;color:#1d6a40}.htag.re{background:#fbe4e1;color:#9a2f25}
+.scr .hr9 .hlink{display:inline-flex;align-items:center;gap:2px;min-height:30px;padding:0 4px 0 9px;border:0;background:none;color:var(--t);font-size:13px;font-weight:600}.scr .hr9 .hlink:hover{background:var(--tl)}.hlink .hi{width:15px;height:15px}
+.hempty{display:grid;justify-items:center;align-content:center;gap:7px;min-height:170px;color:var(--mu);border-top:1px solid #e9eef1}.hempty.tall{flex:1;border:0}.hr9 .hi.big{width:30px;height:30px;color:var(--t)}
+.hfoot{display:flex;justify-content:space-between;gap:12px;padding:10px 16px;border-top:1px solid var(--ln);background:#f8fafb;color:var(--mu);font-size:12px}
+.spin{animation:hspin .9s linear infinite}@keyframes hspin{to{rotate:360deg}}
+.hover{position:absolute;inset:0;z-index:2;display:grid;place-items:center;padding:16px 22px;background:rgb(18 32 40/.5)}
+.hmodal{display:flex;flex-direction:column;width:100%;max-width:850px;height:100%;border-radius:11px;background:#fff;overflow:hidden;box-shadow:0 18px 44px rgb(10 24 30/.35)}
+.hmtop{display:flex;align-items:center;gap:11px;flex:none;padding:11px 14px 11px 18px;border-bottom:1px solid var(--ln)}.hmtop b{font-size:15.5px;line-height:1.2}.hmtop .htag{margin-left:auto}
+.scr .hr9 .hx{display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;background:none;color:var(--mu)}.scr .hr9 .hx:hover{background:#eef2f4}
+.hsplit{flex:1;min-height:0;display:grid;grid-template-columns:.8fr 1fr}.hleft,.hright{overflow:auto;padding:16px 20px 18px;overscroll-behavior:contain}.hright{background:#f8fafb;border-left:1px solid var(--ln)}
+.hr9 h5{margin:0 0 11px;font:600 12.5px/1.3 Inter,system-ui,sans-serif;color:var(--mu)}.hr9 h5:not(:first-child){margin-top:17px;padding-top:15px;border-top:1px solid #e9eef1}
+.hfact{display:flex;gap:11px;margin-bottom:12px}.hfact>span{display:grid;place-items:center;width:32px;height:32px;border-radius:7px;background:#eef2f4;color:#4a5a64;flex:none}.hfact b{display:block;font-size:14.5px;line-height:1.35}.hfact p{color:var(--mu)}
+.hfiles{display:grid;gap:7px}.hfiles span{display:flex;align-items:center;gap:9px;padding:8px 11px;border:1px solid var(--ln);border-radius:7px;color:var(--t);font-weight:500}
+.happ{display:flex;align-items:center;gap:8px;padding:3px 0}.happ .hi{color:#2b8a57}.happ b{margin-left:auto;color:#1d6a40;font-weight:500}
+.hstep{position:relative;display:flex;gap:13px;padding-bottom:13px;color:#7b8993}.hstep:not(:last-child)::before{content:"";position:absolute;left:12px;top:26px;bottom:0;border-left:2px solid #dbe3e7}.hstep.done:not(:last-child)::before{border-color:#79bf98}
+.hstep>i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid #d3dce1;background:#fff;font:600 12px/1 Inter,sans-serif;flex:none}.hstep>div{flex:1;min-width:0;padding-top:2px}.hstep b{font-weight:500;font-size:14px}
+.hstep.done{color:#1c2830}.hstep.done>i{background:#2b8a57;border-color:#2b8a57;color:#fff}.hstep.now{color:#1c2830}.hstep.now b{font-weight:600}.hstep.now>i{background:var(--t);border-color:var(--t);color:#fff}.hstep.bad{color:#1c2830}.hstep.bad>i{background:#b4372c;border-color:#b4372c;color:#fff}.hr9 .hbad{color:#9a2f25}
+.hstep.now>div{margin:-7px 0 0;padding:9px 13px 13px;border:1px solid #bcd5da;border-radius:9px;background:#fff;box-shadow:0 2px 6px rgb(20 60 70/.08)}
+.hact,.hask{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.hask input{flex-basis:100%;height:36px;padding:0 11px;border:1px solid #cbd5da;border-radius:7px;font:400 13.5px Inter,system-ui,sans-serif;color:#1c2830}.herr{flex-basis:100%;color:#9a2f25;font-size:12.5px}.herr:empty{display:none}.hnote{padding:9px 12px;border-radius:7px;background:#e9edf0}
+.htoast{position:absolute;z-index:4;left:50%;top:62px;translate:-50% 0;display:flex;align-items:center;gap:9px;padding:10px 16px 10px 13px;border-radius:8px;background:#1d6a40;color:#fff;font-weight:500;white-space:nowrap;box-shadow:0 8px 22px rgb(10 40 25/.3);animation:hin .25s}@keyframes hin{from{opacity:0;translate:-50% -10px}}
+.phone .scr.real{padding:.6em .6em .8em}.phone .bbar{height:30px}
+.phone .htop{height:52px;padding:0 13px}.phone .hme>span{display:none}.phone .hbody{padding:14px 13px 16px}.phone .hhead{gap:11px}.phone .htools{width:100%}.phone .htools label{flex:1;width:auto}.phone .htools input,.phone .hask input{font-size:16px}
+.phone .hrow{grid-template-columns:1fr auto;gap:3px 10px;padding:11px 13px}.phone .hrow.hh,.phone .hrow .hno,.phone .hrow>span:last-child{display:none}.phone .hrow>.hw:nth-child(3){grid-row:2;grid-column:1/-1;display:flex;justify-content:space-between}.phone .hrow>.hw:nth-child(4){grid-row:3;grid-column:1/-1;display:flex;align-items:center;gap:10px}.phone .hrow em{flex:1;max-width:none}.phone .hrow>span:nth-child(5){grid-row:1;grid-column:2}
+.phone .hover{padding:0}.phone .hmodal{border-radius:0}.phone .hsplit{display:block;overflow:auto;-webkit-overflow-scrolling:touch}.phone .hleft,.phone .hright{overflow:visible;padding:14px 15px 16px}.phone .hright{border-left:0;border-top:1px solid var(--ln)}
+.phone .hact .hbtn,.phone .hact .hghost,.phone .hask .hbtn,.phone .hask .hghost{min-height:42px}.phone .htoast{max-width:94%;white-space:normal}.phone .hfoot span:last-child{display:none}
+.phone .htools .hbtn{padding:0 11px}.phone .htools .hbtn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.low9 .real:not(.scr),.low9 .hint2,.low9 .bbar{display:none!important}.low9 .scr.real{padding:8px}.low9 .hover{padding:0}.low9 .hmodal{max-width:none;border-radius:0}.low9 .hmtop{padding-block:6px}
+.low9 .hhead p{display:none}.low9 .hrow>*:first-child{white-space:nowrap}.low9 .htoast{top:52px}
+/* ---------- the other five pages, in the same software style ---------- */
+.kf{display:block;min-width:0}.kf>span:first-child{display:block;margin-bottom:5px;font-size:12.5px;font-weight:500;color:#3b4a54}.kf em{display:block;margin-top:4px;color:#9a2f25;font-size:12px;font-style:normal}
+.hr9 select,.kin,.hr9 textarea{width:100%;height:36px;border:1px solid #cbd5da;border-radius:7px;background:#fff;color:#1c2830;font:400 13.5px/1.4 Inter,system-ui,sans-serif}
+.hr9 select{appearance:none;-webkit-appearance:none;padding:0 32px 0 11px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f6f7a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 10px center/16px no-repeat;cursor:pointer}
+.hr9 textarea{display:block;height:auto;padding:9px 11px;resize:none}.hr9 select:focus-visible,.hr9 textarea:focus-visible,.kin:focus-within{outline:2px solid var(--t);outline-offset:0}
+.kin{display:flex;align-items:center;overflow:hidden}.kin i{display:grid;place-items:center;align-self:stretch;padding:0 10px;border-right:1px solid var(--ln);background:#f3f6f8;color:var(--mu);font-style:normal}.kin.bad{border-color:#b4372c}
+.kin input{flex:1;min-width:0;height:100%;padding:0 11px;border:0;outline:0!important;background:none;color:inherit;font:inherit}
+.kpan,.kpan2,.kcard{border:1px solid var(--ln);border-radius:9px;background:#fff;box-shadow:0 1px 2px rgb(20 40 50/.05)}.kpan{padding:16px 17px 18px}
+.kbtns{display:flex;flex-wrap:wrap;gap:8px}.kbtns.two>*{flex:1}.scr .hr9 .redt{color:#9a2f25}
+.kcalc{display:grid;grid-template-columns:minmax(210px,.42fr) 1fr;gap:16px;align-items:start}.kcalc .kpan{display:grid;gap:13px}.kcalc .kbtns{margin-top:3px}
+.kcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px}.kcard{padding:11px 13px 12px}.kcard b{display:block;margin:3px 0 2px;font-size:17px;line-height:1.25;letter-spacing:-.01em;font-variant-numeric:tabular-nums}.kcard p{font-size:12px;color:var(--mu)}.kcard.red{border-color:#e3b0aa;background:#fdf3f2}.kcard.red b{color:#9a2f25}
+.hr9 .kmsg{display:flex;gap:9px;margin:11px 0;padding:10px 13px;border-radius:8px;background:#def3e6;color:#1d5236}.kmsg .hi{margin-top:2px}.hr9 .kmsg.red{background:#fbe4e1;color:#8a2a21}
+.kres{transition:opacity .15s}.kres.old{opacity:.42}
+.ktab{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.ktab th,.ktab td{padding:7px 14px;text-align:right;white-space:nowrap}.ktab th{background:#f8fafb;color:var(--mu);font-size:11.5px;font-weight:600}.ktab td{border-top:1px solid #e9eef1}.ktab :is(th,td):first-child{text-align:left}
+.hfoot{align-items:center}.scr .hr9 .hfoot .hlink{min-height:24px}
+.kform{flex:1;min-height:0;display:grid;grid-template-columns:205px 1fr}.ksteps{display:flex;flex-direction:column;gap:2px;padding:14px 10px;background:#fff;border-right:1px solid var(--ln);overflow:auto}
+.scr .hr9 .ksteps button{display:flex;align-items:center;gap:10px;flex:none;padding:7px 9px;border:0;background:none;color:var(--mu);font-size:13px;font-weight:500;line-height:1.3;text-align:left}.scr .hr9 .ksteps button:hover{background:#f3f6f8}.scr .hr9 .ksteps button.on{background:var(--tl);color:var(--t2);font-weight:600}.scr .hr9 .ksteps .ok{color:#1c2830}
+.ksteps i{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;border:1.5px solid #cbd5da;font:600 11.5px/1 Inter,sans-serif;flex:none}.ksteps .ok i{border-color:#2b8a57;background:#2b8a57;color:#fff}.ksteps .on i{border-color:var(--t);background:var(--t);color:#fff}.ksteps .hi{width:13px;height:13px;stroke-width:3}
+.kbody{display:flex;flex-direction:column;min-height:0;min-width:0}.kno{font-size:12px;color:var(--mu)}.kfields{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;margin-top:14px}.kfields .wide,.kdocs{grid-column:1/-1}.kfields .kmsg{margin:0;animation:hin2 .3s}@keyframes hin2{from{opacity:0;translate:0 -6px}}
+.kfields>.kf:first-child:has(select){grid-column:1/-1}
+.kfoot{display:flex;justify-content:space-between;gap:10px;flex:none;padding:11px 20px;border-top:1px solid var(--ln);background:#fff}
+.kdocs{display:grid;grid-template-columns:1fr 1fr;gap:9px}.kdocs>div{display:flex;align-items:center;gap:10px;min-height:52px;padding:7px 11px;border:1px solid var(--ln);border-radius:8px;background:#fff}.kdocs>div.bad{border-color:#b4372c;background:#fdf3f2}.kdocs>div>.hi{color:var(--mu)}.kdocs span{flex:1;min-width:0}.kdocs small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kdocs em{display:flex;align-items:center;gap:4px;color:#1d6a40;font-size:12px;font-style:normal;font-weight:500}.kdocs em .hi{width:14px;height:14px}.scr .hr9 .kdocs button{display:inline-flex;align-items:center;gap:6px;min-width:44px;justify-content:center;min-height:32px;padding:0 10px;color:var(--t);font-size:12.5px;font-weight:600}
+.kdone{display:grid;justify-items:center;gap:8px;max-width:440px;margin:22px auto 0;text-align:center}.kdone ul{display:grid;gap:7px;margin:10px 0 14px;padding:13px 18px;list-style:none;border:1px solid var(--ln);border-radius:9px;background:#fff;text-align:left}.kdone li{display:flex;align-items:center;gap:9px}.kdone li .hi{color:#2b8a57}.kdone .kbtns{justify-content:center;margin-top:4px}.kdone.small{margin:4px auto 0}
+.kbig{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#def3e6;color:#1d6a40}.kbig .hi{width:27px;height:27px}.kbig.red{background:#fbe4e1;color:#9a2f25}
+.hr9 blockquote{margin:4px 0 10px;padding:9px 14px;border-radius:8px;background:#eef2f4;text-align:left;overflow-wrap:anywhere}.hr9 blockquote small{margin-top:3px}
+.hr9 .kboxes{margin:0;padding:0 12px;background:#fff;flex:none}.kmail{flex:1;min-height:0;display:grid;grid-template-columns:minmax(220px,.42fr) 1fr}.klist{overflow:auto;background:#fff;border-right:1px solid var(--ln);overscroll-behavior:contain}
+.scr .hr9 .klist button{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;width:100%;padding:11px 14px;border:0;border-bottom:1px solid #e9eef1;border-radius:0;background:none;color:#1c2830;font-size:13px;font-weight:400;line-height:1.4;text-align:left}.scr .hr9 .klist button:hover{background:#f4f9fa}.scr .hr9 .klist button.on{background:var(--tl)}
+.klist button>span:last-child{display:grid;grid-template-columns:1fr auto;column-gap:8px}.klist button span span,.klist small{grid-column:1/-1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.klist time,.kfrom time{color:var(--mu);font-size:12px}.klist b{font-weight:500}.klist .new b,.klist .new span span{font-weight:600}.klist .hnote{margin:12px}
+.kav{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#e3e9ec;color:#46545e;font-weight:600;flex:none}.kav.desk{border-radius:8px;background:var(--t);color:#fff}
+.kread{overflow:auto;padding:17px 22px 22px;overscroll-behavior:contain}.kfrom{display:flex;align-items:center;gap:11px;margin:11px 0 14px}.kfrom time{margin-left:auto}.scr .hr9 .kback{display:none}
+.kletter{max-width:560px;padding:18px 20px 16px;border:1px solid var(--ln);border-top:4px solid var(--t);border-radius:9px;background:#fff}.hr9 .kletter>p{margin:0 0 10px}.kletter .kdl{margin:4px 0 16px}.hr9 .kletter .kauto{margin:16px 0 0;padding-top:12px;border-top:1px solid #e9eef1;color:var(--mu);font-size:12px}.kyes{color:#1d6a40;font-weight:600}
+.kdl{margin:0}.kdl div{display:flex;justify-content:space-between;gap:16px;padding:6px 0;border-bottom:1px solid #e9eef1}.kdl dt{color:var(--mu)}.kdl dd{margin:0;font-weight:500;text-align:right}
+.kappr{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.kpan2{padding:15px 18px 17px}.kpan2 .kdl div:last-child{border:0}.kpan2 h5:not(:first-child){margin-top:9px!important;padding-top:13px!important}.kpdf{display:flex;align-items:center;gap:11px}.kpdf>.hi{width:22px;height:22px;color:var(--t)}.kpdf span{flex:1}
+.kpan2 .happ{margin-bottom:12px}.hr9 .kex{display:flex;flex-wrap:wrap;align-items:center;margin:4px 0 10px;color:var(--mu);font-size:12.5px}.scr .hr9 .kex button{padding:0 7px;font-size:12.5px}.hr9 .ksmall{margin-top:13px;color:var(--mu);font-size:12px}
+.kask{display:grid;justify-items:center;gap:8px;width:100%;max-width:350px;padding:22px 22px 20px;border-radius:11px;background:#fff;text-align:center;box-shadow:0 18px 44px rgb(10 24 30/.35)}.kask .kbtns{width:100%;margin-top:9px}
+.kviewer .hx{margin-left:auto}.kpaper{flex:1;overflow:auto;padding:16px;background:#cfd8dc;overscroll-behavior:contain}.kpaper article{max-width:560px;margin:0 auto;padding:26px 30px 30px;background:#fff;box-shadow:0 2px 8px rgb(20 40 50/.2)}.kpaper h5{margin-top:16px!important;color:var(--t)}.hr9 .kstamp{margin-top:20px;padding:10px;border:2px solid #2b8a57;border-radius:6px;color:#1d6a40;font-weight:600;text-align:center}
+.kstat{max-width:760px;margin:0 auto}.kfind{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}.kfind .hbtn{min-height:36px}.kfind .herr{grid-column:1/-1}
+.kchips{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:10px 0 12px!important;color:var(--mu);font-size:12.5px}.scr .hr9 .kchips button{min-height:29px;padding:0 11px;border-radius:15px;font-size:12.5px}
+.khead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.hr9 .kdoneof{margin-top:11px}.kline{display:block;height:7px;margin:6px 0 15px;border-radius:4px;background:#e3e9ec;overflow:hidden}.kline i{display:block;height:100%;border-radius:4px;background:var(--t)}
+.kflow{display:grid;grid-auto-flow:column;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,auto);column-gap:24px}.kflow .hstep.now>div{margin:0;padding:2px 0 0;border:0;box-shadow:none;background:none}.kflow .hstep:nth-child(4)::before{display:none}.kfound .hempty{border:0}.kflow .hstep{padding-bottom:9px}.stage:not(.phone) .kstat .kfound{padding-block:13px 9px}.stage:not(.phone) .kstat .kline{margin-bottom:12px}
+.phone :is(.hr9 select,.kin,.hr9 textarea){height:42px;font-size:16px}.phone .hr9 textarea{height:auto}.phone .kcalc,.phone .kappr,.phone .kfields,.phone .kdocs,.phone .kfind{grid-template-columns:1fr}.phone .kcards{grid-template-columns:1fr 1fr}.phone .hr9 .hbtn,.phone .hr9 .kbtns .hghost,.phone .kfoot .hghost{min-height:42px}
+.phone .kcard b{font-size:16px}.phone .ktab :is(th,td){padding:7px 9px;font-size:12px}.phone .kres{scroll-margin:8px}
+.phone .kform{display:flex;flex-direction:column}.phone .kbody{flex:1}.phone .ksteps{flex-direction:row;flex:none;padding:8px 9px;border-right:0;border-bottom:1px solid var(--ln);scrollbar-width:none;position:relative}.phone .ksteps button:not(.on) span{display:none}.phone .kfoot{padding:9px 13px}.phone .kfields{gap:12px}
+.phone .hr9 .kboxes{padding:0 6px}.phone .kmail{display:block;position:relative;overflow:hidden}.phone .klist,.phone .kread{position:absolute;inset:0;border:0}.phone .kread{display:none;padding:12px 14px 18px}.phone .kmail.open .kread{display:block}.phone .kmail.open .klist{display:none}.scr .phone .kback,.phone .scr .hr9 .kback{display:inline-flex;margin:-4px 0 6px -9px}.phone .kletter{padding:15px 15px 13px}.phone .scr .hr9 .klist button{padding:13px 14px}
+.phone .kflow{display:block}.phone .kflow .hstep:nth-child(4):not(:last-child)::before{display:block}.phone .kpaper{padding:9px}.phone .kpaper article{padding:18px 16px 20px}.phone .kask{margin:0 14px;width:auto}.phone .kchips>span{flex-basis:100%}.phone .scr .hr9 .kchips button{min-height:36px}
+.low9 .kask{padding:12px 20px}.low9 .kask .kbig{display:none}
+.hr9 :is(.kcalc,.kfields,.kdocs,.kappr,.kfind,.kcards)>*{min-width:0}.phone :is(.kcalc,.kappr,.kfields,.kdocs,.kfind),.low9 :is(.kcalc,.kfields,.kdocs){grid-template-columns:minmax(0,1fr)}.phone .kcards{grid-template-columns:repeat(2,minmax(0,1fr))}.low9 .kform{grid-template-columns:165px 1fr}.low9 .kfoot{padding-block:6px}.kres{scroll-margin:8px}
+.phone .ktab :is(th,td){padding:7px 10px}.phone .ktab th{white-space:normal;vertical-align:bottom}
+@media(pointer:coarse){.hr9 :is(select,input,textarea){font-size:16px!important}}
+.phone .ktab :is(th,td){padding:7px 6px}.phone .ktab :is(th,td):first-child{padding-left:11px}.phone .ktab :is(th,td):last-child{padding-right:11px}.ksteps{position:relative}.low9 .kcards{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+@media(prefers-reduced-motion:reduce){.nudge,.hands,.next svg,.wave,.steam,.no{animation:none}.say>div,.say>.on{transition:none}}
 </style>
 </head>
 <body>
@@ -678,16 +826,18 @@ button:focus-visible{outline:3px solid var(--peach);outline-offset:2px;border-ra
   <div class="street" id="street"><div class="w"><div class="s5"><img src="img/street.webp" alt="Four colleagues on the street. One has a new car, one has a motorbike, one walks a child to school, and one walks with an older woman who holds flowers."></div></div><div class="w"><div class="s5"><img src="img/street.webp" alt=""></div></div></div>
   <div class="back" id="back">
     <div class="four" id="four" role="img" aria-label="Four rooms. Loanna, her two bosses and HR sit at their desks. All four screens show her loan folder. Then a colleague takes the first desk, and all four screens show the new loan."><div class="cell"><div class="win"><div class="in4"><img src="img/four.webp" alt="" style="left:0px"><svg viewBox="0 0 600 862"><path d="M500.2 422.9L568.3 433.7L540.0 522.2L475.6 499.7z" fill="#E2725B" stroke="#4E2C23" stroke-width="3" stroke-linejoin="round"/><path d="M498.3 464.7L525.1 448.8L540.5 475.4M504.5 461.6L495.7 489.0L526.9 498.7L536.3 469.3M506.3 492.3L511.0 477.5L520.2 480.0L515.4 495.1" fill="none" stroke="#3a1a12" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg><div class="lay5"><img src="img/four2.webp" alt="" style="left:0px"><svg viewBox="0 0 600 862"><path d="M500.3 422.4L567.6 432.8L538.6 521.8L474.5 500.0z" fill="#FFDAB9" stroke="#4E2C23" stroke-width="3" stroke-linejoin="round"/><g transform="matrix(0.986 0.241 -0.317 0.964 504.2 440.3)" fill="none" stroke="#3a1a12" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-car"/></g></svg></div><div class="lay5"><img src="img/four2.webp" alt="" style="left:-600px"><svg viewBox="0 0 600 862"><path d="M475.3 422.4L544.6 435.9L517.7 520.7L450.4 499.0z" fill="#FFF4E8" stroke="#4E2C23" stroke-width="3" stroke-linejoin="round"/><g transform="matrix(1.025 0.264 -0.323 1.007 480.2 439.0)" fill="none" stroke="#3a1a12" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-moto"/></g></svg></div><div class="lay5"><img src="img/four2.webp" alt="" style="left:-1200px"><svg viewBox="0 0 600 862"><path d="M438.2 422.4L509.7 433.8L481.7 521.8L413.4 500.0z" fill="#FFF4E8" stroke="#4E2C23" stroke-width="3" stroke-linejoin="round"/><g transform="matrix(1.048 0.249 -0.327 1.027 443.4 438.9)" fill="none" stroke="#3a1a12" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-school"/></g></svg></div><div class="lay5"><img src="img/four2.webp" alt="" style="left:-1800px"><svg viewBox="0 0 600 862"><path d="M403.2 421.4L477.7 432.8L450.8 517.7L379.4 498.0z" fill="#FFDAB9" stroke="#4E2C23" stroke-width="3" stroke-linejoin="round"/><g transform="matrix(1.094 0.233 -0.335 1.067 409.6 436.3)" fill="none" stroke="#3a1a12" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-med"/></g></svg></div></div></div><b id="who4">Loanna: a home</b></div><div class="cell"><div class="win"><div class="in4"><img src="img/four.webp" alt="" style="left:-600px"><svg viewBox="0 0 600 862"><path d="M474.9 422.9L546.9 433.7L518.0 521.3L450.6 499.7z" fill="#E2725B" stroke="#4E2C23" stroke-width="3" stroke-linejoin="round"/><path d="M473.7 464.9L501.7 449.0L518.1 475.4M480.2 461.8L471.5 489.1L504.1 498.4L513.6 469.3M482.6 492.3L487.3 477.6L496.9 480.0L492.1 495.0" fill="none" stroke="#3a1a12" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg><svg class="scr5" viewBox="0 0 600 862"><path d="M474.9 422.9L546.9 433.7L518.0 521.3L450.6 499.7z" fill="#FFDAB9" stroke="#4E2C23" stroke-width="3" stroke-linejoin="round"/><g transform="matrix(1.045 0.243 -0.330 1.021 480.4 439.1)" fill="none" stroke="#3a1a12" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-car"/></g></svg><svg class="scr5" viewBox="0 0 600 862"><path d="M474.9 422.9L546.9 433.7L518.0 521.3L450.6 499.7z" fill="#FFF4E8" stroke="#4E2C23" stroke-width="3" stroke-linejoin="round"/><g transform="matrix(1.045 0.243 -0.330 1.021 480.4 439.1)" fill="none" stroke="#3a1a12" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-moto"/></g></svg><svg class="scr5" viewBox="0 0 600 862"><path d="M474.9 422.9L546.9 433.7L518.0 521.3L450.6 499.7z" fill="#FFF4E8" stroke="#4E2C23" stroke-width="3" stroke-linejoin="round"/><g transform="matrix(1.045 0.243 -0.330 1.021 480.4 439.1)" fill="none" stroke="#3a1a12" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-school"/></g></svg><svg class="scr5" viewBox="0 0 600 862"><path d="M474.9 422.9L546.9 433.7L518.0 521.3L450.6 499.7z" fill="#FFDAB9" stroke="#4E2C23" stroke-width="3" stroke-linejoin="round"/><g transform="matrix(1.045 0.243 -0.330 1.021 480.4 439.1)" fill="none" stroke="#3a1a12" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-med"/></g></svg></div></div><b>The boss</b></div><div class="cell"><div class="win"><div class="in4"><img src="img/four.webp" alt="" style="left:-1200px"><svg viewBox="0 0 600 862"><path d="M438.2 422.9L511.5 433.2L482.6 523.0L413.6 499.7z" fill="#E2725B" stroke="#4E2C23" stroke-width="3" stroke-linejoin="round"/><path d="M436.9 464.7L465.2 448.7L482.2 475.5M443.5 461.6L434.7 489.1L468.0 499.0L477.6 469.3M445.9 492.5L450.7 477.6L460.5 480.2L455.6 495.4" fill="none" stroke="#3a1a12" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg><svg class="scr5" viewBox="0 0 600 862"><path d="M438.2 422.9L511.5 433.2L482.6 523.0L413.6 499.7z" fill="#FFDAB9" stroke="#4E2C23" stroke-width="3" stroke-linejoin="round"/><g transform="matrix(1.067 0.252 -0.335 1.044 443.9 438.6)" fill="none" stroke="#3a1a12" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-car"/></g></svg><svg class="scr5" viewBox="0 0 600 862"><path d="M438.2 422.9L511.5 433.2L482.6 523.0L413.6 499.7z" fill="#FFF4E8" stroke="#4E2C23" stroke-width="3" stroke-linejoin="round"/><g transform="matrix(1.067 0.252 -0.335 1.044 443.9 438.6)" fill="none" stroke="#3a1a12" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-moto"/></g></svg><svg class="scr5" viewBox="0 0 600 862"><path d="M438.2 422.9L511.5 433.2L482.6 523.0L413.6 499.7z" fill="#FFF4E8" stroke="#4E2C23" stroke-width="3" stroke-linejoin="round"/><g transform="matrix(1.067 0.252 -0.335 1.044 443.9 438.6)" fill="none" stroke="#3a1a12" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-school"/></g></svg><svg class="scr5" viewBox="0 0 600 862"><path d="M438.2 422.9L511.5 433.2L482.6 523.0L413.6 499.7z" fill="#FFDAB9" stroke="#4E2C23" stroke-width="3" stroke-linejoin="round"/><g transform="matrix(1.067 0.252 -0.335 1.044 443.9 438.6)" fill="none" stroke="#3a1a12" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-med"/></g></svg></div></div><b>The boss’s boss</b></div><div class="cell"><div class="win"><div class="in4"><img src="img/four.webp" alt="" style="left:-1800px"><svg viewBox="0 0 600 862"><path d="M403.8 422.0L481.0 431.5L453.6 520.0L379.5 499.3z" fill="#E2725B" stroke="#4E2C23" stroke-width="3" stroke-linejoin="round"/><path d="M403.6 463.7L433.3 447.4L451.9 473.4M410.6 460.5L401.9 488.1L437.7 496.9L446.9 467.4M414.1 491.1L418.7 476.2L429.2 478.5L424.5 493.7" fill="none" stroke="#3a1a12" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg><svg class="scr5" viewBox="0 0 600 862"><path d="M403.8 422.0L481.0 431.5L453.6 520.0L379.5 499.3z" fill="#FFDAB9" stroke="#4E2C23" stroke-width="3" stroke-linejoin="round"/><g transform="matrix(1.135 0.226 -0.344 1.105 410.5 436.3)" fill="none" stroke="#3a1a12" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-car"/></g></svg><svg class="scr5" viewBox="0 0 600 862"><path d="M403.8 422.0L481.0 431.5L453.6 520.0L379.5 499.3z" fill="#FFF4E8" stroke="#4E2C23" stroke-width="3" stroke-linejoin="round"/><g transform="matrix(1.135 0.226 -0.344 1.105 410.5 436.3)" fill="none" stroke="#3a1a12" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-moto"/></g></svg><svg class="scr5" viewBox="0 0 600 862"><path d="M403.8 422.0L481.0 431.5L453.6 520.0L379.5 499.3z" fill="#FFF4E8" stroke="#4E2C23" stroke-width="3" stroke-linejoin="round"/><g transform="matrix(1.135 0.226 -0.344 1.105 410.5 436.3)" fill="none" stroke="#3a1a12" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-school"/></g></svg><svg class="scr5" viewBox="0 0 600 862"><path d="M403.8 422.0L481.0 431.5L453.6 520.0L379.5 499.3z" fill="#FFDAB9" stroke="#4E2C23" stroke-width="3" stroke-linejoin="round"/><g transform="matrix(1.135 0.226 -0.344 1.105 410.5 436.3)" fill="none" stroke="#3a1a12" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-med"/></g></svg></div></div><b>HR</b></div><img class="fly" id="fly" src="img/folder.webp" alt=""></div>
-    <div class="bye" id="bye"><p class="q4">What still needs a walk at your office?</p><a href="https://www.linkedin.com/in/fauzanrachmansyah/" target="_blank" rel="noopener">Fauzan on LinkedIn<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L18 6M9 5h10v10"/></svg></a>
-      <p class="sig"><b><span class="nt">Designed and built</span><span class="only">Built</span> by Fauzan Rahmansyah</b>, HC Data Analyst<br>Loanna and her colleagues are examples. The results are real.</p></div>
+    <div class="bye" id="bye"><p class="q4">What still needs a walk at your office?</p>
+      <p class="sig">Loanna and her colleagues are examples. The results are real.</p></div>
   </div>
+  <div class="behind" id="behind"><ul class="skills" id="skills"><li><div class="pic" data-p="rules"></div><div class="t7"><b>Loan rules in code</b><p>Everyone gets the same answer.</p><div class="tools"><span>JavaScript</span></div></div></li><li><div class="pic" data-p="pages"></div><div class="t7"><b>Five small web pages</b><p>One simple page for each job.</p><div class="tools"><span>HTML</span><span>CSS</span><span>JavaScript</span></div></div></li><li><div class="pic" data-p="login"></div><div class="t7"><b>Login check</b><p>Only the right boss can say yes.</p><div class="tools"><span>Google Apps Script</span></div></div></li><li><div class="pic" data-p="mail"></div><div class="t7"><b>Automatic email and PDF</b><p>Nobody carries paper.</p><div class="tools"><span>Gmail</span><span>Google Drive</span></div></div></li><li><div class="pic" data-p="save"></div><div class="t7"><b>Save lock</b><p>Two people cannot overwrite each other.</p><div class="tools"><span>Google Apps Script</span></div></div></li><li><div class="pic" data-p="one"></div><div class="t7"><b>One shared record</b><p>HR never types it again.</p><div class="tools"><span>Google Sheets</span></div></div></li></ul>
+    <div class="bye2" id="bye2"><p><b><span class="nt in">Designed and built</span><span class="only">Built</span> by Fauzan Rahmansyah</b><span>HC Data Analyst</span></p><a href="https://www.linkedin.com/in/fauzanrachmansyah/" target="_blank" rel="noopener">Fauzan on LinkedIn<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L18 6M9 5h10v10"/></svg></a></div></div>
   <div class="cover" id="cover">
     <div class="skirt" id="skirt"></div><div class="floor0" id="floor0"><svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path d="M60 40H330M420 26H640M720 52H980M180 92H520M640 104H900M20 142H260M400 158H760" /></svg></div>
     <svg class="door0" id="door0" viewBox="0 0 330 800" aria-hidden="true" stroke="#4E2C23" stroke-width="5" stroke-linejoin="round"><path id="dA" fill="#6b3f31"/><path id="dB" fill="#8a5845"/><path id="dC" fill="#7d4d3b" stroke-width="4"/><rect x="44" y="352" width="34" height="100" rx="7" fill="#FFDAB9"/><path d="M61 424v10" stroke-width="7" stroke-linecap="round"/><path d="M61 372H116a8 8 0 0 1 0 17H61z" fill="#FFDAB9"/><circle cx="61" cy="380" r="11" fill="#FFDAB9"/></svg><b class="plate0" id="plate0">Her boss</b>
     <h1 id="coverWords">Can Loanna <br class="m">get <br class="d">her loan <br class="m">approved <br><em>without leaving <br>her chair?</em></h1>
     <div class="track0" id="track0"></div><svg class="sheet0" viewBox="0 0 120 90" aria-hidden="true"><path d="M34 6L116 14L88 84L4 74Z" fill="#fff" stroke="#4E2C23" stroke-width="4" stroke-linejoin="round"/><path d="M44 24l50 5M37 40l50 5M30 56l30 3" stroke="#e0a98c" stroke-width="5" stroke-linecap="round"/></svg><svg class="sheet0" viewBox="0 0 120 90" aria-hidden="true"><path d="M34 6L116 14L88 84L4 74Z" fill="#fff" stroke="#4E2C23" stroke-width="4" stroke-linejoin="round"/><path d="M44 24l50 5M37 40l50 5M30 56l30 3" stroke="#e0a98c" stroke-width="5" stroke-linecap="round"/></svg><svg class="sheet0" viewBox="0 0 120 90" aria-hidden="true"><path d="M34 6L116 14L88 84L4 74Z" fill="#fff" stroke="#4E2C23" stroke-width="4" stroke-linejoin="round"/><path d="M44 24l50 5M37 40l50 5M30 56l30 3" stroke="#e0a98c" stroke-width="5" stroke-linecap="round"/></svg>
     <div class="roll" id="roll"><i></i><img id="coverHer" src="img/roll.webp" alt="Loanna rolls down the office hallway on her chair with her red folder. She stretches out her hand, but it stops just before the handle of her boss’s door."></div>
-    <div class="start0" id="start0"><div class="btns"><button class="main" id="begin">Start the story<svg viewBox="0 0 18 26" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v21M2 16l7 7 7-7"/></svg></button><button class="alt" id="toEnd">See the results</button></div>
+    <div class="start0" id="start0"><div class="btns"><button class="main" id="begin">Start the story<svg viewBox="0 0 26 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9h21M16 2l7 7-7 7"/></svg></button><button class="alt" id="toEnd">See the results</button></div>
       <p class="by">A short office story by Fauzan Rahmansyah</p></div>
   </div>
   <div class="say" id="say" aria-live="polite">
@@ -703,14 +853,15 @@ button:focus-visible{outline:3px solid var(--peach);outline-offset:2px;border-ra
     <div class="b"><h2>But only her two bosses can say yes.</h2><p>Every yes keeps a name, a date and a note.</p></div>
     <div class="b"><h2>So HR never types it again.</h2><p>Every loan arrives complete, with both yeses.</p></div>
     <div class="b"><h2>But what if someone asks next year?</h2><p>No more searching. Every loan is one row, from start to finish.</p></div>
-    <div class="b"><h2>So she knows where her loan is.</h2><p>The door is still closed, but her screen shows every step. A home needs 7, school fees only 5.</p></div>
+    <div class="b"><h2>So she knows where her loan is.</h2><p>Her screen shows every step: 7 for a home, 5 for school fees.</p></div>
     <div class="b"><h2>Both bosses said yes. She never left her chair.</h2><p>Some papers still need a real signature. But nobody walks a form from door to door.</p></div>
     <div class="b"><h2>But Loanna is not the only one.</h2><p>A car, a motorbike, school fees, a hospital bill. One portal handles them all.</p></div>
     <div class="b"><h2>So the portal is always busy.</h2><p>Real numbers from the real portal, all loans together.</p></div>
     <div class="b"><h2>Now they all see the same loan.</h2><p>A home, a car or school fees: nobody carries it, and nobody has to ask where it is.</p></div>
+    <div class="b seven17"><h2>Behind the story</h2><p>Six techniques and the tools that keep Loanna in her chair.</p></div>
   </div>
   <button class="how off" id="how" aria-expanded="false" aria-controls="why"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>Why it matters</button>
-  <button class="how codeb off" id="codeb" aria-expanded="false" aria-controls="code" aria-label="See the code"><svg viewBox="0 0 34 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L2 12l7 8M25 4l7 8-7 8M20 3l-6 18"/></svg><span class="full">See the code</span><span class="only">Code</span></button>
+  <button class="how codeb off" id="codeb" aria-expanded="false" aria-controls="code" ><svg viewBox="0 0 34 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h22v14H6zM2 21.500h30"/></svg><span id="codebT">Look inside</span></button>
   <button class="how off" id="builtb" aria-expanded="false" aria-controls="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>How it is built</button>
   <div class="shadeout off" id="shadeout"></div>
   <div class="plan off" id="plan" role="dialog" aria-labelledby="planT"><div class="ph" id="ph"><h3 id="planT">Five small web pages. Four share one record.</h3><button id="shut4" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button></div>
@@ -718,14 +869,15 @@ button:focus-visible{outline:3px solid var(--peach);outline-offset:2px;border-ra
       <div class="base rules"><span><b>Loan rules</b>The company’s limits</span></div><div class="base shared"><img src="img/folder.webp" alt=""><span><b>One shared record</b><span class="long1">Written once. Used by all four pages.</span><span class="only">Written once. The four pages above use it.</span></span></div></div>
     <p class="made" id="made">Built with Google Apps Script and Google Sheets.</p>
   </div>
-  <div class="why code off" id="code" role="dialog" aria-labelledby="codeT"><header><span id="codeT"></span><button id="shut2" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button></header>
-    <div class="two"><div class="ask3"><p id="codeQ"></p><div class="who" id="who3"></div><p class="said" id="said" role="status"></p><p class="why3" id="codeW"></p></div>
+  <div class="why code off" id="code" role="dialog" aria-labelledby="codeT"><header><span id="codeT"></span><div class="tabs" id="tabs" role="tablist"><button type="button" role="tab" id="tabS" aria-controls="scr">Screen</button><button type="button" role="tab" id="tabC" aria-controls="src2">Code</button></div><button id="shut2" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button></header>
+    <div class="scr real" id="scr" role="tabpanel" aria-labelledby="tabS"></div>
+    <div class="two" id="src2"><div class="ask3"><p id="codeQ"></p><div class="who" id="who3"></div><p class="said" id="said" role="status"></p><p class="why3" id="codeW"></p></div>
     <div class="src"><small id="codeF"></small><ol id="codeL"></ol><div class="more3"><a id="repo" href="https://github.com/fauzanr-hub/loanna/tree/main/sample-code" target="_blank" rel="noopener">See the full code on GitHub<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L18 6M9 5h10v10"/></svg></a></div></div></div>
-    <p class="real">This is sample code, written again for this story. The company’s own code stays private.</p></div>
+    <p class="real" id="real"></p></div>
   <div class="why off" id="why" role="dialog" aria-label="Why it matters"><header><span id="whyT"></span><button id="shut" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button></header><ol class="comic" id="comic"></ol><div class="foot"><div class="ratio"><b></b><span></span></div><div class="made2"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-type"/></svg><span><b>How it is built</b><span id="built"></span></span></div></div></div>
   <button class="skip off" id="skip"><svg class="ic" style="stroke:currentColor" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-flag"/></svg>See the results</button>
   <ol class="dots" id="dots"></ol>
-  <button class="next" id="next"><span>Scroll</span><svg viewBox="0 0 18 26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v21M2 16l7 7 7-7"/></svg></button>
+  <button class="next" id="next"><span>Next</span><svg viewBox="0 0 26 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9h21M16 2l7 7-7 7"/></svg></button>
   <div class="veil" id="veil"></div>
 </main>
 <script>
@@ -739,10 +891,10 @@ const pop=(t,a,b)=>{t=clamp((t-a)/(b-a));return t<=0?0:1+2.2*Math.pow(t-1,3)+1.2
 
 // The whole story is one film. Each scene plays its own piece of it and then waits.
 // LONG says how many seconds each scene takes. ENDS are the moments where they stop.
-const LONG=[2.2,2.4,2.6,4.9,3,3.5,5.2,5,4.3,5.5,3.5,4.4,4.8,3,3.6,4.6,4.2];
+const LONG=[2.2,2.4,2.6,4.9,3,3.5,5.2,5,4.3,5.5,3.5,4.4,4.8,3,3.6,4.6,4.2,2.8];
 const ENDS=LONG.map((_,i)=>+LONG.slice(0,i+1).reduce((a,b)=>a+b).toFixed(2)),from=i=>i?ENDS[i-1]:0;
 // Most pictures were drawn on an older clock. This gives, for each scene, the time on that clock.
-const CLOCK=[u=>0,u=>Math.max(0,u-.7),u=>1.6+u,u=>3.9+u*6.1/4.9,u=>10+u,u=>13+u*1.8/3.5,u=>14.8+u*5.7/5.2,u=>20.5+Math.min(u,1),u=>21.5+u*3.1/4.3,u=>24.6+u,u=>30.1+u,u=>33.6,u=>33.6+Math.min(u,4.1),u=>37.7+Math.min(u,2.6),u=>40.3,u=>40.3,u=>40.8+u];
+const CLOCK=[u=>0,u=>Math.max(0,u-.7),u=>1.6+u,u=>3.9+u*6.1/4.9,u=>10+u,u=>13+u*1.8/3.5,u=>14.8+u*5.7/5.2,u=>20.5+Math.min(u,1),u=>21.5+u*3.1/4.3,u=>24.6+u,u=>30.1+u,u=>33.6,u=>33.6+Math.min(u,4.1),u=>37.7+Math.min(u,2.6),u=>40.3,u=>40.3,u=>40.8+u,u=>45+u];
 let S=0,U=0;            // the scene, and the seconds inside it
 
 // Each pose: the point between the feet, inside its own picture. All poses are about 1000 units tall.
@@ -832,7 +984,7 @@ function film(t){
   const l=ease(t,14.85,15.9); $('bright').style.clipPath=`inset(0 ${100-100*l}% 0 0)`; $('bright').style.visibility=l>0?'visible':'hidden';
   stage.classList.toggle('lightup',l>.6);stage.classList.toggle('atcover',S===0||(S===1&&U<.45));
   if(l>0)drawBright(t);
-  drawRoom(t);drawData();drawSteps();drawOut(t);drawStreet();drawBack(t);drawCover();drawDark();
+  drawRoom(t);drawData();drawSteps();drawOut(t);drawStreet();drawBack(t);drawBehind();drawCover();drawDark();
 }
 
 // ---------- Part 2: the same hallway, now bright ----------
@@ -1105,6 +1257,26 @@ function drawBack(t){
   drawTurn();
   const y=after(16,3,3.5);$('bye').style.opacity=y;$('bye').style.transform=`translateY(${(1-y)*18}px)`;
 }
+// A picture is: file, width in %, left in %, top in %, small icon, dark or not.
+const PIC={her:['loanna-desk',150,-34,-26],hr:['hr-calm',150,-22,-22],busy:['hr-lit',118,-16,-34,1],boss:['boss1',128,-14,-12],boss2:['boss2',128,-14,-12],glad:['loanna-happy',62,19,-4],walk:['a1',150,-40,-20,1],folder:['folder',46,10,14],
+ over:['over',165,-6,-36],hands:['typing',150,-28,-62],line:['line',104,-2,0],watch:['q4',47,22,6,1],alone:['alone',104,-2,0],tea:['tea',118,-8,-2],room:['room',225,-52,-46]};
+const icon=n=>`<svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+// the last page: what it is made of
+const skills=[...$('skills').children],PIC17={rules:['her',250,-88,-20,'calc'],pages:['hands',230,-60,-40,'type'],login:['boss',215,-58,-3,'lock'],mail:['tea',200,-14,-2,'mail'],save:['hr',240,-60,-16,'key'],one:['folder',96,2,20,'row']};
+skills.forEach(e=>{const p=e.firstElementChild,[k,z,x,y,i]=PIC17[p.dataset.p];p.innerHTML=`<i style="width:${z}%;left:${x}%;top:${y}%;height:400%;background-image:url(img/${PIC[k][0]}.webp);background-size:100% auto"></i>${icon(i)}`});
+function drawBehind(){
+  const l=S===17?ease(U,0,.85):0,e=$('behind');wipeIn(e,l);if(!l)return;
+  skills.forEach((c,i)=>{const v=ease(U,.75+i*.2,1.15+i*.2);c.style.opacity=v;c.style.transform=`translateY(${(1-v)*22}px)`});
+  const y=ease(U,2.2,2.7);$('bye2').style.opacity=y;
+}
+function placeBehind(edge,top){
+  const b=$('bye2'),u=$('skills'),x=phone?16:edge,cols=phone?1:3,rows=6/cols,g=phone?(H<700?5:8):clamp(W*.014,10,24),end=phone?72:H<480?46:clamp(H*.085,58,76);
+  b.style.left=b.style.right=x+'px';b.style.bottom=end+'px';b.style.display=!phone&&H<480?'none':'';
+  u.classList.toggle('flat7',!phone&&H<480);const t=top+(phone?10:clamp(H*.035,8,30)),room=H-end-b.offsetHeight-(phone?10:clamp(H*.03,8,24))-t,rh=Math.min((room-g*(rows-1))/rows,phone?110:W*.19),cw=((W-2*x)-g*(cols-1))/cols;
+  u.style.cssText=`left:${x}px;right:${x}px;top:${t+Math.max(0,(room-rh*rows-g*(rows-1))*.4)}px;gap:${g}px;grid-template-columns:repeat(${cols},1fr);grid-auto-rows:${rh}px`;
+  const pw=!phone&&H<480?rh:phone?Math.min(rh*1.25,cw*.27):Math.min(cw*.37,rh*.95);u.style.setProperty('--pw7',pw+'px');u.style.setProperty('--wp',(phone?Math.min(rh*1.1,90):Math.min(rh*.85,pw*.95))+'px');
+  u.style.setProperty('--f7',(phone?clamp(rh*.17,11.5,17):clamp(Math.min(cw*.042,rh*.088),11.5,21))+'px');
+}
 // one round: Loanna, then each colleague, then Loanna again. from and to are loans, v goes from 0 to 1
 const LAY=[...document.querySelectorAll('.lay5')],SCR=[...document.querySelectorAll('.cell')].slice(1).map(e=>[...e.querySelectorAll('.scr5')]),WHO4=['Loanna: a home','Colleague: a car','Colleague: a motorbike','Colleague: school fees','Colleague: hospital bill'];
 let turn={from:0,to:0,v:1};
@@ -1116,7 +1288,7 @@ function drawTurn(){
 }
 function tour(){
   const me=run,t0=performance.now(),each=2300;
-  const f=n=>{if(me!==run||here!==ENDS.length-1)return;const t=Math.max(0,n-t0),k=Math.floor(t/each),done=k>=5;turn=done?{from:0,to:0,v:1}:{from:k,to:(k+1)%5,v:clamp((t-k*each-1150)/1150)};drawTurn();if(!done)requestAnimationFrame(f)};requestAnimationFrame(f);
+  const f=n=>{if(me!==run||here!==16)return;const t=Math.max(0,n-t0),k=Math.floor(t/each),done=k>=5;turn=done?{from:0,to:0,v:1}:{from:k,to:(k+1)%5,v:clamp((t-k*each-1150)/1150)};drawTurn();if(!done)requestAnimationFrame(f)};requestAnimationFrame(f);
 }
 // Everything that has to be measured again when the window changes.
 function placeMore(){
@@ -1156,11 +1328,11 @@ function placeMore(){
   // the way home
   const at=(e,l,t,w,h)=>{e.style.left=l+'px';e.style.top=t+'px';if(w)e.style.width=w+'px';if(h)e.style.height=h+'px'};
   const top=head(13)+(phone?32:20),foot=H*(phone?.865:.93),gy=H*(phone?.74:.74);
-  for(const i of[11,13,14,15,16])words[i].style.width=phone?'':Math.min(W*(i===13?.72:.66),W-2*edge)+'px';
+  for(const i of[11,13,14,15,16,17])words[i].style.width=phone?'':Math.min(W*(i===13?.72:.66),W-2*edge)+'px';
   const under13=head(13)+18+116,lh=phone?Math.min(H*.36,foot-under13):Math.min(foot-top-8,H*.64),lw=lh*.403,hw=phone?Math.min(W*.5,(gy+H*.02-under13+6)*520/454):Math.min(H*.62,W*.34),hh=hw*480/520,hx=W-hw-(phone?14:edge*.7),hy=gy-hh*(454/480)+H*.02,lx=phone?20:edge+W*.02;
   at($('happy'),lx,foot-lh,lw,lh);at($('under'),lx-lw*.02,foot-lh*.035,lw*1.05,lh*.06);at($('house'),hx,hy,hw,hh);
   yard={sun:hw*.72,lx,lw,lh,foot,hx,hw,hh,hy,gy};set($('out'),'--sun',yard.sun);at($('sun'),hx-hw*.12,hy-hh*.12);
-  placeStreet(edge,head(14));placeSigns(edge,head(15));placeData(edge,head(11));placeCover(edge);placeWhy();
+  placeStreet(edge,head(14));placeSigns(edge,head(15));placeData(edge,head(11));placeCover(edge);placeWhy();placeBehind(edge,head(17));
   {const dx=hx+hw*.504,dy=hy+hh*.975,a=hw*.12,x0=-20,L=x=>x.toFixed(0);
    $('land').innerHTML=`<path d="M0 ${L(gy-H*.03)}Q${L(W*.3)} ${L(gy-H*.1)} ${L(W*.62)} ${L(gy-H*.015)}T${W} ${L(gy-H*.04)}V${H}H0z" fill="#fee9d6"/><path d="M0 ${L(gy+H*.035)}Q${L(W*.4)} ${L(gy-H*.035)} ${W} ${L(gy+H*.01)}V${H}H0z" fill="#fed0a8"/><path d="M${L(dx-a)} ${L(dy)}C${L(dx-a*1.2)} ${L(mix(dy,foot,.7))} ${L(mix(x0,dx,.5))} ${L(mix(dy,foot,.55))} ${L(x0)} ${L(foot-H*.045)}L${L(x0)} ${L(foot+H*.03)}C${L(mix(x0,dx,.6))} ${L(foot+H*.03)} ${L(dx+a*1.3)} ${L(foot)} ${L(dx+a)} ${L(dy)}z" fill="#fff7ef" class="lane"/><path d="M0 ${L(foot-H*.075)}Q${L(W*.5)} ${L(foot-H*.115)} ${W} ${L(foot-H*.085)}V${L(foot-H*(phone?.01:.045))}Q${L(W*.5)} ${L(foot-H*(phone?.02:.06))} 0 ${L(foot-H*(phone?0:.045))}z" fill="#fff7ef" class="lane" opacity="0"${phone?' stroke="none"':""}/>`}
   // behind the portal
@@ -1212,9 +1384,6 @@ KIND6.forEach((b,i)=>b.addEventListener('click',()=>{if(playing||here!==6)return
 
 // ---------- One scroll, one scene ----------
 // Why it matters: three pictures (what it does, what gets easier, why people care), one ratio, and how it is built.
-// A picture is: file, width in %, left in %, top in %, small icon, dark or not.
-const PIC={her:['loanna-desk',150,-34,-26],hr:['hr-calm',150,-22,-22],busy:['hr-lit',118,-16,-34,1],boss:['boss1',128,-14,-12],boss2:['boss2',128,-14,-12],glad:['loanna-happy',62,19,-4],walk:['a1',150,-40,-20,1],folder:['folder',46,10,14],
- over:['over',165,-6,-36],hands:['typing',150,-28,-62],line:['line',104,-2,0],watch:['q4',47,22,6,1],alone:['alone',104,-2,0],tea:['tea',118,-8,-2],room:['room',225,-52,-46]};
 const HOW={
  6:['She can check the amount alone',['over','calc','Answers “how much can I borrow?” at any hour.'],['line','ask','HR does not have to answer one by one.'],['glad','house','She can plan before she asks.'],'2 in 3','people came back to check again.','calc','The company’s loan rules became one formula. The monthly payment must stay under 35% of the salary.'],
  7:['The form only asks what fits',['hands','docs','Shows only the questions for her kind of loan.'],['folder','ok','She knows which papers to add before she starts.'],['hr','lens','HR never receives half a form.'],'51 or 75','questions. School fees ask less than a home.','steps','Each answer switches parts of the form on or off. A missing answer stops the form before it is sent.'],
@@ -1223,8 +1392,7 @@ const HOW={
  10:['Write it once, use it everywhere',['her','type','Her answers go straight to HR.'],['hr','lens','HR reads the form. Nobody types it again.'],['busy','ban','No second typing means no copy mistakes.'],'1 time, not 2','is how often each answer is typed.','row','Four small web pages share one Google Sheet. What Loanna writes is what HR reads.'],
  11:['Ready for any question, even next year',['folder','row','Keeps one neat row for every loan.'],['busy','lens','One place to look. No piles of paper.'],['boss2','ok','A check takes a look, not a search.'],'Every step','of HR’s work leaves a date behind.','row','114 columns, always in the same order. The bosses’ decisions also keep an account and a note.'],
  12:['She never has to ask around',['tea','steps','Shows every step that is done.'],['hr','ask','HR does not have to look it up for her.'],['room','day','Waiting is easier when you can see it move.'],'10 looks','at the status page for every loan sent.','steps','Every finished step is saved with its date. The page opens with the loan number and employee ID.']};
-const icon=n=>`<svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-${n}"/></svg>`;
-const CODE={"6": {"title": "How does it know what is safe?", "file": "Calculator.js", "lines": [[16, "function checkLoan(salary, amount, loanType, months) {", 0], [17, "  const type = SETTINGS.loanTypes[loanType];", -1], [18, "  if (!type) throw new Error('Please choose a type of loan.');", -1], [19, "  if (!(salary > 0) || !(amount > 0)) throw new Error('Salary and amount must be more than zero.');", -1], [20, "  if (!(months >= 1 && months <= type.maxMonths)) {", -1], [21, "    throw new Error(`Please choose 1 to ${type.maxMonths} months.`);", -1], [22, "  }", -1], [23, "", 0], [24, "  const payment = monthlyPayment(amount, type.yearlyRate, months);", 1], [25, "  const limit = salary * SETTINGS.payLimit;", 2], [26, "  return {", 0], [27, "    payment: Math.round(payment),", -1], [28, "    partOfSalary: payment / salary,", -1], [29, "    safe: payment <= limit,", 3], [30, "    largestAmount: Math.floor(largestAmount(limit, type.yearlyRate, months)),", -1], [31, "  };", 0], [32, "}", 0]], "ask": "Loanna earns <b>Rp 10 million<\/b> a month. How much does she ask for?", "why": "The company’s loan rules became one formula. So the answer is the same for everyone, at any hour.", "who": [["money", "Rp 300 million"], ["money", "Rp 500 million"], ["money", "Rp 800 million"]], "out": [["ok", "Yes, safe to borrow.", {"1": "Rp 2 million a month", "2": "Rp 3.5 million", "3": "Yes"}, []], ["ok", "Yes, but close to the limit.", {"1": "Rp 3.3 million a month", "2": "Rp 3.5 million", "3": "Yes"}, []], ["ban", "No, over the limit.", {"1": "Rp 5.3 million a month", "2": "Rp 3.5 million", "3": "No"}, [3]]]}, "7": {"title": "How does the form know what to ask?", "file": "FormPlan.js", "lines": [[15, "  { key: 'partner', title: 'Your partner', onlyIf: { married: 'yes' }, fields: [", 1], [16, "    { key: 'partnerName', label: 'Name' },", -1], [17, "    { key: 'partnerJob', label: 'Job' },", -1], [18, "  ] },", -1], [19, "  { key: 'relative', title: 'A close relative', fields: [", 0], [20, "    { key: 'relativeName', label: 'Name' },", -1], [21, "    { key: 'relativePhone', label: 'Phone number', type: 'tel' },", -1], [22, "  ] },", -1], [23, "  { key: 'loan', title: 'The loan', fields: [", 0], [24, "    { key: 'loanType', label: 'Loan for', options: ['cash', 'home', 'car'] },", -1], [25, "    { key: 'amount', label: 'Amount', type: 'number' },", -1], [26, "    { key: 'months', label: 'Months to pay back', type: 'number' },", -1], [27, "  ] },", -1], [28, "  { key: 'house', title: 'The house', onlyIf: { loanType: 'home' }, fields: [", 2], [29, "    { key: 'houseAddress', label: 'Address of the house' },", -1], [30, "    { key: 'housePrice', label: 'Price', type: 'number' },", -1], [31, "  ] },", -1], [32, "  { key: 'car', title: 'The car', onlyIf: { loanType: 'car' }, fields: [", 3], [33, "    { key: 'carModel', label: 'Brand and model' },", -1], [34, "    { key: 'carPrice', label: 'Price', type: 'number' },", -1], [35, "  ] },", -1], [36, "  { key: 'papers', title: 'Papers to add', fields: [", -1], [37, "    { key: 'idCard', label: 'ID card', type: 'file' },", -1]], "ask": "What does she want, and is she married?", "why": "Each part says when it is needed. The page and the server read the same list, so they always agree.", "who": [["house", "A home, married"], ["car", "A car, single"], ["money", "School fees, single"]], "out": [["docs", "The form adds her partner and the house.", {"1": "Added", "2": "Added", "3": "Left out"}, [1, 2]], ["docs", "The form adds the car.", {"1": "Left out", "2": "Left out", "3": "Added"}, [3]], ["ok", "The form adds nothing. It stays short.", {"1": "Left out", "2": "Left out", "3": "Left out"}, []]]}, "8": {"title": "What happens after one click?", "file": "SendForm.js", "lines": [[5, "function sendForm(form) {", 0], [6, "  const missing = stillMissing(form);", -1], [7, "  if (missing.length) throw new Error(`Please fill in: ${missing.join(', ')}.`);", -1], [0, "", 0], [40, "  // Job 5: turn the answers into a PDF.", 0], [41, "  loan.pdfId = makePdf_(loan);", 1], [42, "", 0], [43, "  // Job 6: let both bosses read the folder. They cannot change anything.", 0], [44, "  [loan.firstBoss, loan.secondBoss].forEach(email => letRead_(folder.getId(), email));", 2], [45, "", 0], [46, "  // Job 7: write one row. Every other page reads this row, so nobody types it again.", 0], [47, "  oneAtATime_(() => new Table('Loans').add(loan));", -1], [48, "", 0], [49, "  // Job 8: email the first boss with a link to the approval page.", 0], [50, "  sendMail_('pleaseDecide', loan.firstBoss, loan);", 3], [51, "", 0], [52, "  return { loanNo };", -1], [53, "}", 0]], "ask": "She clicked “Send”. Choose a job to see its line.", "why": "These are jobs 5 to 8. The form is checked before the first job starts, so a wrong form leaves nothing behind.", "who": [["pdf", "Make the PDF"], ["two", "Let both bosses read it"], ["mail", "Email her boss"]], "out": [["ok", "Her answers become one PDF.", {"1": "One PDF"}, [1]], ["ok", "Both can read it. They cannot change it.", {"2": "Only reading"}, [2]], ["ok", "Her boss gets an email with a link.", {"3": "Sent"}, [3]]]}, "9": {"title": "How does it know who is at the door?", "file": "Approval.js", "lines": [[8, "function decide(loanNo, answer, note) {", 0], [9, "  if (!['yes', 'no'].includes(answer)) throw new Error('Please answer yes or no.');", -1], [10, "", 0], [11, "  // Google tells the server who is signed in.", 0], [12, "  // A name sent by the browser is never trusted.", 0], [13, "  const visitor = signedInEmail_();", 1], [14, "", 0], [15, "  return oneAtATime_(() => {", -1], [16, "    const loans = new Table('Loans');", -1], [17, "    const loan = loans.find(row => row.loanNo === loanNo);", -1], [18, "    const seat = loan && SEATS.find(({ state }) => state === loan.state);", -1], [19, "    if (!seat) throw new Error('This loan is not waiting for an answer.');", -1], [20, "", 0], [21, "    const rightBoss = loan[`${seat.key}Boss`];", 2], [22, "    if (visitor !== rightBoss) {", 3], [23, "      throw new Error('Locked: it is not your turn to decide.');", 3], [24, "    }", 0], [25, "", 0], [26, "    // Every answer keeps its date and its note.", -1], [27, "    loans.change(loan, {", -1], [28, "      [`${seat.key}Answer`]: answer,", -1]], "ask": "The loan waits for <b>her boss<\/b>. Who opens it?", "why": "The server asks Google who is signed in. So nobody can just type a boss’s name.", "who": [[{"f": "face0"}, "Colleague"], [{"f": "face1"}, "Her boss"], [{"f": "face2"}, "Her boss’s boss"]], "out": [["lock", "Locked. Not her boss.", {"1": "Colleague", "2": "Her boss", "3": "Not the same"}, [3]], ["ok", "Open. Her boss can decide.", {"1": "Her boss", "2": "Her boss", "3": "Same person"}, []], ["lock", "Locked. It is not her turn yet.", {"1": "Her boss’s boss", "2": "Her boss", "3": "Not the same"}, [3]]]}, "11": {"title": "How does every step get its date?", "file": "HrDesk.js", "lines": [[16, "/** Puts a date on the next step. Steps cannot be skipped or done twice. */", 0], [17, "function finishStep(loanNo, stepKey) {", 0], [18, "  onlyHr_();", -1], [19, "  return oneAtATime_(() => {", -1], [20, "    const loans = new Table('Loans');", -1], [21, "    const loan = loans.find(row => row.loanNo === loanNo && row.state === 'with HR');", -1], [22, "    if (!loan) throw new Error('This loan is not with HR.');", -1], [23, "", 0], [24, "    const next = stepsFor_(loan).find(step => !loan[step.key]);", 1], [25, "    if (!next || next.key !== stepKey) throw new Error(`The next step is: ${next ? next.label : 'none'}.`);", 2], [26, "", 0], [27, "    const isLast = stepsFor_(loan).slice(-1)[0].key === stepKey;", -1], [28, "    loans.change(loan, { [stepKey]: new Date(), ...(isLast ? { state: 'paid' } : {}) });", 3], [29, "    if (isLast) sendMail_('paid', loan.email, loan);", -1], [30, "    return hrList();", -1], [31, "  });", -1], [32, "}", -1]], "ask": "The loan committee said yes. What does HR click next?", "why": "The date goes into the same row. So no step can be skipped, and no step can be done twice.", "who": [["day", "Set the signing day"], ["money", "Pay the money"], ["lens", "Check the papers"]], "out": [["ok", "Saved, with today’s date.", {"1": "Set the signing day", "2": "The same step", "3": "Date saved"}, [3]], ["ban", "Stopped. The signing day comes first.", {"1": "Set the signing day", "2": "Not the next step"}, [2]], ["ban", "Stopped. That step is already done.", {"1": "Set the signing day", "2": "Not the next step"}, [2]]]}, "16": {"title": "How does each person get the right page?", "file": "Web.js", "lines": [[1, "const PAGES = {", 0], [2, "  calculator: 'How much can I borrow?',", -1], [3, "  form: 'Ask for a loan',", -1], [4, "  approve: 'A loan needs your answer',", 2], [5, "  hr: 'Loans at HR',", 3], [6, "  status: 'Where is my loan?',", 1], [7, "};", 0], [8, "", 0], [9, "/** One address, five pages: ?page=calculator, form, approve, hr or status. */", 0], [10, "function doGet(event) {", 0], [11, "  const wanted = event && event.parameter && event.parameter.page;", 4], [12, "  const page = Object.keys(PAGES).includes(wanted) ? wanted : 'calculator';", -1], [13, "  const template = HtmlService.createTemplateFromFile(`pages/${page}`);", -1], [14, "  template.loanNo = (event && event.parameter && event.parameter.loan) || '';", -1], [15, "  template.title = PAGES[page];", 5], [16, "  return template.evaluate()", -1], [17, "    .setTitle(PAGES[page])", -1], [18, "    .addMetaTag('viewport', 'width=device-width, initial-scale=1');", -1], [19, "}", 0]], "ask": "Everybody uses the same web address. Who opens it?", "why": "The last word of the address picks the page. The pages for her bosses and for HR also check who is signed in.", "who": [[{"f": "faceL"}, "Loanna"], [{"f": "face1"}, "Her boss"], [{"f": "faceH"}, "HR"]], "out": [["steps", "She sees where her loan is.", {"4": "status", "5": "Where is my loan?"}, [1]], ["ok", "Her boss sees the loan and decides.", {"4": "approve", "5": "A loan needs your answer"}, [2]], ["row", "HR sees the loans that wait.", {"4": "hr", "5": "Loans at HR"}, [3]]]}};
+const CODE={"6": {"title": "How does it know what is safe?", "file": "Calculator.js", "lines": [[16, "function checkLoan(salary, amount, loanType, months) {", 0], [17, "  const type = SETTINGS.loanTypes[loanType];", -1], [18, "  if (!type) throw new Error('Please choose a type of loan.');", -1], [19, "  if (!(salary > 0) || !(amount > 0)) throw new Error('Salary and amount must be more than zero.');", -1], [20, "  if (!(months >= 1 && months <= type.maxMonths)) {", -1], [21, "    throw new Error(`Please choose 1 to ${type.maxMonths} months.`);", -1], [22, "  }", -1], [23, "", 0], [24, "  const payment = monthlyPayment(amount, type.yearlyRate, months);", 1], [25, "  const limit = salary * SETTINGS.payLimit;", 2], [26, "  return {", 0], [27, "    payment: Math.round(payment),", -1], [28, "    partOfSalary: payment / salary,", -1], [29, "    safe: payment <= limit,", 3], [30, "    largestAmount: Math.floor(largestAmount(limit, type.yearlyRate, months)),", -1], [31, "  };", 0], [32, "}", 0]], "ask": "Loanna earns <b>Rp 10 million<\/b> a month. How much does she ask for?", "why": "The company’s loan rules became one formula. So the answer is the same for everyone, at any hour.", "who": [["money", "Rp 300 million"], ["money", "Rp 500 million"], ["money", "Rp 800 million"]], "out": [["ok", "Yes, safe to borrow.", {"1": "Rp 2 million a month", "2": "Rp 3.5 million", "3": "Yes"}, []], ["ok", "Yes, but close to the limit.", {"1": "Rp 3.3 million a month", "2": "Rp 3.5 million", "3": "Yes"}, []], ["ban", "No, over the limit.", {"1": "Rp 5.3 million a month", "2": "Rp 3.5 million", "3": "No"}, [3]]]}, "7": {"title": "How does the form know what to ask?", "file": "FormPlan.js", "lines": [[15, "  { key: 'partner', title: 'Your partner', onlyIf: { married: 'yes' }, fields: [", 1], [16, "    { key: 'partnerName', label: 'Name' },", -1], [17, "    { key: 'partnerJob', label: 'Job' },", -1], [18, "  ] },", -1], [19, "  { key: 'relative', title: 'A close relative', fields: [", 0], [20, "    { key: 'relativeName', label: 'Name' },", -1], [21, "    { key: 'relativePhone', label: 'Phone number', type: 'tel' },", -1], [22, "  ] },", -1], [23, "  { key: 'loan', title: 'The loan', fields: [", 0], [24, "    { key: 'loanType', label: 'Loan for', options: ['cash', 'home', 'car'] },", -1], [25, "    { key: 'amount', label: 'Amount', type: 'number' },", -1], [26, "    { key: 'months', label: 'Months to pay back', type: 'number' },", -1], [27, "  ] },", -1], [28, "  { key: 'house', title: 'The house', onlyIf: { loanType: 'home' }, fields: [", 2], [29, "    { key: 'houseAddress', label: 'Address of the house' },", -1], [30, "    { key: 'housePrice', label: 'Price', type: 'number' },", -1], [31, "  ] },", -1], [32, "  { key: 'car', title: 'The car', onlyIf: { loanType: 'car' }, fields: [", 3], [33, "    { key: 'carModel', label: 'Brand and model' },", -1], [34, "    { key: 'carPrice', label: 'Price', type: 'number' },", -1], [35, "  ] },", -1], [36, "  { key: 'papers', title: 'Papers to add', fields: [", -1], [37, "    { key: 'idCard', label: 'ID card', type: 'file' },", -1]], "ask": "What does she want, and is she married?", "why": "Each part says when it is needed. The page and the server read the same list, so they always agree.", "who": [["house", "A home, married"], ["car", "A car, single"], ["money", "School fees, single"]], "out": [["docs", "The form adds her partner and the house.", {"1": "Added", "2": "Added", "3": "Left out"}, [1, 2]], ["docs", "The form adds the car.", {"1": "Left out", "2": "Left out", "3": "Added"}, [3]], ["ok", "The form adds nothing. It stays short.", {"1": "Left out", "2": "Left out", "3": "Left out"}, []]]}, "8": {"title": "What happens after one click?", "file": "SendForm.js", "lines": [[5, "function sendForm(form) {", 0], [6, "  const missing = stillMissing(form);", -1], [7, "  if (missing.length) throw new Error(`Please fill in: ${missing.join(', ')}.`);", -1], [0, "", 0], [40, "  // Job 5: turn the answers into a PDF.", 0], [41, "  loan.pdfId = makePdf_(loan);", 1], [42, "", 0], [43, "  // Job 6: let both bosses read the folder. They cannot change anything.", 0], [44, "  [loan.firstBoss, loan.secondBoss].forEach(email => letRead_(folder.getId(), email));", 2], [45, "", 0], [46, "  // Job 7: write one row. Every other page reads this row, so nobody types it again.", 0], [47, "  oneAtATime_(() => new Table('Loans').add(loan));", -1], [48, "", 0], [49, "  // Job 8: email the first boss with a link to the approval page.", 0], [50, "  sendMail_('pleaseDecide', loan.firstBoss, loan);", 3], [51, "", 0], [52, "  return { loanNo };", -1], [53, "}", 0]], "ask": "She clicked “Send”. Choose a job to see its line.", "why": "These are jobs 5 to 8. The form is checked before the first job starts, so a wrong form leaves nothing behind.", "who": [["pdf", "Make the PDF"], ["two", "Let both bosses read it"], ["mail", "Email her boss"]], "out": [["ok", "Her answers become one PDF.", {"1": "One PDF"}, [1]], ["ok", "Both can read it. They cannot change it.", {"2": "Only reading"}, [2]], ["ok", "Her boss gets an email with a link.", {"3": "Sent"}, [3]]]}, "9": {"title": "How does it know who is at the door?", "file": "Approval.js", "lines": [[8, "function decide(loanNo, answer, note) {", 0], [9, "  if (!['yes', 'no'].includes(answer)) throw new Error('Please answer yes or no.');", -1], [10, "", 0], [11, "  // Google tells the server who is signed in.", 0], [12, "  // A name sent by the browser is never trusted.", 0], [13, "  const visitor = signedInEmail_();", 1], [14, "", 0], [15, "  return oneAtATime_(() => {", -1], [16, "    const loans = new Table('Loans');", -1], [17, "    const loan = loans.find(row => row.loanNo === loanNo);", -1], [18, "    const seat = loan && SEATS.find(({ state }) => state === loan.state);", -1], [19, "    if (!seat) throw new Error('This loan is not waiting for an answer.');", -1], [20, "", 0], [21, "    const rightBoss = loan[`${seat.key}Boss`];", 2], [22, "    if (visitor !== rightBoss) {", 3], [23, "      throw new Error('Locked: it is not your turn to decide.');", 3], [24, "    }", 0], [25, "", 0], [26, "    // Every answer keeps its date and its note.", -1], [27, "    loans.change(loan, {", -1], [28, "      [`${seat.key}Answer`]: answer,", -1]], "ask": "The loan waits for <b>her boss<\/b>. Who opens it?", "why": "The server asks Google who is signed in. So nobody can just type a boss’s name.", "who": [[{"f": "face0"}, "Colleague"], [{"f": "face1"}, "Her boss"], [{"f": "face2"}, "Her boss’s boss"]], "out": [["lock", "Locked. Not her boss.", {"1": "Colleague", "2": "Her boss", "3": "Not the same"}, [3]], ["ok", "Open. Her boss can decide.", {"1": "Her boss", "2": "Her boss", "3": "Same person"}, []], ["lock", "Locked. It is not her turn yet.", {"1": "Her boss’s boss", "2": "Her boss", "3": "Not the same"}, [3]]]}, "10": {"title": "How does every step get its date?", "file": "HrDesk.js", "lines": [[16, "/** Puts a date on the next step. Steps cannot be skipped or done twice. */", 0], [17, "function finishStep(loanNo, stepKey) {", 0], [18, "  onlyHr_();", -1], [19, "  return oneAtATime_(() => {", -1], [20, "    const loans = new Table('Loans');", -1], [21, "    const loan = loans.find(row => row.loanNo === loanNo && row.state === 'with HR');", -1], [22, "    if (!loan) throw new Error('This loan is not with HR.');", -1], [23, "", 0], [24, "    const next = stepsFor_(loan).find(step => !loan[step.key]);", 1], [25, "    if (!next || next.key !== stepKey) throw new Error(`The next step is: ${next ? next.label : 'none'}.`);", 2], [26, "", 0], [27, "    const isLast = stepsFor_(loan).slice(-1)[0].key === stepKey;", -1], [28, "    loans.change(loan, { [stepKey]: new Date(), ...(isLast ? { state: 'paid' } : {}) });", 3], [29, "    if (isLast) sendMail_('paid', loan.email, loan);", -1], [30, "    return hrList();", -1], [31, "  });", -1], [32, "}", -1]], "ask": "The loan committee said yes. What does HR click next?", "why": "The date goes into the same row. So no step can be skipped, and no step can be done twice.", "who": [["day", "Set the signing day"], ["money", "Pay the money"], ["lens", "Check the papers"]], "out": [["ok", "Saved, with today’s date.", {"1": "Set the signing day", "2": "The same step", "3": "Date saved"}, [3]], ["ban", "Stopped. The signing day comes first.", {"1": "Set the signing day", "2": "Not the next step"}, [2]], ["ban", "Stopped. That step is already done.", {"1": "Set the signing day", "2": "Not the next step"}, [2]]]}, "12": {"title": "How does it find the right loan?", "file": "Status.js", "lines": [[5, "function whereIsMyLoan(loanNo, staffId) {", 0], [6, "  const loan = new Table('Loans')", -1], [7, "    .find(row => row.loanNo === String(loanNo).trim() && sameId_(row.staffId, staffId));", 1], [8, "  if (!loan) throw new Error('No loan fits these two numbers.');", 2], [9, "", 0], [10, "  const day = date => (date ? Utilities.formatDate(new Date(date), Session.getScriptTimeZone(), 'd MMM yyyy') : '');", -1], [11, "  return {", 0], [12, "    state: loan.state,", -1], [13, "    steps: [", 0], [14, "      { label: 'Your boss answered', date: day(loan.firstDate) },", -1], [15, "      { label: 'Your boss’s boss answered', date: day(loan.secondDate) },", -1], [16, "      ...stepsFor_(loan).map(step => ({ label: step.label, date: day(loan[step.key]) })),", 3], [17, "    ],", 0], [18, "  };", 0], [19, "}", 0]], "ask": "She types a loan number and her employee ID. What if one is wrong?", "why": "Both numbers must fit. So a loan number alone is not enough to see a loan.", "who": [["ok", "Both are right"], ["me", "Wrong employee ID"], ["num", "Wrong loan number"]], "out": [["steps", "Found. She sees every step.", {"1": "Both fit", "3": "Every step"}, [3]], ["ban", "Stopped. Nothing is shown.", {"1": "Not a pair", "2": "Stopped"}, [2]], ["ban", "Stopped. Nothing is shown.", {"1": "Not a pair", "2": "Stopped"}, [2]]]}, "17": {"title": "How does each person get the right page?", "file": "Web.js", "lines": [[1, "const PAGES = {", 0], [2, "  calculator: 'How much can I borrow?',", -1], [3, "  form: 'Ask for a loan',", -1], [4, "  approve: 'A loan needs your answer',", 2], [5, "  hr: 'Loans at HR',", 3], [6, "  status: 'Where is my loan?',", 1], [7, "};", 0], [8, "", 0], [9, "/** One address, five pages: ?page=calculator, form, approve, hr or status. */", 0], [10, "function doGet(event) {", 0], [11, "  const wanted = event && event.parameter && event.parameter.page;", 4], [12, "  const page = Object.keys(PAGES).includes(wanted) ? wanted : 'calculator';", -1], [13, "  const template = HtmlService.createTemplateFromFile(`pages/${page}`);", -1], [14, "  template.loanNo = (event && event.parameter && event.parameter.loan) || '';", -1], [15, "  template.title = PAGES[page];", 5], [16, "  return template.evaluate()", -1], [17, "    .setTitle(PAGES[page])", -1], [18, "    .addMetaTag('viewport', 'width=device-width, initial-scale=1');", -1], [19, "}", 0]], "ask": "Everybody uses the same web address. Who opens it?", "why": "The last word of the address picks the page. The pages for her bosses and for HR also check who is signed in.", "who": [[{"f": "faceL"}, "Loanna"], [{"f": "face1"}, "Her boss"], [{"f": "faceH"}, "HR"]], "out": [["steps", "She sees where her loan is.", {"4": "status", "5": "Where is my loan?"}, [1]], ["ok", "Her boss sees the loan and decides.", {"4": "approve", "5": "A loan needs your answer"}, [2]], ["row", "HR sees the loans that wait.", {"4": "hr", "5": "Loans at HR"}, [3]]]}};
 // Colors for the code: comments, texts and key words
 const paint=l=>{const safe=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');return l.replace(/(\/\/.*$|\/\*.*\*\/)|('[^']*'|`[^`]*`)|\b(function|const|return|if|throw|new)\b|[^'`/a-z]+|[a-z]+|./gi,(m,c,s,k)=>c?`<i class="c" style="font-style:normal">${safe(m)}</i>`:s?`<i class="s" style="font-style:normal">${safe(m)}</i>`:k?`<i class="k" style="font-style:normal">${m}</i>`:safe(m))};
 // Somebody tries one of the three buttons: the code shows its values, and the important line lights up
@@ -1237,25 +1405,268 @@ function visit(n){
   $('said').innerHTML=icon(sign)+`<span>${said}</span>`;
 }
 $('who3').addEventListener('click',e=>{const b=e.target.closest('button');if(b)visit([...$('who3').children].indexOf(b))});
+const fit=()=>{const w=$('code');sizeWhy(w);w.classList.toggle('low9',H<480&&!$('scr').hidden&&!!$('hrapp'));if(!$('scr').hidden&&$('hrapp')){const a=$('hrapp');a.style.setProperty('--ah','300px');a.style.setProperty('--ah',clamp(H*.95-w.offsetHeight+300,190,phone?620:560)+'px');return}for(let i=0;i<5&&w.offsetHeight>H*.95;i++)w.style.setProperty('--ws',parseFloat(w.style.getPropertyValue('--ws'))*H*.94/w.offsetHeight+'px')};
+// Two tabs: first what people see, then the code behind it
+function tab(name,page=here){
+  const s=name==='screen';$('scr').hidden=!s;$('src2').hidden=s;$('tabs').hidden=!(here in SCREEN);
+  for(const [id,on] of[['tabS',s],['tabC',!s]]){$(id).classList.toggle('on',on);$(id).setAttribute('aria-selected',on)}
+  $('codeT').textContent=s?SCREEN[page].title:CODE[here].title;
+  $('real').textContent=s?'This is a sample screen with example data. The company’s own portal stays private.':'This is sample code, written again for this story. The company’s own code stays private.';
+  if(s)show2(page);fit();
+}
+$('tabS').addEventListener('click',()=>tab('screen'));$('tabC').addEventListener('click',()=>tab('code'));
 function openCode(on){
-  if(on){open(false);const c=CODE[here];$('codeT').textContent=c.title;$('codeF').textContent=c.file;$('codeQ').innerHTML=c.ask;$('codeW').textContent=c.why;
+  if(on){open(false);const c=CODE[here];$('codeF').textContent=c.file;$('codeQ').innerHTML=c.ask;$('codeW').textContent=c.why;
     $('who3').innerHTML=c.who.map(([p,t])=>`<button type="button"><i${p.f?` style="background-image:url(img/${p.f}.webp)"`:''}>${p.f?'':icon(p)}</i>${t}</button>`).join('');
     const last=c.lines.findLastIndex(l=>l[2]>0);
     $('codeL').innerHTML=c.lines.map(([n,l,k],i)=>`<li data-n="${n||'…'}" data-k="${k}" class="${k<0?'hid':l?'':n?'gap':'jump'}${i>last+4?' late':''}"${k<0?' aria-hidden="true"':''}><span>${paint(l)||' '}</span></li>`).join('');visit(0)}
   $('code').classList.toggle('off',!on);$('shadeout').classList.toggle('off',!on);$('codeb').setAttribute('aria-expanded',on);
   // on a very low screen the letters get smaller, so that everything still fits
-  if(on){const w=$('code');sizeWhy(w);for(let i=0;i<4&&w.offsetHeight>H*.95;i++)w.style.setProperty('--ws',parseFloat(w.style.getPropertyValue('--ws'))*H*.94/w.offsetHeight+'px')}
+  if(on)tab(here in SCREEN?'screen':'code');
   if(on)$('shut2').focus({preventScroll:true});
 }
 $('codeb').addEventListener('click',()=>openCode(true));$('shut2').addEventListener('click',()=>{openCode(false);$('codeb').focus({preventScroll:true})});
 function placeCode(){
-  if(!(here in CODE))return;const b=$('codeb');b.style.right='auto';
+  if(!(here in CODE))return;const b=$('codeb');b.style.right='auto';b.querySelector('path').setAttribute('d',here in SCREEN?'M6 3h22v14H6zM2 21.500h30':'M9 4L2 12l7 8M25 4l7 8-7 8M20 3l-6 18');$('codebT').textContent=here in SCREEN?'Look inside':phone?'Code':'See the code';
   if(!(here in HOW)){b.style.left='auto';b.style.right=Math.max(16,W*.022)+'px';b.style.top=(phone?25:Math.max(12,H*.019))+'px';b.style.bottom='auto';b.style.translate='none';const h=$('builtb');if(phone){h.style.left='16px';h.style.bottom='21px';h.style.right=h.style.top='auto';b.style.right=b.style.top='auto';b.style.left=22+h.offsetWidth+'px';b.style.bottom='21px'}else{h.style.left=h.style.bottom='auto';h.style.top=b.style.top;h.style.right=parseFloat(b.style.right)+b.offsetWidth+10+'px'}return}
   const low=!phone&&here!==9||!phone&&$('lid').getBoundingClientRect().bottom-stage.getBoundingClientRect().top+50>H-Math.max(50,H*.09);
-  if(low){b.style.left=$('how').offsetLeft+$('how').offsetWidth+10+'px';b.style.top=$('how').offsetTop+'px';b.style.bottom='auto';b.style.translate='none'}
+  if(low){b.style.left=(here===12?$('how').offsetLeft-b.offsetWidth-10:$('how').offsetLeft+$('how').offsetWidth+10)+'px';b.style.top=$('how').offsetTop+'px';b.style.bottom='auto';b.style.translate='none'}
   else if(phone){b.style.left=$('how').offsetLeft+$('how').offsetWidth+6+'px';b.style.top='auto';b.style.bottom='21px';b.style.translate='none'}
   else{const r=$('lid').getBoundingClientRect(),q=stage.getBoundingClientRect();b.style.left=(r.left+r.right)/2-q.left+'px';b.style.bottom='auto';b.style.top=r.bottom-q.top+Math.max(10,H*.02)+'px';b.style.translate='-50% 0'}
 }
+// ---------- Sample screens: what each person sees. Example data only ----------
+const hint2=t=>`<p class="hint2"><svg viewBox="0 0 44 50" aria-hidden="true"><use href="#point"/></svg>${t}</p>`;
+const SCREEN={};
+let page2=0;
+function show2(n){page2=n;clearTimeout(hrT);$('scr').innerHTML=SCREEN[n].html();SCREEN[n].fill()}
+// ---------- The HR page as working software. Example people and example loans only ----------
+const HRSTEPS=['Check documents','Review application','Value the property','Verify ownership papers','Committee decision','Schedule signing','Signing and payout'];
+const hrLoan=(no,name,id,team,type,amount,months,done,state='In progress',note='')=>({no:'LN-0'+no,name,id:'E-'+id,team,type,amount,months,done,state,note,times:{},steps:/loan$/.test(type)?HRSTEPS.map(s=>/Home/.test(type)?s:s.replace('the property','the vehicle')):HRSTEPS.filter((_,i)=>i!==2&&i!==3)});
+const HR={tab:'In progress',find:'',open:null,busy:'',ask:false,toast:'',load:true,list:[
+ hrLoan(147,'Loanna',1024,'Marketing','Home loan',500,240,5),
+ hrLoan(146,'Rani K.',1187,'Marketing','School fees',45,24,0),
+ hrLoan(145,'Dimas A.',1102,'Sales','Motorbike loan',28,36,1),
+ hrLoan(144,'Maya S.',1077,'Finance','Hospital bill',30,24,4),
+ hrLoan(143,'Yusuf H.',1056,'IT','Car loan',180,60,2),
+ hrLoan(142,'Tika W.',1093,'Sales','Rent',24,12,5,'Completed'),
+ hrLoan(141,'Hadi P.',1009,'Finance','Car loan',150,48,7,'Completed'),
+ hrLoan(140,'Arif N.',1131,'IT','Home loan',650,240,3,'Declined','The ownership paper is not in the seller’s name.'),
+ hrLoan(139,'Sinta R.',1148,'Sales','School fees',20,12,1,'Cancelled','The employee no longer needs the loan.')]};
+const hi=(d,c='')=>`<svg class="hi ${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const HI={case:'M4 8h16v11H4zM9 8V5h6v3M4 13h16',find:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4',sync:'M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5',x:'M6 6l12 12M18 6L6 18',ok:'M5 13l4 4L19 7',user:'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM5 20c.5-4 3-6 7-6s6.500 2 7 6',cash:'M3 7h18v11H3zM12 10a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5z',dir:'M3 6h6l2 3h10v10H3z',doc:'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6',go:'M9 6l6 6-6 6',wait:'M12 3a9 9 0 1 1-9 9'};
+const hrTag=s=>`<span class="htag ${s==='In progress'?'am':s==='Completed'?'gr':s==='Declined'?'re':''}">${s}</span>`;
+const hrMoney=m=>'Rp\u00a0'+(m*1e6).toLocaleString('en-US');
+function hrView(){
+  const tabs=['In progress','Completed','Declined','Cancelled','All'],q=HR.find.trim().toLowerCase(),rows=HR.list.filter(l=>(HR.tab==='All'||l.state===HR.tab)&&(l.name+l.id+l.no).toLowerCase().includes(q));
+  return `<div class="htop"><span class="hlogo">${hi(HI.case)}</span><div><b>Loan Desk</b><small>Employee loan management</small></div><span class="hme"><span>HR team</span><i>HR</i></span></div>
+ <div class="hbody scrolls"><div class="hhead"><div><h4>Loan queue</h4><p>Both managers approved these loans. HR takes them from here.</p></div>
+  <div class="htools"><label>${hi(HI.find)}<input type="search" data-h="find" placeholder="Search loans" aria-label="Search" value="${HR.find.replace(/["<&]/g,'')}"></label><button type="button" class="hbtn" data-h="sync">${hi(HI.sync,HR.load?'spin':'')}<span>Refresh</span></button></div></div>
+ <div class="htabs">${tabs.map(t=>`<button type="button" data-h="tab" data-n="${t}" class="${t===HR.tab?'on':''}">${t}<span>${t==='All'?HR.list.length:HR.list.filter(l=>l.state===t).length}</span></button>`).join('')}</div>
+ <div class="htable"><div class="hrow hh"><span>Loan no.</span><span>Employee</span><span>Loan</span><span>Progress</span><span>Status</span><span></span></div>
+ ${HR.load?`<div class="hempty">${hi(HI.wait,'spin big')}<p>Loading loans…</p></div>`:rows.length?rows.map(l=>`<div class="hrow" data-h="open" data-n="${l.no}"><span class="hno">${l.no}</span><span><b>${l.name}</b><small>${l.id}</small></span><span class="hw">${l.type}<small>${hrMoney(l.amount)}</small></span><span class="hw"><em><i style="width:${l.done/l.steps.length*100}%"></i></em><small>${l.done} of ${l.steps.length} steps</small></span><span>${hrTag(l.state)}</span><span><button type="button" class="hlink" data-h="open" data-n="${l.no}" aria-label="Open ${l.no}">Open${hi(HI.go)}</button></span></div>`).join(''):`<div class="hempty"><p><b>No loans found</b></p><p>Try another word or another tab.</p></div>`}
+ <div class="hfoot"><span>Showing ${HR.load?0:rows.length} of ${HR.list.length} loans</span><span>Last update: just now</span></div></div></div>
+ ${HR.open?hrDetail(HR.list.find(l=>l.no===HR.open)):''}${HR.toast?`<div class="htoast" role="status">${hi(HI.ok)}${HR.toast}</div>`:''}`;
+}
+function hrDetail(l){
+  const live=l.state==='In progress',row=(i,k,v,s)=>`<div class="hfact"><span>${hi(i)}</span><div><small>${k}</small><b>${v}</b><p>${s}</p></div></div>`;
+  return `<div class="hover" data-h="shade"><div class="hmodal" role="dialog" aria-label="${l.no}"><div class="hmtop"><span class="hlogo">${hi(HI.case)}</span><div><b>${l.no}</b><small>${l.type}</small></div>${hrTag(l.state)}<button type="button" class="hx" data-h="close" aria-label="Close loan">${hi(HI.x)}</button></div>
+ ${HR.busy==='open'?`<div class="hempty tall">${hi(HI.wait,'spin big')}<p>Opening the file…</p></div>`:`<div class="hsplit scrolls"><div class="hleft"><h5>Application</h5>${row(HI.user,'Employee',l.name,l.id+' · '+l.team)}${row(HI.cash,'Loan',hrMoney(l.amount),l.type+' · '+l.months+' months')}
+  <h5>Files</h5><div class="hfiles"><span>${hi(HI.doc)}Application form.pdf</span><span>${hi(HI.dir)}Supporting documents</span></div>
+  <h5>Manager approvals</h5><p class="happ">${hi(HI.ok)}Direct manager<b>Approved</b></p><p class="happ">${hi(HI.ok)}Second manager<b>Approved</b></p></div>
+ <div class="hright"><h5>HR steps</h5>${l.steps.map((s,i)=>{const done=i<l.done,now=live&&i===l.done,bad=l.state==='Declined'&&i===l.done;return `<div class="hstep ${done?'done':now?'now':bad?'bad':''}"><i>${done?hi(HI.ok):bad?hi(HI.x):i+1}</i><div><b>${s}</b>${done?`<small>${l.times[i]?'Completed '+l.times[i]:'Completed'}</small>`:now?`<small>Waiting for HR</small>${HR.ask?`<div class="hask"><input type="text" id="hwhy" placeholder="Reason for declining" aria-label="Reason for declining" maxlength="80"><p class="herr" id="herr"></p><button type="button" class="hbtn red" data-h="no2">Confirm</button><button type="button" class="hghost" data-h="back">Back</button></div>`:`<div class="hact"><button type="button" class="hbtn" data-h="done" ${HR.busy?'disabled':''}>${HR.busy==='save'?hi(HI.wait,'spin')+'Saving…':'Mark as complete'}</button><button type="button" class="hghost" data-h="no" ${HR.busy?'disabled':''}>Decline</button></div>`}`:bad?`<small class="hbad">Declined: ${l.note.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</small>`:''}</div></div>`}).join('')}${l.state==='Cancelled'?`<p class="hnote">Cancelled: ${l.note}</p>`:''}</div></div>`}</div></div>`;
+}
+let hrT=0;
+// Draws the open page again, and keeps the place and the button people were at
+function hrDraw(top){
+  const a=$('hrapp');if(!a)return;const y=[...a.querySelectorAll('.scrolls')].map(e=>e.scrollTop),f=a.contains(document.activeElement)?document.activeElement.dataset:null,k=f&&['a','h','f'].find(q=>f[q]);
+  a.innerHTML=SCREEN[page2].view();if(top!==true)[...a.querySelectorAll('.scrolls')].forEach((e,i)=>e.scrollTop=y[i]||0);if(SCREEN[page2].after)SCREEN[page2].after(a);
+  if(k){const s=`[data-${k}="${f[k]}"]`,e=f.n&&a.querySelector(s+`[data-n="${f.n}"]`)||a.querySelector(s);if(e)e.focus({preventScroll:true})}
+}
+const hrLater=(ms,f)=>{clearTimeout(hrT);hrT=setTimeout(()=>{f();hrDraw()},still?0:ms)};
+function hrSay(t){HR.toast=t;hrDraw();clearTimeout(hrSay.t);hrSay.t=setTimeout(()=>{HR.toast='';const e=document.querySelector('.htoast');if(e)e.remove()},3200)}
+const hrNow=()=>{const a=$('hrapp'),s=a&&a.querySelector('.hstep.now'),r=a&&a.querySelector('.hsplit');if(s&&r){const box=getComputedStyle(r).overflowY==='auto'&&r.scrollHeight>r.clientHeight+4?r:r.querySelector('.hright');const A=s.getBoundingClientRect(),B=box.getBoundingClientRect();if(A.bottom>B.bottom-8||A.top<B.top)box.scrollTop+=A.bottom-B.bottom+Math.min(56,box.clientHeight*.1)}};
+function hrClick(e){
+  const b=e.target.closest('[data-h]');if(!b||b.tagName==='INPUT')return;const h=b.dataset.h,n=b.dataset.n,l=HR.list.find(q=>q.no===HR.open);
+  if(h==='shade'&&e.target!==b)return;
+  if(h==='tab'){HR.tab=n;hrDraw()}
+  if(h==='sync'){HR.load=true;hrDraw();hrLater(800,()=>{HR.load=false;setTimeout(()=>hrSay('The queue is up to date.'))})}
+  if(h==='open'){HR.open=n;HR.ask=false;HR.busy='open';hrDraw();hrLater(550,()=>{HR.busy='';setTimeout(hrNow)})}
+  if(h==='close'||h==='shade'){clearTimeout(hrT);HR.open=null;HR.busy='';HR.ask=false;hrDraw()}
+  if(h==='no'){HR.ask=true;hrDraw();$('hwhy').focus({preventScroll:true})}
+  if(h==='back'){HR.ask=false;hrDraw()}
+  if(h==='no2'){const t=$('hwhy').value.trim();if(!t){$('herr').textContent='Please write a reason first.';return}l.note=t;l.state='Declined';HR.ask=false;hrSay(`${l.no} was declined.`)}
+  if(h==='done'){HR.busy='save';hrDraw();hrLater(700,()=>{HR.busy='';l.times[l.done]='just now';l.done++;if(l.done===l.steps.length)l.state='Completed';setTimeout(()=>{hrSay(l.state==='Completed'?`${l.no} is paid out. ${l.name} gets an email.`:'Step saved.');hrNow()})})}
+}
+SCREEN[10]={title:'The HR page',view:hrView,html:()=>`${hint2('Try it: open a loan and complete the next step')}<div class="browser"><div class="bbar"><i></i><i></i><i></i><span>${hi('M7 11V8a5 5 0 0 1 10 0v3M5 11h14v9H5z')}loan-desk.example/hr</span></div><div class="hr9" id="hrapp"></div></div>`,
+ fill(){SIM.say=['',''];HR.load=true;HR.open=null;HR.busy='';HR.ask=false;HR.toast='';hrDraw();hrLater(700,()=>HR.load=false)}};
+$('scr').addEventListener('click',hrClick);
+$('scr').addEventListener('input',e=>{if(e.target.dataset.h!=='find')return;HR.find=e.target.value;const at=e.target.selectionStart;hrDraw();const i=$('hrapp').querySelector('[data-h=find]');i.focus({preventScroll:true});try{i.setSelectionRange(at,at)}catch(_){}});
+// ---------- The other five pages as working software. Example people, rates and limits only ----------
+const rp=n=>'Rp\u00a0'+Math.round(n).toLocaleString('en-US'),safe=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+Object.assign(HI,{calc:'M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01',mail:'M3 6h18v13H3zM3 7l9 7 9-7',left:'M15 6l-6 6 6 6',warn:'M12 4L3 20h18zM12 10v4M12 17h.01',up:'M12 16V5M8 9l4-4 4 4M5 19h14',home:'M4 11l8-7 8 7v9H4zM10 20v-6h4v6'});
+const browser=(hint,url)=>()=>`${hint2(hint)}<div class="browser"><div class="bbar"><i></i><i></i><i></i><span>${hi('M7 11V8a5 5 0 0 1 10 0v3M5 11h14v9H5z')}${url}</span></div><div class="hr9" id="hrapp"></div></div>`;
+const topBar=(icon,t,s,who,ini)=>`<div class="htop"><span class="hlogo">${hi(icon)}</span><div><b>${t}</b><small>${s}</small></div><span class="hme"><span>${who}</span><i>${ini}</i></span></div>`;
+const act=(a,n,text,c='hbtn',more='')=>`<button type="button" class="${c}" data-a="${a}" data-n="${n}" ${more}>${text}</button>`;
+const kPick=(f,label,list,v,err='')=>`<label class="kf"><span>${label}</span><select data-f="${f}">${list.map(([k,t])=>`<option value="${k}"${String(k)===String(v)?' selected':''}>${t}</option>`).join('')}</select>${err?`<em>${err}</em>`:''}</label>`;
+const type2=(f,label,v,err='',money=false)=>`<label class="kf"><span>${label}</span><span class="kin${err?' bad':''}">${money?'<i>Rp</i>':''}<input type="text" data-f="${f}" value="${safe(v)}" autocomplete="off"${money?' inputmode="numeric" data-money':''}></span>${err?`<em>${err}</em>`:''}</label>`;
+const waiting=t=>`<div class="hempty tall">${hi(HI.wait,'spin big')}<p>${t}</p></div>`;
+const grid2=a=>`<dl class="kdl">${a.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+const HOME=[['Loan number','LN-0147'],['Loan type','Home loan'],['Amount',rp(5e8)],['Pay back in','240 months']];
+const DAY=['12 Mar 2026','13 Mar 2026'],BOSS=[['Dewi A.','DA','Direct manager'],['Rudi S.','RS','Second manager']];
+// What both managers answered. The emails follow this answer
+const slim=()=>phone||H<480;
+const SIM={say:['',''],note:['Reliable and on time.','Agreed.']};
+const ACT={},FIELD={};
+
+// ----- the calculator -----
+const KINDS7=['School fees','Home loan','Car loan'],MONTHS=[[12,24,36],[60,120,180,240],[12,24,36,48,60]],MOST=[300e6,1000e6,500e6];
+const CAL={kind:1,amount:'500,000,000',months:240,salary:'10,000,000',err:{},old:false,all:false,busy:false,res:null};
+const num=t=>+String(t).replace(/\D/g,'');
+function calSum(){
+  const a=num(CAL.amount),s=num(CAL.salary),n=+CAL.months,y=TERMS[CAL.kind][0],r=y/12,k=r/(1-Math.pow(1+r,-n));
+  CAL.res={a,s,n,y,r,pay:a*k,part:a*k/s,most:Math.min(MOST[CAL.kind],Math.floor(s*CAP/k/1e5)*1e5)};CAL.old=false;CAL.all=false;
+}
+function calView(){
+  const R=CAL.res,e=CAL.err,over=R.part>CAP,rows=[];let left=R.a;
+  for(let i=1;i<=(CAL.all?R.n:6);i++){const c=left*R.r,p=R.pay-c;left-=p;rows.push(`<tr><td>${i}</td>${[c,p,Math.max(0,left)].map(q=>`<td>${rp(q).slice(3)}</td>`).join('')}</tr>`)}
+  const card=(k,v,s,c='')=>`<div class="kcard ${c}"><small>${k}</small><b>${v}</b><p>${s}</p></div>`;
+  return topBar(HI.calc,'Loan calculator','Check before you apply','Loanna','L')+`<div class="hbody scrolls"><div class="kcalc"><form class="kpan" data-form="calc">
+   ${kPick('cal.kind','Loan type',KINDS7.map((t,i)=>[i,t]),CAL.kind)}${type2('cal.amount','Loan amount',CAL.amount,e.amount,true)}${kPick('cal.months','Pay back in',MONTHS[CAL.kind].map(m=>[m,m+' months']),CAL.months)}${type2('cal.salary','Monthly salary',CAL.salary,e.salary,true)}
+   <div class="kbtns"><button type="submit" class="hbtn" data-a="calc" ${CAL.busy?'disabled':''}>${CAL.busy?hi(HI.wait,'spin')+'Calculating…':'Calculate'}</button>${act('calreset','','Reset','hghost')}</div></form>
+  <div class="kres ${CAL.old?'old':''}" id="kres"><div class="kcards">${card('Loan amount',rp(R.a),KINDS7[CAL.old?R.kind??CAL.kind:CAL.kind])}${card('Interest rate',(R.y*100).toFixed(0)+'% a year','Example rate')}${card('Monthly payment',rp(R.pay),'For '+R.n+' months')}${card('Share of salary',(R.part*100).toFixed(0)+'%','Limit: 35%',over?'red':'')}</div>
+   <p class="kmsg ${over?'red':''}" role="status">${hi(over?HI.warn:HI.ok)}<span>${over?`<b>Over the limit.</b> This payment is more than 35% of the salary. The most here is ${rp(R.most)}.`:'<b>Within the limit.</b> The payment stays under 35% of the salary.'}</span></p>
+   <div class="htable"><table class="ktab"><thead><tr><th>Month</th><th>Interest (Rp)</th><th>Loan paid (Rp)</th><th>Still to pay (Rp)</th></tr></thead><tbody>${rows.join('')}</tbody></table>${CAL.all?'':`<div class="hfoot"><span>First 6 of ${R.n} months</span>${act('calall','','Show all','hlink')}</div>`}</div></div></div></div>`;
+}
+FIELD.cal=(k,v)=>{const was=CAL.kind;CAL[k]=k==='kind'?+v:v;CAL.old=true;CAL.err={};
+  if(k==='kind'&&was!==CAL.kind){CAL.res.kind=was;CAL.months=MONTHS[CAL.kind].at(-1);CAL.amount=(TERM0[CAL.kind]*1e6).toLocaleString('en-US')}
+  if(k==='kind')hrDraw();else{const r=$('kres');if(r)r.classList.add('old')}};
+const TERM0=[60,500,150];
+ACT.calc=()=>{const a=num(CAL.amount),s=num(CAL.salary);CAL.err={};
+  if(a<1e6)CAL.err.amount='Write at least Rp 1,000,000.';else if(a>MOST[CAL.kind])CAL.err.amount=`The most for this loan is ${rp(MOST[CAL.kind])}.`;
+  if(s<1e6)CAL.err.salary='Write at least Rp 1,000,000.';
+  if(CAL.err.amount||CAL.err.salary){hrDraw();return}
+  CAL.busy=true;hrDraw();hrLater(450,()=>{CAL.busy=false;calSum();setTimeout(()=>{if(slim()&&$('kres'))$('kres').scrollIntoView({block:'start',behavior:still?'auto':'smooth'})})})};
+ACT.calreset=()=>{Object.assign(CAL,{kind:1,amount:'500,000,000',months:240,salary:'10,000,000',err:{}});calSum();hrDraw()};
+ACT.calall=()=>{CAL.all=true;hrDraw()};
+SCREEN[6]={title:'The calculator',html:browser('Try it: change the amount, then press Calculate','loan-desk.example/calculator'),view:calView,fill(){CAL.busy=false;if(!CAL.res)calSum();hrDraw()}};
+
+// ----- the loan form -----
+const FM={at:'loan',type:'Home loan',married:'Married',files:{},adding:'',busy:'',sent:false,err:{},told:'',v:{name:'Loanna',id:'E-1024',team:'Marketing',post:'Marketing officer',since:'3 June 2019',boss:'Dewi A.',phone:'0812 0000 0000',street:'12 Example Street',city:'Example City',pname:'Bram',pjob:'Teacher',pphone:'0812 0000 0001',kname:'Sari',krel:'Sister',kphone:'0812 0000 0002',amount:'500,000,000',months:'240',price:'620,000,000',haddr:'8 Garden Road',hsize:'72 m²',howner:'Example Homes',cbrand:'Example Motors',cyear:'2025',cplate:'B 0000 XX',cowner:'Loanna',why:'School fees for her child'}};
+const TYPES=['Home loan','Car loan','School fees'];
+function parts(){
+  const home=FM.type==='Home loan',car=FM.type==='Car loan',wed=FM.married==='Married',docs=['ID card','Family card'];
+  if(wed)docs.push('Marriage certificate');docs.push(...home?['House price list','Ownership paper']:car?['Vehicle price list','Vehicle insurance form']:['Life insurance form']);
+  return [{id:'job',name:'Job',f:[['name','Employee name'],['id','Employee ID'],['team','Division'],['post','Position'],['since','Date joined'],['boss','Direct manager']]},
+   {id:'me',name:'Personal details',f:[['phone','Mobile number'],['street','Home address'],['city','City']]},
+   ...wed?[{id:'two',name:'Partner',f:[['pname','Full name'],['pjob','Occupation'],['pphone','Mobile number']]}]:[],
+   {id:'kin',name:'Close relative',f:[['kname','Full name'],['krel','Relationship'],['kphone','Mobile number']]},
+   {id:'loan',name:'Loan details',f:[['amount','Loan amount',1],['months','Pay back in (months)'],...home?[['price','Price of the house',1]]:car?[['price','Price of the car',1]]:[['why','What is it for?']]]},
+   ...home?[{id:'asset',name:'House details',f:[['haddr','Address of the house'],['hsize','Building size'],['howner','Seller']]}]:car?[{id:'asset',name:'Car details',f:[['cbrand','Brand'],['cyear','Year'],['cplate','Plate number'],['cowner','Registered name']]}]:[],
+   {id:'docs',name:'Documents',docs}];
+}
+const hasFile=(d,all)=>FM.files[d]||all.indexOf(d)<all.length-1;
+function formView(){
+  const P=parts(),i=Math.max(0,P.findIndex(p=>p.id===FM.at)),p=P[i],end=i===P.length-1,note=(k,t)=>FM.told===k?`<p class="kmsg wide">${hi(HI.ok)}<span>${t}</span></p>`:'';
+  const top=topBar(HI.doc,'Loan application',FM.sent?'Sent':'Draft saved','Loanna','L');
+  if(FM.sent)return top+`<div class="hbody scrolls"><div class="kdone"><span class="kbig">${hi(HI.ok)}</span><h4>Application sent</h4><p>Loan number <b>LN-0147</b></p><ul>${['Answers saved in one record','Form saved as a PDF','Email sent to the direct manager'].map(t=>`<li>${hi(HI.ok)}${t}</li>`).join('')}</ul><div class="kbtns">${act('go',8,'See the email')}${act('formagain','','Start over','hghost')}</div></div></div>`;
+  if(FM.busy)return top+waiting(FM.busy);
+  return top+`<div class="kform"><nav class="ksteps" aria-label="Parts of the form">${P.map((q,k)=>`<button type="button" data-a="part" data-n="${q.id}" class="${k===i?'on':k<i?'ok':''}"${k===i?' aria-current="step"':''}><i>${k<i?hi(HI.ok):k+1}</i><span>${q.name}</span></button>`).join('')}</nav>
+  <div class="kbody"><div class="hbody scrolls"><p class="kno">Part ${i+1} of ${P.length}</p><h4>${p.name}</h4><form class="kfields" data-form="next">
+   ${p.id==='loan'?kPick('form.type','Loan type',TYPES.map(t=>[t,t]),FM.type)+note('type',FM.type==='School fees'?'No house or car, so that part is gone.':`The form now asks about the ${FM.type==='Car loan'?'car':'house'}.`):''}
+   ${p.id==='me'?kPick('form.married','Marital status',[['Married','Married'],['Single','Single']],FM.married)+note('married',FM.married==='Single'?'Not married, so the partner part is gone.':'The form now asks about the partner.'):''}
+   ${(p.f||[]).map(([k,t,m])=>type2('form.'+k,t,FM.v[k],FM.err[k],!!m)).join('')}
+   ${p.docs?`<div class="kdocs">${p.docs.map(d=>{const has=hasFile(d,p.docs),wait=FM.adding===d;return `<div class="${!has&&FM.err.docs?'bad':''}">${hi(HI.doc)}<span><b>${d}</b><small>${has?d.toLowerCase().replace(/ /g,'-')+'.pdf':wait?'Uploading…':'No file yet'}</small></span>${has?`<em>${hi(HI.ok)}Added</em>`:act('file',d,wait?hi(HI.wait,'spin'):hi(HI.up)+'Add file','hghost',wait?'disabled':'')}</div>`}).join('')}</div>${FM.err.docs?`<p class="herr wide">${FM.err.docs}</p>`:''}`:''}
+   <button type="submit" hidden></button></form></div>
+   <div class="kfoot">${i?act('part',P[i-1].id,'Back','hghost'):'<span></span>'}${end?act('send','','Submit application'):act('next','','Next: '+P[i+1].name)}</div></div></div>`;
+}
+FIELD.form=(k,v)=>{if(k==='type'||k==='married'){FM[k]=v;FM.told=k;FM.files={};FM.err={};if(k==='type'){const c=[['500,000,000','240','620,000,000'],['150,000,000','60','210,000,000'],['60,000,000','36','']][TYPES.indexOf(v)];[FM.v.amount,FM.v.months,FM.v.price]=c}hrDraw()}else FM.v[k]=v};
+const gaps=()=>{const p=parts().find(q=>q.id===FM.at);FM.err={};(p.f||[]).forEach(([k])=>{if(!String(FM.v[k]).trim())FM.err[k]='Please fill this in.'});return Object.keys(FM.err).length};
+const toPart=id=>{FM.at=id;FM.told='';hrDraw(true)};
+ACT.part=n=>{FM.err={};toPart(n)};
+ACT.next=()=>{if(gaps()){hrDraw();return}const P=parts(),i=P.findIndex(p=>p.id===FM.at);if(i<P.length-1)toPart(P[i+1].id)};
+ACT.file=n=>{FM.adding=n;FM.err={};hrDraw();hrLater(800,()=>{FM.files[n]=1;FM.adding=''})};
+ACT.send=()=>{const all=parts().at(-1).docs,miss=all.find(d=>!hasFile(d,all));if(miss){FM.err={docs:`Please add this first: ${miss}.`};hrDraw();$('hrapp').querySelector('.herr').scrollIntoView({block:'nearest'});return}
+  const w=['Saving the answers…','Making the PDF…','Sending the email…'],go=i=>{if(i===w.length){FM.busy='';FM.sent=true;hrDraw(true);return}FM.busy=w[i];hrDraw(true);clearTimeout(hrT);hrT=setTimeout(()=>go(i+1),still?0:750)};go(0)};
+ACT.formagain=()=>{Object.assign(FM,{at:'loan',type:'Home loan',married:'Married',files:{},sent:false,err:{},told:''});hrDraw(true)};
+SCREEN[7]={title:'The loan form',html:browser('Try it: change the loan type, the form changes too','loan-desk.example/apply'),view:formView,after(a){const b=a.querySelector('.ksteps .on');if(b){b.parentNode.scrollLeft=phone?b.offsetLeft-60:0;b.parentNode.scrollTop=phone?0:b.offsetTop-60}},fill(){FM.busy='';FM.adding='';FM.told='';hrDraw(true)}};
+
+// ----- the emails -----
+const BOXES=[...BOSS.map(b=>[b[2],b[0],b[1]]),['Loanna','Loanna','L'],['HR team','HR team','HR']];
+const DAILY=[[['Office team','Meeting room 2','The screen works again. Please don’t touch the grey cable.','08:40'],['Finance','Budget for April','The file is ready. Please check your team’s numbers before Friday.','Yesterday']],
+ [['Travel desk','Your train ticket','Your ticket for Monday is booked. Seat 7A.','09:05'],['Office team','Meeting room 2','The screen works again. Please don’t touch the grey cable.','Yesterday']],
+ [['Office team','Cake in the kitchen','There is cake in the kitchen. There was cake in the kitchen.','09:30'],['IT help','Your laptop update','The update takes ten minutes. Please plan for thirty.','Yesterday']],
+ [['IT help','Your laptop update','The update takes ten minutes. Please plan for thirty.','08:15'],['Training','New course dates','Four new dates are open. Please tell your teams.','Yesterday']]];
+const MB={box:0,open:0};
+function portalMail(b){
+  const no=SIM.say[0]==='no'?0:SIM.say[1]==='no'?1:-1,ok=i=>[BOSS[i][2],`<span class="kyes">Approved</span> on ${DAY[i]}`],quote=i=>`<blockquote>${safe(SIM.note[i])}<small>${BOSS[i][0]}, ${BOSS[i][2].toLowerCase()}</small></blockquote>`;
+  if(b===0)return {sub:'Loan LN-0147 needs your decision',at:'09:14',hi:'Hello Dewi A.,',text:'Loanna from your team asks for a loan. Please read the application, then approve or decline it.',facts:[['Employee','Loanna, E-1024'],...HOME],go:['Open the loan',9,0]};
+  if(b===1)return no===0?null:{sub:'Loan LN-0147 needs your decision',at:'10:02',hi:'Hello Rudi S.,',text:'The direct manager approved this loan. It now needs your decision.',facts:[['Employee','Loanna, E-1024'],...HOME,ok(0)],go:['Open the loan',9,1]};
+  if(b===2)return no>=0?{sub:'Your loan was not approved',at:'10:20',hi:'Hello Loanna,',text:`Your loan LN-0147 was not approved. ${BOSS[no][0]} left a note:`,more:quote(no),facts:HOME}:{sub:'Both managers approved your loan',at:'10:20',hi:'Hello Loanna,',text:'Good news. Your loan is approved by both managers and is now with HR.',facts:[...HOME,ok(0),ok(1)],go:['Follow your loan',12]};
+  return no>=0?null:{sub:'New loan in the queue: LN-0147',at:'10:20',hi:'Hello HR team,',text:'Both managers approved this loan. All answers and papers are already in the system.',facts:[['Employee','Loanna, E-1024'],...HOME],go:['Open the loan queue',10]};
+}
+function mailView(){
+  const [,name,ini]=BOXES[MB.box],m=portalMail(MB.box),L=[...m?[['Loan Desk',m.sub,m.text,m.at]]:[],...DAILY[MB.box]],o=MB.open,x=o===null?null:L[o],mine=m&&o===0;
+  return topBar(HI.mail,'Mail','Inbox',name,ini)+`<div class="htabs kboxes">${BOXES.map((b,i)=>act('box',i,b[0],i===MB.box?'on':'')).join('')}</div><div class="kmail ${x?'open':''}"><div class="klist scrolls">${L.map(([f,s,t,a],i)=>`<button type="button" data-a="mail" data-n="${i}" class="${i===o?'on':''} ${m&&i===0?'new':''}"><span class="kav ${m&&i===0?'desk':''}">${m&&i===0?hi(HI.case):f[0]}</span><span><b>${f}</b><time>${a}</time><span>${s}</span><small>${t}</small></span></button>`).join('')}${m?'':'<p class="hnote">No email from Loan Desk. The loan was declined before it got here.</p>'}</div>
+  <div class="kread scrolls">${!x?`<div class="hempty tall">${hi(HI.mail,'big')}<p>Pick an email to read it.</p></div>`:`<button type="button" class="hlink kback" data-a="mailback">${hi(HI.left)}Inbox</button><h4>${x[1]}</h4><div class="kfrom"><span class="kav ${mine?'desk':''}">${mine?hi(HI.case):x[0][0]}</span><div><b>${x[0]}</b><small>To: ${name}</small></div><time>${x[3]}</time></div>
+   ${mine?`<div class="kletter"><p>${m.hi}</p><p>${m.text}</p>${m.more||''}${grid2(m.facts)}${m.go?act('go',m.go[1],m.go[0],'hbtn',`data-lv="${m.go[2]||0}"`):''}<p class="kauto">Loan Desk wrote and sent this email by itself.</p></div>`:`<p class="kplain">${x[2]}</p>`}`}</div></div>`;
+}
+ACT.box=n=>{MB.box=+n;MB.open=phone?null:portalMail(+n)?0:null;hrDraw(true)};
+ACT.mail=n=>{MB.open=+n;hrDraw(phone)};
+ACT.mailback=()=>{MB.open=null;hrDraw(true)};
+SCREEN[8]={title:'The emails',html:browser('Try it: pick an inbox and open the email from Loan Desk','mail.example/inbox'),view:mailView,fill(){MB.box=toBox??0;toBox=null;MB.open=phone||!portalMail(MB.box)?null:0;hrDraw(true)}};
+let toBox=null,toLevel=null;
+// buttons that lead from one page to the next
+ACT.go=(n,b)=>{if(+n===9)toLevel=+b.dataset.lv;if(b.dataset.box)toBox=+b.dataset.box;tab('screen',+n);const f=$('scr').querySelector('.hr9 button');if(f)f.focus({preventScroll:true})};
+
+// ----- the approval page -----
+const AP={lv:0,busy:'',err:'',ask:false,pdf:false,text:['','']};
+function approveView(){
+  const l=AP.lv,[name,ini,job]=BOSS[l],said=SIM.say[l],top=topBar(HI.case,'Loan approval','Loan LN-0147',name,ini);
+  if(AP.busy==='load')return top+waiting('Loading the application…');
+  const yes=said==='yes',next=l?['Loanna gets an email that both managers approved.','See Loanna’s email',2]:['The next email goes to the second manager.','See the next email',1];
+  return top+`<div class="hbody scrolls"><div class="kappr"><section class="kpan2"><h5>Employee</h5>${grid2([['Name','Loanna'],['Employee ID','E-1024'],['Division','Marketing'],['Position','Marketing officer']])}
+   <h5>Loan</h5>${grid2([...HOME.slice(1),['Monthly payment','Rp 3,299,779']])}
+   <h5>Document</h5><div class="kpdf">${hi(HI.doc)}<span><b>Application form.pdf</b><small>All answers in one file</small></span>${act('pdf','','View','hghost')}</div></section>
+  <section class="kpan2">${said?`<div class="kdone small"><span class="kbig ${yes?'':'red'}">${hi(yes?HI.ok:HI.x)}</span><h4>${yes?'You approved this loan':'You declined this loan'}</h4><p>Your decision is saved with your name, the date and your note.</p><blockquote>${safe(SIM.note[l])}<small>${name}, ${DAY[l]}</small></blockquote><p>${yes?next[0]:'Loanna gets an email with this note.'}</p><div class="kbtns">${act('go',8,yes?next[1]:'See Loanna’s email','hbtn',`data-box="${yes?next[2]:2}"`)}${act('again','','Start over','hghost')}</div></div>`
+   :`<h5>Your decision</h5>${l?`<p class="happ">${hi(HI.ok)}Direct manager<b>Approved</b></p>`:''}<label class="kf"><span>Your note (needed)</span><textarea data-f="ap.note" rows="4" placeholder="Why do you approve or decline?" maxlength="160">${safe(AP.text[l])}</textarea>${AP.err?`<em>${AP.err}</em>`:''}</label><p class="kex">Example notes: ${act('example','yes','to approve','hlink')}${act('example','no','to decline','hlink')}</p><div class="kbtns two">${act('no','','Decline','hghost redt',AP.busy?'disabled':'')}${act('yes','',AP.busy==='save'?hi(HI.wait,'spin')+'Saving…':'Approve','hbtn',AP.busy?'disabled':'')}</div><p class="ksmall">Only ${name} can open this page. The portal checks who is signed in.</p>`}</section></div></div>
+  ${AP.ask?`<div class="hover"><div class="kask" role="dialog" aria-label="Decline this loan?"><span class="kbig red">${hi(HI.warn)}</span><h4>Decline this loan?</h4><p>This cannot be changed later. Loanna gets an email with your note.</p><div class="kbtns two">${act('askno','','Cancel','hghost')}${act('askyes','','Yes, decline','hbtn red')}</div></div></div>`:''}
+  ${AP.pdf?`<div class="hover" data-a="pdfshut"><div class="hmodal kviewer" role="dialog" aria-label="Application form"><div class="hmtop"><span class="hlogo">${hi(HI.doc)}</span><div><b>Application form.pdf</b><small>Example document</small></div><button type="button" class="hx" data-a="pdfshut" data-n="x" aria-label="Close document">${hi(HI.x)}</button></div><div class="kpaper scrolls"><article><h4>Employee loan application</h4><p>LN-0147</p>${[['Job',['name','id','team','post','since']],['Personal details',['phone','street','city']],['Partner',['pname','pjob']],['House details',['haddr','hsize','howner']]].map(([t,k])=>`<h5>${t}</h5>${grid2(k.map(q=>[parts0[q],PAPER[q]]))}`).join('')}${l?`<p class="kstamp">Approved by the direct manager<small>${BOSS[0][0]}, ${DAY[0]}</small></p>`:''}</article></div></div></div>`:''}`;
+}
+const PAPER={...FM.v},parts0=Object.fromEntries(parts().flatMap(p=>(p.f||[]).map(([k,t])=>[k,t])));
+FIELD.ap=(k,v)=>{AP.text[AP.lv]=v;if(AP.err&&v.trim()){AP.err='';const e=document.querySelector('.kappr .kf em');if(e)e.remove()}};
+const noted=()=>{if(AP.text[AP.lv].trim())return true;AP.err='Please write a note first.';hrDraw();const t=$('hrapp').querySelector('textarea');t.focus({preventScroll:true});return false};
+const decide=v=>{AP.ask=false;AP.busy='save';hrDraw();hrLater(700,()=>{AP.busy='';SIM.say[AP.lv]=v;SIM.note[AP.lv]=AP.text[AP.lv].trim();setTimeout(()=>{const d=$('hrapp')&&$('hrapp').querySelector('.kdone');if(d&&slim())d.scrollIntoView({block:'nearest'})})})};
+ACT.yes=()=>{if(noted())decide('yes')};
+ACT.no=()=>{if(noted()){AP.ask=true;hrDraw();$('hrapp').querySelector('[data-a=askno]').focus({preventScroll:true})}};
+ACT.askno=()=>{AP.ask=false;hrDraw()};ACT.askyes=()=>decide('no');
+ACT.example=n=>{AP.text[AP.lv]=n==='no'?'Please ask for a smaller amount first.':AP.lv?'Agreed. The payment fits the salary.':'Reliable and on time. The payment fits the salary.';AP.err='';hrDraw()};
+ACT.again=()=>{SIM.say[AP.lv]='';if(!AP.lv)SIM.say[1]='';AP.text[AP.lv]='';hrDraw(true)};
+ACT.pdf=()=>{AP.pdf=true;hrDraw();$('hrapp').querySelector('.hx').focus({preventScroll:true})};
+ACT.pdfshut=(n,b,e)=>{if(n==='x'||e.target===b){AP.pdf=false;hrDraw()}};
+SCREEN[9]={title:'The approval page',html:browser('Try it: write a note, then approve or decline','loan-desk.example/approve/LN-0147'),view:approveView,fill(){AP.lv=toLevel??0;toLevel=null;Object.assign(AP,{busy:'load',err:'',ask:false,pdf:false});hrDraw(true);hrLater(600,()=>AP.busy='')}};
+
+// ----- the status page. It reads the same list as the HR page -----
+const ST={no:'LN-0147',id:'E-1024',busy:false,err:'',res:null};
+function statusView(){
+  const l=ST.res&&ST.res!=='none'?ST.res:null,live=l&&l.state==='In progress';
+  return topBar(HI.case,'Loan progress','See where your loan is','Loanna','L')+`<div class="hbody scrolls"><div class="kstat"><form class="kpan kfind" data-form="look">${type2('st.no','Loan number',ST.no)}${type2('st.id','Employee ID',ST.id)}<button type="submit" class="hbtn" data-a="look" ${ST.busy?'disabled':''}>${ST.busy?hi(HI.wait,'spin')+'Checking…':'Check progress'}</button>${ST.err?`<p class="herr">${ST.err}</p>`:''}</form>
+  <p class="kchips"><span>Examples:</span>${act('try','LN-0147,E-1024','Loanna’s home loan','hghost')}${act('try','LN-0144,E-1077','Maya’s hospital bill','hghost')}${act('try','LN-0147,E-9999','Wrong employee ID','hghost')}</p>
+  <div class="kpan kfound" id="kfound">${l?`<div class="khead"><div><h4>${l.no}</h4><p>${l.name} · ${l.type} · ${hrMoney(l.amount)}</p></div>${hrTag(l.state)}</div><p class="kdoneof"><b>${l.done} of ${l.steps.length}</b> steps completed</p><em class="kline"><i style="width:${l.done/l.steps.length*100}%"></i></em><div class="kflow">${l.steps.map((s,i)=>{const d=i<l.done,n=live&&i===l.done,bad=l.state==='Declined'&&i===l.done;return `<div class="hstep ${d?'done':n?'now':bad?'bad':''}"><i>${d?hi(HI.ok):bad?hi(HI.x):i+1}</i><div><b>${s}</b><small>${d?'Completed':n?'HR is working on this step':bad?'Declined: '+safe(l.note):'Not started'}</small></div></div>`}).join('')}</div>`
+   :ST.res==='none'?`<div class="hempty">${hi(HI.warn,'big redt')}<p><b>No loan found</b></p><p>The loan number or the employee ID is wrong. Both must fit.</p></div>`:`<div class="hempty">${hi(HI.find,'big')}<p>Write both numbers, then press Check progress.</p></div>`}</div></div></div>`;
+}
+FIELD.st=(k,v)=>ST[k]=v;
+ACT.look=()=>{ST.err='';if(!ST.no.trim()||!ST.id.trim()){ST.err='Please write both numbers.';hrDraw();return}ST.busy=true;hrDraw();hrLater(650,()=>{ST.busy=false;const f=t=>t.trim().toUpperCase();ST.res=HR.list.find(l=>l.no===f(ST.no)&&l.id===f(ST.id))||'none';setTimeout(()=>{const k=$('kfound');if(k&&slim())k.scrollIntoView({block:'start',behavior:still?'auto':'smooth'})})})};
+ACT.try=n=>{[ST.no,ST.id]=n.split(',');ACT.look()};
+SCREEN[12]={title:'The status page',html:browser('Try it: press Check progress','loan-desk.example/status'),view:statusView,fill(){Object.assign(ST,{busy:false,err:'',res:null,no:'LN-0147',id:'E-1024'});hrDraw(true)}};
+
+$('scr').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.type==='submit')return;ACT[b.dataset.a](b.dataset.n,b,e)});
+$('scr').addEventListener('submit',e=>{e.preventDefault();ACT[e.target.dataset.form]()});
+$('scr').addEventListener('input',e=>{
+  const i=e.target,f=i.dataset.f;if(!f)return;
+  if('money' in i.dataset){const back=i.value.slice(i.selectionStart).replace(/\D/g,'').length,t=i.value.replace(/\D/g,'').slice(0,12);i.value=t?(+t).toLocaleString('en-US'):'';let p=i.value.length,n=0;while(p>0&&n<back)if(/\d/.test(i.value[--p]))n++;i.setSelectionRange(p,p)}
+  const [g,k]=f.split('.');FIELD[g](k,i.value);
+});
+
 function placeWhy(){for(const w of[$('why'),$('code')])sizeWhy(w)}
 function sizeWhy(w){const f=phone?clamp(H*.0162,12,19):clamp(Math.min(W*.0118,H*.0215),13,20);w.style.setProperty('--ws',f+'px');w.style.setProperty('--ww',(phone?560:Math.min(W*.8,H*1.42))+'px');w.style.setProperty('--wp',(phone?clamp(H*.105,62,130):clamp(H*.27,150,290))+'px')}
 function plan(on){$('plan').classList.toggle('off',!on);$('builtb').setAttribute('aria-expanded',on);if(on)$('shut4').focus({preventScroll:true})}
@@ -1272,24 +1683,25 @@ function open(on){
 $('shut').addEventListener('click',()=>{open(false);$('how').focus()});$('shadeout').addEventListener('click',()=>open(false));
 function placeHow(){
   if(!(here in HOW))return; const h=$('how'); if(phone){h.style.left='16px';h.style.top='auto';h.style.bottom='21px'}
-  else{h.style.left=(here===10?parseFloat(words[10].style.marginLeft)+W*.54:Math.max(24,W*.05))+'px';h.style.bottom='auto';h.style.top=$('say').offsetTop+words[here].offsetTop+words[here].offsetHeight+12+'px';h.style.right='auto';if(here===12){h.style.left='auto';h.style.right=Math.max(24,W*.05)+'px';h.style.top=$('say').offsetTop+words[12].offsetTop+words[12].offsetHeight-h.offsetHeight+(H<480?-8:0)+'px';if(H<480)h.style.right=$('skip').offsetWidth+W*.05+10+'px',h.style.top=$('skip').offsetTop+'px'}}
+  else{h.style.left=(here===10?parseFloat(words[10].style.marginLeft)+W*.54:Math.max(24,W*.05))+'px';h.style.bottom='auto';h.style.top=$('say').offsetTop+words[here].offsetTop+words[here].offsetHeight+12+'px';h.style.right='auto';if(here===12){h.style.left='auto';h.style.right=Math.max(24,W*.05)+'px';h.style.top=$('say').offsetTop+words[12].offsetTop+words[12].offsetHeight-h.offsetHeight+'px'}}
 }
 $('how').addEventListener('click',()=>open($('how').getAttribute('aria-expanded')!=='true'));
 stage.classList.toggle('finger',touch);
+const TRY=[6,7,9,11,12];
 let here=-1,playing=false,ahead=0,run=0;
 const next=$('next'),veil=$('veil');
 $('dots').innerHTML=ENDS.map((_,i)=>`<li><button aria-label="Scene ${i+1}"></button></li>`).join('');
 const dots=[...$('dots').querySelectorAll('button')];
 function showCount(on){$('count').classList.toggle('shown',on);$('countb').setAttribute('aria-expanded',on)}
 $('countb').addEventListener('click',()=>showCount($('countb').getAttribute('aria-expanded')!=='true'));
-function mark(i){here=i;placeHow();words.forEach((e,k)=>e.classList.toggle('on',k===i));dots.forEach((e,k)=>{e.classList.toggle('past',k<i);e.classList.toggle('here',k===i);e.toggleAttribute('aria-current',k===i)});next.classList.remove('on');invite(false);pick=null;mine=null;asked=null;turn={from:0,to:0,v:1};look=null;if(way12)setRoad(0);$('try6').classList.add('off');$('try5').classList.add('off');$('skip').classList.toggle('off',i===0||i>13);$('lock').classList.remove('no');$('try4').classList.add('off');open(false);$('how').classList.add('off');$('codeb').classList.add('off');stage.classList.toggle('has',i in HOW);stage.classList.toggle('known',i>2&&i<ENDS.length-1);showCount(false);$('countb').classList.add('off');$('builtb').classList.add('off');if(i!==6&&tried){tried=false;salary.value=10;setKind(1)}}
-function rest(){playing=false;if(here===6&&!tried)invite(true);if(here===7&&!mine){$('tryText').textContent='Try it: change the loan';$('try').classList.remove('off')}if(here===15)$('countb').classList.remove('off');if(here===16){$('builtb').classList.remove('off');if(!still)tour()}if(here===11)$('try5').classList.remove('off');if(here===12&&!look)$('try6').classList.remove('off');if(here===9)$('try4').classList.remove('off');if(here in HOW)$('how').classList.remove('off');if(here in CODE){placeCode();$('codeb').classList.remove('off')}const last=here===ENDS.length-1;next.firstElementChild.textContent=last?'Start again':touch?'Swipe up':'Scroll';next.lastElementChild.style.display=last?'none':'';next.classList.toggle('on',here>0);if(ahead){ahead=0;play(here+1)}}
-// Plays the piece of the film that belongs to scene i. A second scroll plays the rest of it faster, so nothing is skipped.
+function mark(i){here=i;placeHow();words.forEach((e,k)=>e.classList.toggle('on',k===i));dots.forEach((e,k)=>{e.classList.toggle('past',k<i);e.classList.toggle('here',k===i);e.toggleAttribute('aria-current',k===i)});next.classList.remove('on');invite(false);pick=null;mine=null;asked=null;turn={from:0,to:0,v:1};look=null;if(way12)setRoad(0);$('try6').classList.add('off');$('try5').classList.add('off');$('skip').classList.toggle('off',i===0||i>13);$('lock').classList.remove('no');$('try4').classList.add('off');open(false);$('how').classList.add('off');$('codeb').classList.add('off');stage.classList.toggle('has',i in HOW);stage.classList.toggle('known',i in HOW||i===15);stage.classList.toggle('ending',i===ENDS.length-1);stage.classList.toggle('tap',i<ENDS.length-1&&!TRY.includes(i));showCount(false);$('countb').classList.add('off');$('builtb').classList.add('off');if(i!==6&&tried){tried=false;salary.value=10;setKind(1)}}
+function rest(){playing=false;if(here===6&&!tried)invite(true);if(here===7&&!mine){$('tryText').textContent='Try it: change the loan';$('try').classList.remove('off')}if(here===15)$('countb').classList.remove('off');if(here===17)$('builtb').classList.remove('off');if(here===16&&!still)tour();if(here===11)$('try5').classList.remove('off');if(here===12&&!look)$('try6').classList.remove('off');if(here===9)$('try4').classList.remove('off');if(here in HOW)$('how').classList.remove('off');if(here in CODE){placeCode();$('codeb').classList.remove('off')}const last=here===ENDS.length-1;next.firstElementChild.textContent=last?'Start again':here===16&&(phone||H>480)?'Behind the story':here===1?(touch?'Tap to go on':'Click or scroll'):'Next';next.lastElementChild.style.display=last?'none':'';next.classList.toggle('on',here>0);const on=ahead===2;ahead=0;if(on)play(here+1)}
+// Plays the piece of the film that belongs to scene i. A tap while it plays only brings this scene to its end. It never starts the next one.
 function play(i){
-  if(i>=ENDS.length||i<0)return; const me=++run; mark(i); playing=true;
+  if(i>=ENDS.length||i<0)return; const me=++run; ahead=0; mark(i); playing=true;
   if(still){T=ENDS[i];draw(T);rest();return}
-  let last=performance.now(),speed=1;
-  const f=n=>{if(me!==run)return;const dt=Math.min(.05,(n-last)/1000);last=n;speed=mix(speed,ahead?3.2:1,.2);T=Math.min(ENDS[i],T+dt*speed);draw(T);if(T<ENDS[i])requestAnimationFrame(f);else rest()};
+  let last=performance.now(),fast=0;
+  const f=n=>{if(me!==run)return;const dt=Math.min(.05,(n-last)/1000);last=n;if(ahead&&!fast)fast=Math.max(1,(ENDS[i]-T)/.3);T=Math.min(ENDS[i],T+dt*(fast||1));draw(T);if(T<ENDS[i])requestAnimationFrame(f);else rest()};
   requestAnimationFrame(f);
 }
 // Going back, or to any scene: a short blink, and the scene stands there finished.
@@ -1303,15 +1715,22 @@ function results(){
   setTimeout(()=>{if(me!==run)return;T=ENDS[14];mark(15);draw(T+.001);veil.style.transition='opacity .3s';veil.style.opacity=0;play(15)},still?0:170);
 }
 $('skip').addEventListener('click',results);$('toEnd').addEventListener('click',results);$('begin').addEventListener('click',()=>go(1));$('submit').addEventListener('click',()=>{if(here===7&&!playing)go(1)});
+// In these scenes people can try something, so a tap beside it does not leave the scene.
+const busy=()=>['why','code','plan'].some(id=>!$(id).classList.contains('off'));
+stage.addEventListener('click',e=>{
+  if(e.target.closest('button,a,input,.why,.plan,.shadeout')||busy()||(here===ENDS.length-1&&!playing))return;
+  if(!playing&&TRY.includes(here)){next.classList.remove('nudge');void next.offsetWidth;next.classList.add('nudge');return}
+  go(1)});
 function go(dir){
+  if(busy())return;
   if(dir<0)jump(here-1);
-  else if(playing)ahead=here<ENDS.length-1?1:0;
+  else if(playing)ahead=here?1:2;
   else play(here+1);
 }
 // Mouse wheel and trackpad. One push is one scene, also when the trackpad keeps gliding.
 let lastWheel=0,lastStep=0,sum=0,used=false,size0=0;
 addEventListener('wheel',e=>{
-  if(e.ctrlKey)return; e.preventDefault(); const n=performance.now(),d=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?H:1),m=Math.abs(d);
+  if(e.ctrlKey||e.target.closest&&e.target.closest('.hr9'))return; e.preventDefault(); const n=performance.now(),d=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?H:1),m=Math.abs(d);
   if(n-lastWheel>170||(used&&n-lastStep>650&&m>=size0&&m>30)){sum=0;used=false}
   lastWheel=n;size0=m;sum+=d;
   if(!used&&Math.abs(sum)>=20){used=true;lastStep=n;go(Math.sign(sum))}

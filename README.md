@@ -1,6 +1,6 @@
 # Can Loanna get her loan approved without leaving her chair?
 
-A short office story about a staff loan portal. One scroll plays one scene.
+A short office story about a staff loan portal. One tap plays one scene. Press "Look inside" to try the sample screens or read the code.
 
 - **See the story:** https://fauzanr-hub.github.io/loanna/
 - **See the sample code:** [`sample-code`](sample-code)
