@@ -8,7 +8,7 @@ const SETTINGS = {
 
   loanTypes: {
     cash: { label: 'Cash', yearlyRate: 0.08, maxMonths: 36 },
-    home: { label: 'A home', yearlyRate: 0.05, maxMonths: 180 },
+    home: { label: 'A home', yearlyRate: 0.05, maxMonths: 240 },
     car: { label: 'A car', yearlyRate: 0.06, maxMonths: 60 },
   },
 
