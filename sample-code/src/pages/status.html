@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><?!= include('pages/look') ?></head>
+<body>
+<main>
+  <h1><?= title ?></h1>
+  <label>Loan number <input id="loanNo"></label>
+  <label>Staff number <input id="staffId"></label>
+  <button id="look">Look</button>
+  <ol id="steps"></ol>
+  <p id="message" role="status"></p>
+</main>
+<script>
+  $("look").addEventListener("click", () => {
+    say("One moment…");
+    $("steps").replaceChildren();
+    ask("whereIsMyLoan", $("loanNo").value, $("staffId").value).then(({ state, steps }) => {
+      $("steps").replaceChildren(...steps.map(step => make("li", `${step.label}${step.date ? `: ${step.date}` : ""}`, { className: step.date ? "done" : "" })));
+      say(`Your loan is: ${state}.`);
+    }).catch(error => say(error.message));
+  });
+</script>
+</body>
+</html>

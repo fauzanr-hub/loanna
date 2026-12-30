@@ -1,0 +1,8 @@
+{
+  "name": "loan-portal-sample",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A sample staff loan portal: calculator, form, approval, HR desk and status page.",
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=20" }
+}

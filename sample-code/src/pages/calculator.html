@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><?!= include('pages/look') ?></head>
+<body>
+<main>
+  <h1><?= title ?></h1>
+  <label>Monthly salary <input id="salary" type="number" min="1" value="10000000"></label>
+  <label>Loan for <select id="loanType"></select></label>
+  <label>Amount <input id="amount" type="number" min="1" value="50000000"></label>
+  <label>Months to pay back <input id="months" type="number" min="1" value="24"></label>
+  <button id="check">Check</button>
+  <p id="message" role="status"></p>
+</main>
+<script>
+  ask("loanTypes").then(types => Object.entries(types).forEach(([key, type]) => {
+    $("loanType").append(make("option", type.label, { value: key }));
+  }));
+
+  $("check").addEventListener("click", () => {
+    say("One moment…");
+    ask("checkLoan", +$("salary").value, +$("amount").value, $("loanType").value, +$("months").value)
+      .then(result => say(result.safe
+        ? `Safe to borrow. You pay ${money(result.payment)} every month.`
+        : `Over the limit. The largest amount for you is ${money(result.largestAmount)}.`))
+      .catch(error => say(error.message));
+  });
+</script>
+</body>
+</html>

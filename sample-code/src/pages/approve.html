@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><?!= include('pages/look') ?></head>
+<body>
+<main data-loan="<?= loanNo ?>">
+  <h1><?= title ?></h1>
+  <div id="desk" hidden>
+    <p id="facts"></p>
+    <label>Note <textarea id="note" rows="3"></textarea></label>
+    <button data-answer="yes">Yes</button> <button data-answer="no" class="no">No</button>
+  </div>
+  <p id="message" role="status"></p>
+</main>
+<script>
+  const loanNo = document.querySelector("main").dataset.loan;
+
+  ask("loanToDecide", loanNo).then(loan => {
+    if (loan.locked) return say("Locked. This loan is not waiting for you.");
+    $("facts").textContent = `${loan.name} asks for ${money(loan.amount)} for ${loan.months} months. Loan for: ${loan.loanFor}.`
+      + (loan.firstNote ? ` Note from the first boss: ${loan.firstNote}` : "");
+    $("desk").hidden = false;
+  }).catch(error => say(error.message));
+
+  document.querySelectorAll("[data-answer]").forEach(button => button.addEventListener("click", () => {
+    $("desk").hidden = true;
+    say("Saving…");
+    ask("decide", loanNo, button.dataset.answer, $("note").value)
+      .then(() => say("Saved. Thank you."))
+      .catch(error => { say(error.message); $("desk").hidden = false; });
+  }));
+</script>
+</body>
+</html>

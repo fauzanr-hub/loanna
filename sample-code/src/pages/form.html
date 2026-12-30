@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><?!= include('pages/look') ?></head>
+<body>
+<main>
+  <h1><?= title ?></h1>
+  <form id="form"><div id="parts"></div><button>Send</button></form>
+  <p id="message" role="status"></p>
+</main>
+<script>
+  let plan = [];
+  const answers = () => Object.fromEntries(new FormData($("form")));
+  const fits = (item, now) => Object.entries(item.onlyIf || {}).every(([key, value]) => now[key] === value);
+
+  // Parts that do not fit are switched off, so they are not asked and not sent.
+  function refresh() {
+    const now = answers();
+    plan.forEach(part => {
+      const box = $(`part-${part.key}`);
+      box.hidden = box.disabled = !fits(part, now);
+      part.fields.forEach(field => {
+        const label = $(`field-${field.key}`);
+        label.hidden = label.lastElementChild.disabled = !fits(field, now);
+      });
+    });
+  }
+
+  function draw(part) {
+    const box = make("fieldset", "", { id: `part-${part.key}` });
+    box.append(make("legend", part.title));
+    part.fields.forEach(field => {
+      const label = make("label", field.label, { id: `field-${field.key}` });
+      const input = field.options ? make("select") : make("input", "", { type: field.type || "text" });
+      (field.options || []).forEach(option => input.append(make("option", option, { value: option })));
+      input.name = field.key;
+      input.required = true;
+      label.append(input);
+      box.append(label);
+    });
+    $("parts").append(box);
+  }
+
+  ask("formPlan").then(result => { plan = result; plan.forEach(draw); refresh(); }).catch(error => say(error.message));
+  $("form").addEventListener("change", refresh);
+  $("form").addEventListener("submit", event => {
+    event.preventDefault();
+    const button = $("form").querySelector("button");
+    button.disabled = true;
+    say("Sending…");
+    ask("sendForm", $("form"))
+      .then(({ loanNo }) => say(`Sent to your boss. Your loan number is ${loanNo}.`))
+      .catch(error => { say(error.message); button.disabled = false; });
+  });
+</script>
+</body>
+</html>

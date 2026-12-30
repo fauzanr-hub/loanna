@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><?!= include('pages/look') ?></head>
+<body>
+<main>
+  <h1><?= title ?></h1>
+  <div id="list"></div>
+  <p id="message" role="status"></p>
+</main>
+<script>
+  function show(loans) {
+    $("list").replaceChildren(...loans.map(loan => {
+      const card = make("fieldset");
+      const button = make("button", `Done: ${loan.nextLabel}`);
+      button.addEventListener("click", () => {
+        button.disabled = true;
+        ask("finishStep", loan.loanNo, loan.nextKey).then(show).catch(error => { say(error.message); button.disabled = false; });
+      });
+      card.append(make("legend", `${loan.name}, ${loan.loanFor}`), make("p", `${loan.loanNo}, ${money(loan.amount)}`), button);
+      return card;
+    }));
+    say(loans.length ? "" : "No loans are waiting.");
+  }
+  ask("hrList").then(show).catch(error => say(error.message));
+</script>
+</body>
+</html>
