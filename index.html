@@ -214,8 +214,25 @@ h2,h1{margin:0;font-weight:800;font-size:var(--L);line-height:1.1;letter-spacing
 .lightup .dots{transition:color .3s}.lightup.deskside .dots{color:var(--apricot)}
 /* behind the portal */
 /* a phone held sideways: only the names, no small words */
-.back.flat .app span,.back.flat .rules span{font-size:0}.back.flat .rules b,.back.flat .shared b{font-size:13px}.back.flat .app{padding:.4em .3em .5em;gap:0}.back.flat .app .f{margin:0}.back.flat .base{padding:.2em .8em}.back.flat .made{line-height:1.25}
+.plan.flat .app span,.plan.flat .rules span{font-size:0}.plan.flat .rules b,.plan.flat .shared b{font-size:13px}.plan.flat .app{padding:.4em .3em .5em;gap:0}.plan.flat .app .f{margin:0}.plan.flat .base{padding:.2em .8em}.plan.flat .made{line-height:1.25}
 .back{position:absolute;inset:0;overflow:hidden;visibility:hidden;background:#fee6d1;color:var(--brown)}
+.plan{position:absolute;inset:0;z-index:7;overflow:hidden;background:#fee6d1;color:var(--brown);transition:opacity .25s,visibility .25s}
+.ph{position:absolute;left:var(--bx);right:var(--bx);top:var(--pt);display:flex;align-items:flex-start;justify-content:space-between;gap:1em}
+.ph h3{margin:0;font:800 var(--pf)/1.15 Jakarta,"Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:-.03em;text-wrap:balance}
+.ph button{flex:none;width:44px;height:44px;padding:9px;border:3px solid var(--brown);border-radius:.6em;background:#fff;color:var(--brown);cursor:pointer}
+.ph button:hover{background:var(--apricot)}
+.four{position:absolute;display:grid;gap:var(--fg);padding:var(--fg);background:#6b4035;border:3px solid var(--brown);border-radius:12px;box-shadow:6px 7px 0 rgb(78 44 35/.15)}
+.cell>b{display:block;padding-top:calc(var(--fg)*.7);height:calc(var(--fl) + var(--fg)*.2);font:800 calc(var(--fl)*.62)/1.3 Jakarta,"Plus Jakarta Sans",system-ui,sans-serif;color:#fff;text-align:center;white-space:nowrap}
+.win{position:relative;overflow:hidden;height:var(--fh);outline:3px solid var(--brown);background:#fff}
+.in4{position:absolute;left:0;top:0;width:600px;height:862px;transform-origin:0 0}
+.in4 img,.in4 svg{position:absolute;left:0;top:0;max-width:none}.in4 svg{width:600px;height:862px;overflow:visible}
+.fly{position:absolute;left:0;top:0;height:auto;transform-origin:0 0}
+.bye{position:absolute;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.35em 1.2em;justify-items:start}
+.bye p{margin:0}.bye .q4{font:800 var(--M)/1.25 Jakarta,"Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:-.01em}
+.bye .sig{grid-column:1/-1;font-size:var(--S);line-height:1.4}.bye .sig b{font-weight:800}
+.bye a{display:flex;align-items:center;gap:.5em;padding:.45em .9em .52em;border:2.5px solid var(--brown);border-radius:.6em;background:var(--peach);color:#2f1610;font:800 var(--S)/1.3 Jakarta,"Plus Jakarta Sans",system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+.bye a:hover{background:#ef8a74}.bye a svg{width:1.05em;height:1.05em}
+.phone .bye .sig{font-size:12.5px}.phone .nt{display:none}.phone .shared .only{text-wrap:balance}.phone.lightup:not(.known) .next{bottom:22px}.phone .bye{gap:7px 12px}
 .apps{position:absolute;left:var(--bx);right:var(--bx);top:var(--by);display:grid;grid-template-columns:repeat(5,1fr);gap:0 var(--bg)}
 .app{position:relative;display:grid;justify-items:center;align-content:start;gap:.35em;padding:1em .8em 1.1em;border:3px solid var(--brown);border-radius:.8em;background:#fff;box-shadow:6px 7px 0 rgb(78 44 35/.15);font-size:var(--bs);line-height:1.35;text-align:center}
 .app .f{display:flex;margin-bottom:.3em}
@@ -491,8 +508,8 @@ button:focus-visible{outline:3px solid var(--peach);outline-offset:2px;border-ra
 .phone .count.shown{opacity:1!important;visibility:inherit}.count .only b{display:block}
 .countb{display:none}.phone .countb{display:flex;left:16px;bottom:21px}
 /* behind the portal: names only */
-.phone .app span,.phone .shared .long1{display:none}.phone .shared .only{display:inline}
-.phone .app{order:1;grid-template-columns:auto 1fr;padding-block:.45em;font-size:calc(var(--bs)*1.08)}.phone .app .f{grid-row:1}.phone .app b{align-self:center}
+.phone .shared .long1,.small .app span{display:none}.phone .shared .only{display:inline}
+.phone .app{order:1;padding-block:.5em}.small .app .f{grid-row:1}.small .app b{align-self:center}
 .phone .shared{order:2;margin:.1em 0 clamp(10px,2.4vh,22px);background:var(--apricot)}
 .phone .app:first-child{order:3}.phone .app:first-child b::after{content:" (works on its own)";font-weight:500;font-size:.88em}
 .phone .made{font-size:13px}
@@ -617,9 +634,9 @@ button:focus-visible{outline:3px solid var(--peach);outline-offset:2px;border-ra
     <button class="how countb off" id="countb" aria-expanded="false" aria-controls="count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>How we counted</button>
   </div>
   <div class="back" id="back">
-    <div class="apps" id="apps"><div class="app"><div class="f"><i style="background-image:url(img/faceL.webp)"></i></div><b>Calculator</b><span>Shows how much she can borrow</span></div><div class="app"><div class="f"><i style="background-image:url(img/faceL.webp)"></i></div><b>Loan form</b><span>Saves her answers, <br>finds both bosses</span></div><div class="app"><div class="f"><i style="background-image:url(img/face1.webp)"></i><i style="background-image:url(img/face2.webp)"></i></div><b>Approval page</b><span>Opens only for the right boss</span></div><div class="app"><div class="f"><i style="background-image:url(img/faceH.webp)"></i></div><b>HR page</b><span>Moves the loan through seven steps</span></div><div class="app"><div class="f"><i style="background-image:url(img/faceL.webp)"></i></div><b>Status page</b><span>Shows which steps are done</span></div><div class="pipe"></div><div class="pipe"></div><div class="pipe"></div><div class="pipe"></div><div class="pipe"></div>
-      <div class="base rules"><span><b>Loan rules</b>The company’s limits</span></div><div class="base shared"><img src="img/folder.webp" alt=""><span><b>One shared record</b><span class="long1">Written once. Used by all four pages.</span><span class="only">Written once. The four pages above use it.</span></span></div></div>
-    <p class="made" id="made"><b>Designed and built by Fauzan Rachmansyah</b><br>HC Data Analyst. Built with Google Apps Script and Google Sheets.<br>Loanna and her loan are examples. The results are real.</p>
+    <div class="four" id="four" role="img" aria-label="Four rooms. Loanna, her two bosses and HR sit at their desks. All four screens show her loan folder."><div class="cell"><div class="win"><div class="in4"><img src="img/four.webp" alt="" style="left:0px"><svg viewBox="0 0 600 862"><path d="M500.2 422.9L568.3 433.7L540.0 522.2L475.6 499.7z" fill="#E2725B" stroke="#4E2C23" stroke-width="3" stroke-linejoin="round"/><path d="M498.3 464.7L525.1 448.8L540.5 475.4M504.5 461.6L495.7 489.0L526.9 498.7L536.3 469.3M506.3 492.3L511.0 477.5L520.2 480.0L515.4 495.1" fill="none" stroke="#3a1a12" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg></div></div><b>Loanna</b></div><div class="cell"><div class="win"><div class="in4"><img src="img/four.webp" alt="" style="left:-600px"><svg viewBox="0 0 600 862"><path d="M474.9 422.9L546.9 433.7L518.0 521.3L450.6 499.7z" fill="#E2725B" stroke="#4E2C23" stroke-width="3" stroke-linejoin="round"/><path d="M473.7 464.9L501.7 449.0L518.1 475.4M480.2 461.8L471.5 489.1L504.1 498.4L513.6 469.3M482.6 492.3L487.3 477.6L496.9 480.0L492.1 495.0" fill="none" stroke="#3a1a12" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg></div></div><b>Her boss</b></div><div class="cell"><div class="win"><div class="in4"><img src="img/four.webp" alt="" style="left:-1200px"><svg viewBox="0 0 600 862"><path d="M438.2 422.9L511.5 433.2L482.6 523.0L413.6 499.7z" fill="#E2725B" stroke="#4E2C23" stroke-width="3" stroke-linejoin="round"/><path d="M436.9 464.7L465.2 448.7L482.2 475.5M443.5 461.6L434.7 489.1L468.0 499.0L477.6 469.3M445.9 492.5L450.7 477.6L460.5 480.2L455.6 495.4" fill="none" stroke="#3a1a12" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg></div></div><b>Her boss’s boss</b></div><div class="cell"><div class="win"><div class="in4"><img src="img/four.webp" alt="" style="left:-1800px"><svg viewBox="0 0 600 862"><path d="M403.8 422.0L481.0 431.5L453.6 520.0L379.5 499.3z" fill="#E2725B" stroke="#4E2C23" stroke-width="3" stroke-linejoin="round"/><path d="M403.6 463.7L433.3 447.4L451.9 473.4M410.6 460.5L401.9 488.1L437.7 496.9L446.9 467.4M414.1 491.1L418.7 476.2L429.2 478.5L424.5 493.7" fill="none" stroke="#3a1a12" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg></div></div><b>HR</b></div><img class="fly" id="fly" src="img/folder.webp" alt=""></div>
+    <div class="bye" id="bye"><p class="q4">What still needs a walk at your office?</p><a href="https://www.linkedin.com/in/fauzanrachmansyah/" target="_blank" rel="noopener">Fauzan on LinkedIn<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L18 6M9 5h10v10"/></svg></a>
+      <p class="sig"><b><span class="nt">Designed and built</span><span class="only">Built</span> by Fauzan Rachmansyah</b>, HC Data Analyst<br>Loanna and her loan are examples. The results are real.</p></div>
   </div>
   <div class="cover" id="cover">
     <div class="skirt" id="skirt"></div><div class="floor0" id="floor0"><svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path d="M60 40H330M420 26H640M720 52H980M180 92H520M640 104H900M20 142H260M400 158H760" /></svg></div>
@@ -646,11 +663,17 @@ button:focus-visible{outline:3px solid var(--peach);outline-offset:2px;border-ra
     <div class="b"><h2>So she knows where her loan is.</h2><p>One page shows every finished step. No more asking around.</p></div>
     <div class="b"><h2>Both bosses said yes. She never left her chair.</h2><p>Some papers still need a real signature. But nobody walks a form from door to door.</p></div>
     <div class="b"><h2>But Loanna is not the only one.</h2><p>These are real numbers from the real portal.</p></div>
-    <div class="b"><h2>Which process at your office still needs a walk?</h2><p>Behind this one are five small web pages. Four of them share one record.</p></div>
+    <div class="b"><h2>Now they all see the same loan.</h2><p>Nobody carries it. Nobody has to ask where it is.</p></div>
   </div>
   <button class="how off" id="how" aria-expanded="false" aria-controls="why"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>Why it matters</button>
   <button class="how codeb off" id="codeb" aria-expanded="false" aria-controls="code" aria-label="See the code"><svg viewBox="0 0 34 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L2 12l7 8M25 4l7 8-7 8M20 3l-6 18"/></svg><span class="full">See the code</span><span class="only">Code</span></button>
+  <button class="how off" id="builtb" aria-expanded="false" aria-controls="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>How it is built</button>
   <div class="shadeout off" id="shadeout"></div>
+  <div class="plan off" id="plan" role="dialog" aria-labelledby="planT"><div class="ph" id="ph"><h3 id="planT">Five small web pages. Four share one record.</h3><button id="shut4" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button></div>
+    <div class="apps" id="apps"><div class="app"><div class="f"><i style="background-image:url(img/faceL.webp)"></i></div><b>Calculator</b><span>Shows how much she can borrow</span></div><div class="app"><div class="f"><i style="background-image:url(img/faceL.webp)"></i></div><b>Loan form</b><span>Saves her answers, <br>finds both bosses</span></div><div class="app"><div class="f"><i style="background-image:url(img/face1.webp)"></i><i style="background-image:url(img/face2.webp)"></i></div><b>Approval page</b><span>Opens only for the right boss</span></div><div class="app"><div class="f"><i style="background-image:url(img/faceH.webp)"></i></div><b>HR page</b><span>Moves the loan through seven steps</span></div><div class="app"><div class="f"><i style="background-image:url(img/faceL.webp)"></i></div><b>Status page</b><span>Shows which steps are done</span></div><div class="pipe"></div><div class="pipe"></div><div class="pipe"></div><div class="pipe"></div><div class="pipe"></div>
+      <div class="base rules"><span><b>Loan rules</b>The company’s limits</span></div><div class="base shared"><img src="img/folder.webp" alt=""><span><b>One shared record</b><span class="long1">Written once. Used by all four pages.</span><span class="only">Written once. The four pages above use it.</span></span></div></div>
+    <p class="made" id="made">Built with Google Apps Script and Google Sheets.</p>
+  </div>
   <div class="why code off" id="code" role="dialog" aria-labelledby="codeT"><header><span id="codeT"></span><button id="shut2" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button></header>
     <div class="two"><div class="ask3"><p id="codeQ"></p><div class="who" id="who3"></div><p class="said" id="said" role="status"></p><p class="why3" id="codeW"></p></div>
     <div class="src"><small id="codeF"></small><ol id="codeL"></ol><div class="more3"><a id="repo" href="https://github.com/fauzanr-hub/loanna/tree/main/sample-code" target="_blank" rel="noopener">See the full code on GitHub<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L18 6M9 5h10v10"/></svg></a></div></div></div>
@@ -672,7 +695,7 @@ const pop=(t,a,b)=>{t=clamp((t-a)/(b-a));return t<=0?0:1+2.2*Math.pow(t-1,3)+1.2
 
 // The whole story is one film. Each scene plays its own piece of it and then waits.
 // LONG says how many seconds each scene takes. ENDS are the moments where they stop.
-const LONG=[2.2,2.4,2.6,4.9,3,3.5,5.2,5,4.3,5.5,3.5,4.4,4.1,3,4.6,3.2];
+const LONG=[2.2,2.4,2.6,4.9,3,3.5,5.2,5,4.3,5.5,3.5,4.4,4.1,3,4.6,4.2];
 const ENDS=LONG.map((_,i)=>+LONG.slice(0,i+1).reduce((a,b)=>a+b).toFixed(2)),from=i=>i?ENDS[i-1]:0;
 // Most pictures were drawn on an older clock. This gives, for each scene, the time on that clock.
 const CLOCK=[u=>0,u=>Math.max(0,u-.7),u=>1.6+u,u=>3.9+u*6.1/4.9,u=>10+u,u=>13+u*1.8/3.5,u=>14.8+u*5.7/5.2,u=>20.5+Math.min(u,1),u=>21.5+u*3.1/4.3,u=>24.6+u,u=>30.1+u,u=>33.6,u=>33.6+u,u=>37.7+Math.min(u,2.6),u=>40.3,u=>40.8+u];
@@ -985,13 +1008,15 @@ function placeCover(edge){
   SHEETS.forEach((e,i)=>{at(e,{left:tip-wide-[.2,.62,1.12][i]*k,top:foot-[.05,.17,.03][i]*k,width:.17*k,height:.1275*k});e.style.display=phone?'none':''});
   if(phone)at(go,{left:x,top:foot+(H-foot-go.offsetHeight)*.45});else at(go,{left:x,top:end+Math.max(8,Math.min(H*.035,(base-.075*k-end-go.offsetHeight)*.45))});
 }
-const apps=[...document.querySelectorAll('.app')],pipes=[...document.querySelectorAll('.pipe')];
+const four={at:[[0,0],[0,0],[0,0],[0,0]],z:60,on:[...document.querySelectorAll('.in4 svg')]};
 function drawBack(t){
   const l=ease(t,40.85,41.7),e=$('back'); e.style.visibility=l>0?'visible':'hidden'; if(!l)return;
   e.style.clipPath=`inset(0 ${100-100*l}% 0 0)`;
-  const up=(x,a)=>{const v=pop(t,a,a+.4);x.style.opacity=clamp(v*2);x.style.transform=`translateY(${(1-v)*26}px)`};
-  apps.forEach((x,i)=>up(x,41.5+i*.17)); pipes.forEach((x,i)=>x.style.transform=`scaleY(${ease(t,42.4+i*.05,42.75+i*.05)})`);
-  up(document.querySelector('.rules'),42.6);up(document.querySelector('.shared'),42.75);up($('made'),43.3);
+  // her folder goes from screen to screen, and stays on every one of them
+  const at=after(15,1.1,1.55)+after(15,1.7,2.15)+after(15,2.3,2.75),out=after(15,.75,1.05),gone=after(15,2.75,2.95),f=Math.min(2,Math.floor(at)),q=at-f,A=four.at[f],B=four.at[f+1],h=Math.sin(Math.PI*q),z=four.z,k=mix(.55,1,Math.max(h,.12))*out;
+  const w=z*(1-gone*.6)*k;$('fly').style.opacity=S===15&&U>.75&&gone<1?1-gone:0;$('fly').style.width=z+'px';$('fly').style.transform=`translate(${mix(A[0],B[0],q)-w/2}px,${mix(A[1],B[1],q)-h*z*.8-w*.62}px) scale(${Math.max(w/z,.001)})`;
+  four.on.forEach((e,i)=>e.style.opacity=i?clamp((at-i+.06)/.06):clamp(out*2));
+  const y=after(15,3,3.5);$('bye').style.opacity=y;$('bye').style.transform=`translateY(${(1-y)*18}px)`;
 }
 // Everything that has to be measured again when the window changes.
 function placeMore(){
@@ -1039,11 +1064,20 @@ function placeMore(){
   {const dx=hx+hw*.504,dy=hy+hh*.975,a=hw*.12,x0=-20,L=x=>x.toFixed(0);
    $('land').innerHTML=`<path d="M0 ${L(gy-H*.03)}Q${L(W*.3)} ${L(gy-H*.1)} ${L(W*.62)} ${L(gy-H*.015)}T${W} ${L(gy-H*.04)}V${H}H0z" fill="#fee9d6"/><path d="M0 ${L(gy+H*.035)}Q${L(W*.4)} ${L(gy-H*.035)} ${W} ${L(gy+H*.01)}V${H}H0z" fill="#fed0a8"/><path d="M${L(dx-a)} ${L(dy)}C${L(dx-a*1.2)} ${L(mix(dy,foot,.7))} ${L(mix(x0,dx,.5))} ${L(mix(dy,foot,.55))} ${L(x0)} ${L(foot-H*.045)}L${L(x0)} ${L(foot+H*.03)}C${L(mix(x0,dx,.6))} ${L(foot+H*.03)} ${L(dx+a*1.3)} ${L(foot)} ${L(dx+a)} ${L(dy)}z" fill="#fff7ef" class="lane"/><path d="M0 ${L(foot-H*.075)}Q${L(W*.5)} ${L(foot-H*.115)} ${W} ${L(foot-H*.085)}V${L(foot-H*(phone?.01:.045))}Q${L(W*.5)} ${L(foot-H*(phone?.02:.06))} 0 ${L(foot-H*(phone?0:.045))}z" fill="#fff7ef" class="lane" opacity="0"${phone?' stroke="none"':""}/>`}
   // behind the portal
-  const b=$('back'),bt=head(15); set(b,'--bx',phone?16:edge);set(b,'--bg',phone?0:W*.014);set(b,'--mb',phone?86:W<1500?54:H*.035);
+  {const f=$('four'),y=$('bye'),g=phone?6:clamp(W*.006,6,11),fl=phone?20:clamp(H*.036,17,32),MID=[[521.0, 469.6], [497.6, 469.4], [461.5, 469.7], [429.5, 468.2]];
+   y.style.left=(phone?16:edge)+'px';y.style.right=(phone?16:edge)+'px';y.style.bottom=(phone?70:H<480?42:W<1500?56:H*.04)+'px';y.querySelector('.sig').style.display=!phone&&H<480?'none':'';
+   const top=head(15)+(phone?10:clamp(H*.03,10,26)),room=H-parseFloat(y.style.bottom)-y.offsetHeight-(phone?12:clamp(H*.03,10,26))-top,cols=phone?2:4,rows=phone?2:1,wide=(phone?W-32:W-2*edge)-6,see=phone?540:600,off=phone?60:0;
+   let cw=(wide-g*(cols+1))/cols,fh=(room-6-g*(rows+1))/rows-fl-g*.2,z=cw/see;if(!phone&&fh<640*z){z=fh/640;cw=see*z}fh=Math.min(fh,862*z);
+   const up=fh/z>=640?862-fh/z:phone?clamp(862-fh/z,0,212):862-fh/z;
+   set(f,'--fg',g);set(f,'--fl',fl);set(f,'--fh',fh);f.style.gridTemplateColumns=`repeat(${cols},${cw}px)`;f.style.left=(phone?(W-f.offsetWidth)/2:edge)+'px';f.style.top=top+Math.max(0,(room-f.offsetHeight)/2)+'px';
+   f.querySelectorAll('.in4').forEach((e,i)=>{e.style.transform=`translate(${-off*z}px,${-up*z}px) scale(${z})`;const c=e.parentNode;four.at[i]=[c.offsetLeft+c.parentNode.offsetLeft*(c.offsetParent===f?0:1)+(MID[i][0]-off)*z,c.offsetTop+(c.offsetParent===f?0:c.parentNode.offsetTop)+(MID[i][1]-up)*z]});four.z=135*z}
+  // how it is built
+  const b=$('plan');set(b,'--bx',phone?16:edge);set(b,'--bg',phone?0:W*.014);set(b,'--mb',phone?18:clamp(H*.045,10,44));set(b,'--pt',phone?20:Math.max(12,H*.055));set(b,'--pf',phone?clamp(H*.032,20,34):clamp(Math.min(W*.031,H*.062),22,60));const bt=$('ph').offsetTop+$('ph').offsetHeight;
   const flat=!phone&&H<480;b.classList.toggle('flat',flat);
-  for(const k of[1,.86,.72,.6,.5]){set(b,'--by',bt+(phone?H*.018:H*.07)*k);set(b,'--bs',phone?clamp(H*.0155*k,12.5,19):clamp(Math.min(W*.0118,H*.022),13,21));set(b,'--bf',phone?clamp(H*.041*k,24,56):clamp(Math.min(H*.125,W*.066)*k,40,110));set(b,'--bp',H*.06*k);set(b,'--bh2',clamp(H*.115*k,50,120));
+  for(const k of[1.25,1.1,1,.86,.72,.6,.5]){set(b,'--by',bt+(phone?H*.018:H*.07)*k);set(b,'--bs',phone?clamp(H*.0155*k,12.5,19):clamp(Math.min(W*.0118,H*.022),13,21));set(b,'--bf',phone?clamp(H*.041*k,24,56):clamp(Math.min(H*.125,W*.066)*k,40,110));set(b,'--bp',H*.06*k);set(b,'--bh2',clamp(H*.115*k,50,120));
     if(flat){set(b,'--by',bt+4);set(b,'--bf',30);set(b,'--bp',10);set(b,'--bh2',32);set(b,'--bs',13)}
     if($('apps').offsetTop+$('apps').offsetHeight<$('made').offsetTop-8)break}
+  {const m=$('made'),a=$('apps'),slack=m.offsetTop-a.offsetTop-a.offsetHeight-12;if(slack>0&&!flat){set(b,'--by',a.offsetTop+slack*(phone?.12:.36));set(b,'--mb',parseFloat(b.style.getPropertyValue('--mb'))+slack*(phone?.6:.4))}}
 }
 // A fixed monthly payment, and a limit of 35% of the salary. The interest rate is only an example.
 const RATE=.05/12,MONTHS=240,CAP=.35;
@@ -1101,7 +1135,7 @@ function openCode(on){
 $('codeb').addEventListener('click',()=>openCode(true));$('shut2').addEventListener('click',()=>{openCode(false);$('codeb').focus({preventScroll:true})});
 function placeCode(){
   if(!(here in CODE))return;const b=$('codeb');b.style.right='auto';
-  if(!(here in HOW)){b.style.left='auto';b.style.right=Math.max(16,W*.022)+'px';b.style.top=(phone?25:Math.max(12,H*.019))+'px';b.style.bottom='auto';b.style.translate='none';return}
+  if(!(here in HOW)){b.style.left='auto';b.style.right=Math.max(16,W*.022)+'px';b.style.top=(phone?25:Math.max(12,H*.019))+'px';b.style.bottom='auto';b.style.translate='none';const h=$('builtb');if(phone){h.style.left='16px';h.style.bottom='21px';h.style.right=h.style.top='auto';b.style.right=b.style.top='auto';b.style.left=22+h.offsetWidth+'px';b.style.bottom='21px'}else{h.style.left=h.style.bottom='auto';h.style.top=b.style.top;h.style.right=parseFloat(b.style.right)+b.offsetWidth+10+'px'}return}
   const low=!phone&&here!==9||!phone&&$('lid').getBoundingClientRect().bottom-stage.getBoundingClientRect().top+50>H-Math.max(50,H*.09);
   if(low){b.style.left=$('how').offsetLeft+$('how').offsetWidth+10+'px';b.style.top=$('how').offsetTop+'px';b.style.bottom='auto';b.style.translate='none'}
   else if(phone){b.style.left=$('how').offsetLeft+$('how').offsetWidth+6+'px';b.style.top='auto';b.style.bottom='21px';b.style.translate='none'}
@@ -1109,7 +1143,10 @@ function placeCode(){
 }
 function placeWhy(){for(const w of[$('why'),$('code')])sizeWhy(w)}
 function sizeWhy(w){const f=phone?clamp(H*.0162,12,19):clamp(Math.min(W*.0118,H*.0215),13,20);w.style.setProperty('--ws',f+'px');w.style.setProperty('--ww',(phone?560:Math.min(W*.8,H*1.42))+'px');w.style.setProperty('--wp',(phone?clamp(H*.105,62,130):clamp(H*.27,150,290))+'px')}
+function plan(on){$('plan').classList.toggle('off',!on);$('builtb').setAttribute('aria-expanded',on);if(on)$('shut4').focus({preventScroll:true})}
+$('builtb').addEventListener('click',()=>plan(true));$('shut4').addEventListener('click',()=>{plan(false);$('builtb').focus({preventScroll:true})});
 function open(on){
+  plan(false);
   const w=$('why');
   if(on){const [title,...q]=HOW[here];$('whyT').textContent=title;
     $('comic').innerHTML=q.slice(0,3).map(([p,i,text],k)=>{const [f,z,x,y,dim]=PIC[p];return `<li><div class="pic${dim?' dim':''}"><i data-r="${z}" style="width:${z}%;left:${x}%;top:${y}%;height:400%;background-image:url(img/${f}.webp);background-size:100% auto"></i>${icon(i)}</div><div class="t"><small>${['What it does','What gets easier','Why people care'][k]}</small><b>${text}</b></div></li>`}).join('');
@@ -1130,8 +1167,8 @@ $('dots').innerHTML=ENDS.map((_,i)=>`<li><button aria-label="Scene ${i+1}"></but
 const dots=[...$('dots').querySelectorAll('button')];
 function showCount(on){$('count').classList.toggle('shown',on);$('countb').setAttribute('aria-expanded',on)}
 $('countb').addEventListener('click',()=>showCount($('countb').getAttribute('aria-expanded')!=='true'));
-function mark(i){here=i;placeHow();words.forEach((e,k)=>e.classList.toggle('on',k===i));dots.forEach((e,k)=>{e.classList.toggle('past',k<i);e.classList.toggle('here',k===i);e.toggleAttribute('aria-current',k===i)});next.classList.remove('on');invite(false);pick=null;mine=null;asked=null;$('try5').classList.add('off');$('skip').classList.toggle('off',i===0||i>13);$('lock').classList.remove('no');$('try4').classList.add('off');open(false);$('how').classList.add('off');$('codeb').classList.add('off');stage.classList.toggle('has',i in HOW);stage.classList.toggle('known',i>2&&i<ENDS.length-1);showCount(false);$('countb').classList.add('off');if(i!==6&&tried){tried=false;salary.value=10}}
-function rest(){playing=false;if(here===6&&!tried)invite(true);if(here===7&&!mine){$('tryText').textContent='Try it: change her answers';$('try').classList.remove('off')}if(here===14)$('countb').classList.remove('off');if(here===11)$('try5').classList.remove('off');if(here===9)$('try4').classList.remove('off');if(here in HOW)$('how').classList.remove('off');if(here in CODE){placeCode();$('codeb').classList.remove('off')}const last=here===ENDS.length-1;next.firstElementChild.textContent=last?'Start again':touch?'Swipe up':'Scroll';next.lastElementChild.style.display=last?'none':'';next.classList.toggle('on',here>0);if(ahead){ahead=0;play(here+1)}}
+function mark(i){here=i;placeHow();words.forEach((e,k)=>e.classList.toggle('on',k===i));dots.forEach((e,k)=>{e.classList.toggle('past',k<i);e.classList.toggle('here',k===i);e.toggleAttribute('aria-current',k===i)});next.classList.remove('on');invite(false);pick=null;mine=null;asked=null;$('try5').classList.add('off');$('skip').classList.toggle('off',i===0||i>13);$('lock').classList.remove('no');$('try4').classList.add('off');open(false);$('how').classList.add('off');$('codeb').classList.add('off');stage.classList.toggle('has',i in HOW);stage.classList.toggle('known',i>2&&i<ENDS.length-1);showCount(false);$('countb').classList.add('off');$('builtb').classList.add('off');if(i!==6&&tried){tried=false;salary.value=10}}
+function rest(){playing=false;if(here===6&&!tried)invite(true);if(here===7&&!mine){$('tryText').textContent='Try it: change her answers';$('try').classList.remove('off')}if(here===14)$('countb').classList.remove('off');if(here===15)$('builtb').classList.remove('off');if(here===11)$('try5').classList.remove('off');if(here===9)$('try4').classList.remove('off');if(here in HOW)$('how').classList.remove('off');if(here in CODE){placeCode();$('codeb').classList.remove('off')}const last=here===ENDS.length-1;next.firstElementChild.textContent=last?'Start again':touch?'Swipe up':'Scroll';next.lastElementChild.style.display=last?'none':'';next.classList.toggle('on',here>0);if(ahead){ahead=0;play(here+1)}}
 // Plays the piece of the film that belongs to scene i. A second scroll plays the rest of it faster, so nothing is skipped.
 function play(i){
   if(i>=ENDS.length||i<0)return; const me=++run; mark(i); playing=true;
