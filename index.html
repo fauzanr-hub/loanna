@@ -300,7 +300,7 @@ h2,h1{margin:0;font-weight:800;font-size:var(--L);line-height:1.1;letter-spacing
 @media (prefers-reduced-motion:reduce){.cover.near .roll img{animation:none}}
 .cover h1{color:#2f1610;font-size:var(--cl);line-height:1.03;letter-spacing:-.035em;margin:0;white-space:nowrap;padding:.1em .1em .16em 0;text-wrap:nowrap}
 .cover h1 em{font-style:normal;color:#fff}
-.m,.phone .d{display:none}.phone .m{display:inline}
+.m{display:none}
 .cover .btns{display:flex;align-items:center;flex-wrap:wrap;gap:.4em 1.3em}
 .cover button{display:flex;align-items:center;gap:.55em;font:800 var(--M)/1.2 Jakarta,"Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;border:0;background:none;color:#2f1610;padding:.6em 0}
 .cover .main{padding:.72em 1.35em .8em;border-radius:.6em;background:var(--brown);color:#fff}
@@ -439,10 +439,54 @@ button:focus-visible{outline:3px solid var(--peach);outline-offset:2px;border-ra
 .phone .how{padding:.3em .8em .36em .6em}
 @media(max-aspect-ratio:3/2){.stage:not(.phone) .say{top:4.5%}}
 .phone{--L:clamp(1.6rem,min(8.6vw,4.6vh),3.4rem);--M:clamp(.95rem,min(2.6vw,2.1vh),1.5rem)}
-.tight .say{top:44px}.tight .skip{top:7px;padding:.2em .7em .26em .5em}
+.tight .say{top:46px}
 .tight .say>div:nth-child(15) p,.tight .say>div:nth-child(16) p{display:none}
 .tight .app{padding:.14em .8em}.tight .apps{gap:4px}.tight .shared{padding:.3em .9em}
 .tight .parts{grid-auto-rows:4em;height:8.4em}.tag{text-wrap:balance}
+/* ---------- A calm phone: one picture, few buttons ---------- */
+/* where we are in the story: small bars at the top, as in phone stories */
+.phone .dots{left:14px;right:14px;top:8px;bottom:auto;translate:none;gap:4px}
+.phone .dots li{flex:1}.phone .dots button{width:100%;height:16px;display:grid;align-items:start}
+.phone .dots button::before,.phone .dots .here::before{width:100%;height:4px;margin:0;border:0;border-radius:2px;background:currentColor;opacity:.22;scale:1}
+.phone .dots .past::before,.phone .dots .here::before{opacity:1}
+.phone.deskside .dots{color:var(--brown)}
+.phone .skip,.phone.lightup .skip{top:19px;right:14px;padding:.25em 0 .3em .6em;border:0;background:none}
+.phone .say{top:52px}.phone .say h2{text-wrap:balance}
+/* the way on: words at first, later only the arrow */
+.phone .next,.phone.has .next{left:auto;right:16px;bottom:16px;translate:none}
+.phone.known .next{width:46px;height:46px;padding:0;justify-content:center;border-radius:50%;border:2.5px solid currentColor}
+.phone.lightup.known .next{background:#fff}
+.phone.known .next span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.phone.known .next svg{width:15px;height:22px}
+.phone .how{height:36px;padding:0 .8em 0 .6em}.phone .how.codeb{padding-inline:.6em}
+/* the card is only as high as what it shows */
+.phone .card[data-show="6"] .panes>:not(.calc,.menu),.phone .card[data-show="7"] .panes>:not(.ask2,.calc),.phone .card[data-show="12"] .panes>:not(.track){display:none}
+.phone .card:not([data-show="6"]) .answer{display:none}
+.phone .answer{position:static;translate:none;margin:0 1.05em 1.05em;border:0;border-radius:.5em;background:var(--apricot);box-shadow:none;text-align:center}
+.phone .bar{margin-bottom:1.35em}.phone .calc{padding-bottom:.6em}
+.phone .card[data-show="6"] .try{display:none}
+/* the record: four questions in two rows, a hand on one of them */
+.phone .asks2{display:grid;grid-template-columns:1fr 1fr;gap:.5em}.phone .asks2 button{padding:.55em .3em .6em}
+.phone .asks2 .try{position:absolute;left:auto;right:.35em;top:3.3em;padding:0;border:0;background:none}.phone .asks2 .try span{display:none}.phone .asks2 .try svg{width:29px;height:33px}
+.phone .asks2 .reply{grid-column:1/-1;text-align:center;margin-top:.35em}
+/* the record reads like a receipt: what on the left, when on the right */
+.phone .line.hers>div>span{flex:1;display:flex;justify-content:space-between;align-items:center;gap:.6em;white-space:nowrap}.phone .line.hers .only{display:none}.phone .line.hers>div{padding-block:.5em}.phone .line.hers .face{width:2em;height:2em}.phone .line.hers>div>.ic{width:2em;height:2em}
+.phone .line.hers .seven+*{display:none}.phone .card.over .answer{background:var(--peach)}
+/* the results: four signs; how it was counted waits behind a button */
+.phone .tags,.phone .board em{display:none}
+.phone .count{padding:.9em 1em 1em;border:3px solid var(--brown);border-radius:.8em;background:#fff;color:var(--brown);box-shadow:5px 6px 0 rgb(78 44 35/.17);font-size:max(13.5px,var(--gs));line-height:1.45;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.phone .count.shown{opacity:1!important;visibility:inherit}.count .only b{display:block}
+.countb{display:none}.phone .countb{display:flex;left:16px;bottom:21px}
+/* behind the portal: names only */
+.phone .app span,.phone .shared .long1{display:none}.phone .shared .only{display:inline}
+.phone .app{order:1;grid-template-columns:auto 1fr;padding-block:.45em;font-size:calc(var(--bs)*1.08)}.phone .app .f{grid-row:1}.phone .app b{align-self:center}
+.phone .shared{order:2;margin:.1em 0 clamp(10px,2.4vh,22px);background:var(--apricot)}
+.phone .app:first-child{order:3}.phone .app:first-child b::after{content:" (works on its own)";font-weight:500;font-size:.88em}
+.phone .made{font-size:13px}
+/* short phones */
+.small .line.hers>div{padding-block:.3em!important}
+.small .app{padding-block:.18em!important}.small .shared{margin-bottom:7px;padding-block:.2em}.small .shared img{width:32px}.small .made{font-size:12px;line-height:1.3}
+.small .lid svg{height:calc(var(--p)*.13)}.small .lid{font-size:11.5px}
 @media(prefers-reduced-motion:reduce){.hands,.next svg,.wave,.steam,.no{animation:none}.say>div,.say>.on{transition:none}}
 </style>
 </head>
@@ -555,12 +599,13 @@ button:focus-visible{outline:3px solid var(--peach);outline-offset:2px;border-ra
     <div class="under" id="under"></div><img class="happy" id="happy" src="img/loanna-happy.webp" alt="Loanna smiles. She holds a house key in one hand and her loan folder in the other.">
     <div class="yes a"><i style="background-image:url(img/face1.webp)"></i><span>Her boss</span><div class="slot">Yes?<b>Approved</b></div></div><div class="yes a"><i style="background-image:url(img/face2.webp)"></i><span>Her boss’s boss</span><div class="slot">Yes?<b>Approved</b></div></div>
     <div class="sign"><div class="pole"></div><div class="board"><svg viewBox="0 0 100 100" aria-hidden="true" stroke="#4E2C23" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="45" fill="#fff" stroke-width="5"/><path class="wedge" d="M50 50V13A37 37 0 0 1 50 87z" fill="#E2725B" stroke-width="3.500"/><path d="M50 10v6M90 50h-6M50 90v-6M10 50h6" stroke-width="5"/><path d="M50 50V22" stroke-width="5.500"/><circle cx="50" cy="50" r="4" fill="#4E2C23"/></svg><small class="ev">Every</small><b data-ev="Every ">30 minutes</b><span>someone checks how much they can borrow.</span></div></div><div class="sign"><div class="pole"></div><div class="board"><svg viewBox="0 0 178 100" aria-hidden="true" stroke="#4E2C23" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><defs><clipPath id="fc"><circle cx="50" cy="50" r="42"/></clipPath></defs><g transform="translate(0 0)"><circle cx="50" cy="50" r="45" fill="#FFDAB9"/><image href="img/face1.webp" x="8" y="8" width="84" height="84" clip-path="url(#fc)"/><circle cx="50" cy="50" r="45" fill="none"/><circle cx="80" cy="80" r="16" fill="#E2725B" stroke-width="4"/><path d="M73 81l5 5 9-11" fill="none"/></g><g transform="translate(78 0)"><circle cx="50" cy="50" r="45" fill="#FFDAB9"/><image href="img/face2.webp" x="8" y="8" width="84" height="84" clip-path="url(#fc)"/><circle cx="50" cy="50" r="45" fill="none"/><circle cx="80" cy="80" r="16" fill="#E2725B" stroke-width="4"/><path d="M73 81l5 5 9-11" fill="none"/></g></svg><small></small><b>1 working day</b><span>is all each boss usually needs to decide.</span></div><div class="tags"><div class="tag"><b>6 in 10 loans</b><svg viewBox="0 0 200 18" aria-hidden="true"><circle cx="10" cy="9" r="7" fill="#4E2C23" stroke="#4E2C23" stroke-width="2.500"/><circle cx="30" cy="9" r="7" fill="#4E2C23" stroke="#4E2C23" stroke-width="2.500"/><circle cx="50" cy="9" r="7" fill="#4E2C23" stroke="#4E2C23" stroke-width="2.500"/><circle cx="70" cy="9" r="7" fill="#4E2C23" stroke="#4E2C23" stroke-width="2.500"/><circle cx="90" cy="9" r="7" fill="#4E2C23" stroke="#4E2C23" stroke-width="2.500"/><circle cx="110" cy="9" r="7" fill="#4E2C23" stroke="#4E2C23" stroke-width="2.500"/><circle cx="130" cy="9" r="7" fill="#fff" stroke="#4E2C23" stroke-width="2.500"/><circle cx="150" cy="9" r="7" fill="#fff" stroke="#4E2C23" stroke-width="2.500"/><circle cx="170" cy="9" r="7" fill="#fff" stroke="#4E2C23" stroke-width="2.500"/><circle cx="190" cy="9" r="7" fill="#fff" stroke="#4E2C23" stroke-width="2.500"/></svg>both say yes within one working week</div><div class="tag"><b>1 in 10 loans</b><svg viewBox="0 0 200 18" aria-hidden="true"><circle cx="10" cy="9" r="7" fill="#4E2C23" stroke="#4E2C23" stroke-width="2.500"/><circle cx="30" cy="9" r="7" fill="#fff" stroke="#4E2C23" stroke-width="2.500"/><circle cx="50" cy="9" r="7" fill="#fff" stroke="#4E2C23" stroke-width="2.500"/><circle cx="70" cy="9" r="7" fill="#fff" stroke="#4E2C23" stroke-width="2.500"/><circle cx="90" cy="9" r="7" fill="#fff" stroke="#4E2C23" stroke-width="2.500"/><circle cx="110" cy="9" r="7" fill="#fff" stroke="#4E2C23" stroke-width="2.500"/><circle cx="130" cy="9" r="7" fill="#fff" stroke="#4E2C23" stroke-width="2.500"/><circle cx="150" cy="9" r="7" fill="#fff" stroke="#4E2C23" stroke-width="2.500"/><circle cx="170" cy="9" r="7" fill="#fff" stroke="#4E2C23" stroke-width="2.500"/><circle cx="190" cy="9" r="7" fill="#fff" stroke="#4E2C23" stroke-width="2.500"/></svg>both say yes on the same day</div></div></div><div class="sign"><div class="pole"></div><div class="board"><svg viewBox="0 0 100 100" aria-hidden="true" stroke="#4E2C23" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="45" fill="#fff" stroke-width="5"/><path class="wedge" d="M50 50V13A37 37 0 0 1 87 50z" fill="#E2725B" stroke-width="3.500"/><path d="M50 10v6M90 50h-6M50 90v-6M10 50h6" stroke-width="5"/><path d="M50 50V22" stroke-width="5.500"/><circle cx="50" cy="50" r="4" fill="#4E2C23"/></svg><small class="ev">Every</small><b data-ev="Every ">15 minutes</b><span>someone opens the portal instead of asking HR.</span></div></div><div class="sign"><div class="pole"></div><div class="board"><svg viewBox="0 0 264 98" aria-hidden="true" stroke="#4E2C23" stroke-width="4.500" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(0 0)"><rect x="3" y="14" width="44" height="72" rx="6" fill="#fff"/><circle cx="25" cy="42" r="8" fill="#FFDAB9"/><path d="M25 25v3M25 56v3M8 42h3M39 42h3M13 30l2 2M35 52l2 2M37 30l-2 2M15 52l-2 2" stroke-width="3"/><path d="M12 73h26" stroke-width="4"/></g><g transform="translate(52 0)"><rect x="3" y="14" width="44" height="72" rx="6" fill="#fff"/><circle cx="25" cy="42" r="8" fill="#FFDAB9"/><path d="M25 25v3M25 56v3M8 42h3M39 42h3M13 30l2 2M35 52l2 2M37 30l-2 2M15 52l-2 2" stroke-width="3"/><path d="M12 73h26" stroke-width="4"/></g><g transform="translate(104 0)"><rect x="3" y="14" width="44" height="72" rx="6" fill="#fff"/><circle cx="25" cy="42" r="8" fill="#FFDAB9"/><path d="M25 25v3M25 56v3M8 42h3M39 42h3M13 30l2 2M35 52l2 2M37 30l-2 2M15 52l-2 2" stroke-width="3"/><path d="M12 73h26" stroke-width="4"/></g><g transform="translate(156 0)"><rect x="3" y="14" width="44" height="72" rx="6" fill="#fff"/><circle cx="25" cy="42" r="8" fill="#FFDAB9"/><path d="M25 25v3M25 56v3M8 42h3M39 42h3M13 30l2 2M35 52l2 2M37 30l-2 2M15 52l-2 2" stroke-width="3"/><path d="M12 73h26" stroke-width="4"/></g><g transform="translate(208 0)"><rect x="3" y="6" width="50" height="86" rx="6" fill="#4E2C23"/><path d="M37 52a14 14 0 1 1-13-22 11 11 0 0 0 13 22z" fill="#FFDAB9" stroke="none"/><path d="M38 26v.1M16 60v.1M42 64v.1" stroke="#FFDAB9" stroke-width="4"/><path d="M13 78h30" stroke="#E2725B" stroke-width="4"/></g></svg><small></small><b>1 in 5 visits</b><span>happen when the office is closed.</span><em>HR goes home. The portal stays open.</em></div></div>
-    <p class="count" id="count">Averages in office hours, Monday to Friday, 8:00 to 17:00. “15 minutes” counts the calculator and status page together.</p>
+    <p class="count" id="count">Averages in office hours, Monday to Friday, 8:00 to 17:00. “15 minutes” counts the calculator and status page together.<span class="only"><br><b>How fast do bosses say yes?</b>6 in 10 loans get both yeses within one working week. 1 in 10 get them on the same day.</span></p>
+    <button class="how countb off" id="countb" aria-expanded="false" aria-controls="count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>How we counted</button>
   </div>
   <div class="back" id="back">
     <div class="apps" id="apps"><div class="app"><div class="f"><i style="background-image:url(img/faceL.webp)"></i></div><b>Calculator</b><span>Shows how much she can borrow</span></div><div class="app"><div class="f"><i style="background-image:url(img/faceL.webp)"></i></div><b>Loan form</b><span>Saves her answers, <br>finds both bosses</span></div><div class="app"><div class="f"><i style="background-image:url(img/face1.webp)"></i><i style="background-image:url(img/face2.webp)"></i></div><b>Approval page</b><span>Opens only for the right boss</span></div><div class="app"><div class="f"><i style="background-image:url(img/faceH.webp)"></i></div><b>HR page</b><span>Moves the loan through seven steps</span></div><div class="app"><div class="f"><i style="background-image:url(img/faceL.webp)"></i></div><b>Status page</b><span>Shows which steps are done</span></div><div class="pipe"></div><div class="pipe"></div><div class="pipe"></div><div class="pipe"></div><div class="pipe"></div>
-      <div class="base rules"><span><b>Loan rules</b>The company’s limits</span></div><div class="base shared"><img src="img/folder.webp" alt=""><span><b>One shared record</b>Written once. Used by all four pages.</span></div></div>
-    <p class="made" id="made"><b>Designed and built by Fauzan Rachmansyah</b><br>HC Data Analyst. Built with Google Apps Script and Google Sheets.<br>Loanna and the interest rate are examples. The other numbers are real.</p>
+      <div class="base rules"><span><b>Loan rules</b>The company’s limits</span></div><div class="base shared"><img src="img/folder.webp" alt=""><span><b>One shared record</b><span class="long1">Written once. Used by all four pages.</span><span class="only">Written once. The four pages above use it.</span></span></div></div>
+    <p class="made" id="made"><b>Designed and built by Fauzan Rachmansyah</b><br>HC Data Analyst. Built with Google Apps Script and Google Sheets.<br>Loanna and her loan are examples. The results are real.</p>
   </div>
   <div class="cover" id="cover">
     <div class="skirt" id="skirt"></div><div class="floor0" id="floor0"><svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path d="M60 40H330M420 26H640M720 52H980M180 92H520M640 104H900M20 142H260M400 158H760" /></svg></div>
@@ -632,7 +677,7 @@ for(const n of[1,2])$('sig'+n).innerHTML=`<path d="M14 8h136l46 44v170H14z" fill
 
 const words=[...$('say').children];
 let W,H,phone,base,T=0;
-function size(){W=stage.clientWidth;H=stage.clientHeight;phone=W/H<1;stage.classList.toggle('phone',phone);stage.classList.toggle('tight',phone&&H<=760);base=phone?H*.74/1530:Math.max(W/2720,H/1530)}
+function size(){W=stage.clientWidth;H=stage.clientHeight;phone=W/H<1;stage.classList.toggle('phone',phone);stage.classList.toggle('tight',phone&&H<=760);stage.classList.toggle('small',phone&&H<700);base=phone?H*.74/1530:Math.max(W/2720,H/1530)}
 const tall=foot=>995-1.355*(1478-foot);          // smaller when further away
 const step=(t,a,b,n)=>n+[0,1,2,1][Math.floor((t-a)/(b-a)*11)%4];
 const pose=t=>t<4.25?'print':t<4.85?'sign':t<6.35?step(t,4.85,6.35,'a'):t<7.4?'a1':t<9?step(t,7.4,9,'b'):t<10.35?'b1':'free';
@@ -648,12 +693,12 @@ function drawDark(){
   // 1: at home, in the evening
   wipeOut(ROOM.box,S===1?0:S===2?ease(U,0,.85):1);
   if(S===1||S===2){ROOM.in.style.transform=frame(1620,1100,{z:mix(1.16,1,S>1?1:ease(U,.1,2.3)),x:950,y:950});
-    const k=(phone?.6:.86)*bump(1,1.15,1.65);show($('think1'),k>0?1:0,(phone?868:895)-418*k,(phone?505:500)-382*k,k)}
+    const k=(phone?.6:.86)*bump(1,1.15,1.65);show($('think1'),k>0?1:0,(phone?842:895)-418*k,(phone?470:500)-382*k,k)}
   // 2: everybody waits for the same man
   wipeOut(LINE.box,S===2?0:S===3?ease(U,0,.85):1);LINE.box.style.visibility=S===2||(S===3&&U<.85)?'visible':'hidden';
   if(S===2||S===3){
-    const s=phone?H*.8/1530:base,u=S>2?1:ease(U,.75,2.25),x0=phone?1080:Math.max(330,2720-W/s+190),x1=2020,f0=phone?1420:1455,Z=mix(1.05,1,S>2?1:ease(U,0,2)),k0=s*(phone?1:Z),P=phone?1:clamp(Math.pow(H/W/.5625,1.6),.72,1);
-    const ox=phone?mix(Math.min(0,W*.3-x0*s),W-2720*s,u):W-2720*k0,oy=phone?H-1530*s:clamp(H*.93-1478*k0,H-1530*k0,0);
+    const s=phone?W/1600:base,u=S>2?1:ease(U,.6,2.1),x0=phone?1275:Math.max(330,2720-W/s+190),x1=2020,f0=phone?1420:1455,Z=mix(1.05,1,S>2?1:ease(U,0,2)),k0=s*(phone?mix(1.6,1,u):Z),P=phone?1:clamp(Math.pow(H/W/.5625,1.6),.72,1);
+    const ox=phone?mix(W*.45-x0*k0,W-2690*s,u):W-2720*k0,oy=phone?H-1530*k0:clamp(H*.93-1478*k0,H-1530*k0,0);
     LINE.in.style.transform=`translate(${ox}px,${oy}px) scale(${k0})`;
     queue.forEach((e,i)=>{const v=i/5,q=1-Math.pow(1-v,1.22),x=mix(x0,x1,q),foot=mix(f0,1172,q),h=tall(foot)*P,g=e.lastElementChild,k=h*[1,1.05,.96,1.04,1.06,.97][i]/(i?[0,791,771,792,817,774][i]:1000);
       e.style.transform=`translate(${x}px,${foot}px)`;e.firstElementChild.style.transform=`scale(${h/1150})`;g.style.transformOrigin='0 0';g.style.transform=`scale(${k}) translate(-50%,-99%)`;
@@ -737,18 +782,18 @@ function place(){
   const say=words[7],p=say.lastElementChild,edge=phone?16:Math.max(24,W*.05);
   stage.style.setProperty('--c',(phone?clamp(H*.0162,12.5,20):clamp(Math.min(W*.0125,H*.0235),14,24))+'px');
   const cw=phone?Math.min(W-32,560):Math.min(W*.4,H*.72); stage.style.setProperty('--cw',cw+'px');
-  const h=card.offsetHeight,head=i=>$('say').offsetTop+words[i].offsetHeight,under=Math.max(head(6),head(7),head(12));
+  const high=n=>{card.dataset.show=n;return card.offsetHeight},h7=high(7),h12=high(12),h6=high(6),h=phone?h7:h6,head=i=>$('say').offsetTop+words[i].offsetHeight,under=Math.max(head(6),head(7),head(12));
   const x=phone?(W-cw)/2:W-cw-Math.max(edge,W*.07),y=phone?under+(H<=760?20:30):Math.max(H*.1,(H-h)*.42);
   card.style.left=x+'px';
-  const f0=H*(phone?.88:.92),s=phone?Math.max(W*1.3/2720,Math.min(base,(f0-y-h-34)/1000)):base,foot=H*(phone?.88:.92),oy=phone?foot-1478*s:Math.min(0,Math.max(foot-1478*s,H-1530*s)),ox=phone?clamp(W*.40-470*s,W-2720*s,0):0;
+  const f0=H*(phone?.88:.92),s=phone?Math.max(W*1.3/2720,Math.min(base,(f0-y-h12-34)/1000)):base,foot=H*(phone?.88:.92),oy=phone?foot-1478*s:Math.min(0,Math.max(foot-1478*s,H-1530*s)),ox=phone?clamp(W*.40-470*s,W-2720*s,0):0;
   const tight2=!phone&&x<ox+1370*s,y2=tight2?78:y;
   // in scenes 6 and 7 the card is the screen of her laptop
   const y6=phone?y:Math.max(H*.12,(H-h)*.52),y7=phone?y:Math.max(66,(H-h)*.24);
   spot={s,ox,oy,h,cw,x,y:y2,y6,y7,low:phone||tight2}; stage.style.setProperty('--tw',1060*s-Math.max(24,W*.05)-26+'px'); stage.style.setProperty('--n1',15/s+'px');
-  {const R=H-y-h,k=phone?Math.max(W/2150,R/1250):cw/788,X=phone?W/2-1130*k:x-1395*k,Y=phone?H-1530*k:y6+h-975*k;$('p6').firstElementChild.style.transform=`translate(${X}px,${Y}px) scale(${k})`}
-  {const B=phone?13:17,k=(cw+2*B)*.95/805,X=x+cw/2-1024*k,Y=y7+h+B+7-864*k,[i,g]=$('p7').children;g.style.transform=`translate(${X}px,${Y}px) scale(${k})`;i.style.transform=`translate(${X+150*k}px,${Y+632*k}px) scale(${k})`}
+  {const R=H-y-h6-14,k=phone?Math.max(W/2150,R/1180):cw/788,X=phone?W/2-1130*k:x-1395*k,Y=phone?H-1530*k:y6+h-975*k;$('p6').firstElementChild.style.transform=`translate(${X}px,${Y}px) scale(${k})`}
+  {const B=phone?13:17,k=(cw+2*B)*.95/805,X=x+cw/2-1024*k,Y=y7+h7+B+7-864*k,[i,g]=$('p7').children;g.style.transform=`translate(${X}px,${Y}px) scale(${k})`;i.style.transform=`translate(${X+150*k}px,${Y+632*k}px) scale(${k})`}
   // with her tea: as big as there is room for, under the words or under the card
-  {const b=phone?y+h+16:head(12)+58,k=clamp((oy+1478*s-b)/(985*s),.5,1),q=document.querySelector('.her');q.style.transformOrigin='40px 976px';q.style.transform=`scale(${k})`;const lx=54+(FROM[0]-54)*k,ly=1456+(FROM[1]-1456)*k;
+  {const b=phone?y+h12+20:head(12)+58,k=clamp((oy+1478*s-b)/(985*s),.5,1),q=document.querySelector('.her');q.style.transformOrigin='40px 976px';q.style.transform=`scale(${k})`;const lx=54+(FROM[0]-54)*k,ly=1456+(FROM[1]-1456)*k;
    card.style.setProperty('--tx',ox+lx*s-x+'px');card.style.setProperty('--ty',oy+ly*s-y2+'px');$('p6').parentNode.querySelector('.floor').style.width=760*k+'px'}
   placeMore(); holdHand();
 }
@@ -756,7 +801,7 @@ function drawBright(t){
   let {s,ox,oy}=spot;
   if(S===8||S===9){const a=cam.a,b=cam.b,k=S===9?ease(t,24.6,25.4):0;s=a.s*Math.pow(b.s/a.s,k);ox=mix(a.x,b.x,k)-1230*s;oy=mix(a.y,b.y,k)-760*s;const dx=ox+1230*s,dy=oy+760*s;spot.door={l:clamp(dx-125*s,0,W),r:clamp(W-dx-120*s,0,W),t:clamp(dy-470*s,0,H),b:clamp(H-dy-400*s,0,H)}}      // the machine, and then through the first door
   wipeOut($('p6'),S===6||(S===7&&U<.8)?0:1); wipeIn($('p7'),S===7?ease(U,0,.75):0); if(S===8)wipeOut($('p7'),ease(U,.55,1.25));
-  stage.classList.toggle('lap',S>5&&S<9&&!(phone&&S===6)); stage.classList.toggle('above',phone&&S===6); card.style.top=(S>11?spot.y:S<7?spot.y6:mix(spot.y6,spot.y7,after(7,.05,.75)))+'px';
+  stage.classList.toggle('lap',S>5&&S<9&&!(phone&&S===6)); stage.classList.toggle('above',phone&&S===6); card.dataset.show=S>11?12:S>6?7:6;card.style.top=(S>11?spot.y:S<7?spot.y6:mix(spot.y6,spot.y7,after(7,.05,.75)))+'px';
   document.querySelector('.her').style.visibility=document.querySelector('.floor').style.visibility=S===12||S===13?'visible':'hidden'; $('mach').style.visibility=$('mailed').style.visibility=S===8||S===9?'visible':'hidden';
   const hr=t>=26.5&&t<34.12; if(hr){const m=ease(t,30.1,31);s=desk.s;ox=desk.ox+(1-m)*W*.03;oy=desk.oy;}
   document.querySelector('.calm').style.visibility=$('steam').style.visibility=hr?'visible':'hidden'; const go89=S===8||S===9;$('name1').style.fontSize=go89?cam.f+'px':'max(46px,var(--n1))';$('name1').style.top=go89?cam.n+'px':spot.low?Math.max(phone?648:508,(spot.y+spot.h+24-spot.oy)/spot.s)+'px':'508px';$('name1').style.opacity=hr||(phone&&t>34)?0:1; $('name2').style.cssText=hr?'left:2096px;top:592px;font-size:24px':'left:2120px;top:592px'; $('name2').style.opacity=phone&&t>34.1?0:1;
@@ -780,7 +825,7 @@ function drawBright(t){
   // HR: the form arrives complete
   const u=hr?ease(t,31,32.2):0,p=hop2(u); unroll($('way2'),u*(1-ease(t,32.3,32.55)));
   $('form3').style.visibility=hr&&t>30.6&&u<.995?'visible':'hidden'; $('form3').style.transform=`translate(${p.x}px,${p.y}px) rotate(${8*Math.sin(2*Math.PI*u)}deg) scale(${.62*pop(t,30.6,30.95)*(1-.75*ease(u,.86,1))}) translate(-50%,-50%)`;
-  const o=hr?pop(t,32.2,32.6):0,O=phone?1.12:Math.min(.94,(678-(58-desk.oy)/desk.s)/176); show($('got'),clamp(o),phone?2694-320*O:2534-160*O,phone?668-176*O:502,O*Math.max(o,.01)); $('got').style.transformOrigin='50% 100%';
+  const o=hr?pop(t,32.2,32.6):0,O=phone?1.02:Math.min(.94,(678-(58-desk.oy)/desk.s)/176); show($('got'),clamp(o),phone?2700-320*O:2534-160*O,phone?632-176*O:502,O*Math.max(o,.01)); $('got').style.transformOrigin='50% 100%';
   [...$('got').querySelectorAll('.ln')].forEach((e,i)=>e.style.opacity=ease(t,32.6+i*.08,32.75+i*.08));
   // a page turns, and we are back at Loanna's desk
   const w=clamp((t-33.65)/.95); $('page').style.visibility=w>0&&w<1?'visible':'hidden'; $('page').style.transform=`translateX(${w<.5?-101*(1-ease(w,0,.46)):101*ease(w,.54,1)}%)`;
@@ -845,12 +890,12 @@ function placeSigns(edge,top){
   // where she and the house move to when the four signs come
   const count=$('count'),gn=phone?clamp(H*.0135,11,15):clamp(W*.0095,12,15);set('--gn',gn);
   if(phone){
-    const k=(H*.2)/y.lh,hk=.62;y.go={her:{x:0,y:H*.845-y.foot,k},home:{x:0,y:H*.775-y.gy,k:hk}};
-    count.style.cssText+=`left:16px;right:16px;bottom:${76}px;text-align:center`;const ch=count.offsetHeight;
-    const low=H-76-ch-8,t0=top+(H<=760?10:16),her=clamp(H*.1,54,110),free=low-t0-her-3*8,u=free/5.05;set('--gw',H<=760?46:clamp(Math.min(W*.19,u*.8),46,130));
-    set('--gs',clamp(H*.0152,11.5,18));set('--gb',clamp(u*.3,18,34));set('--gi',clamp(u*.66,34,84));
-    const kw=Math.min(W-32,560),x=(W-kw)/2;let q=t0;y.go.her={x:x-y.lx,y:low-y.foot,k:her*(H<=760?.95:1.2)/y.lh};y.go.home={x:0,y:low-y.gy-H*.02,k:her*1.15/y.hh};
-    signs.forEach((e,i)=>{const h=u*[1,1.95,1,1.1][i];at(e,x,q,kw,h);e.style.setProperty('--ph',i===3?her+'px':'20px');const b=e.querySelector('.board'),g=e.querySelector('.tags');b.style.height=g?h-g.offsetHeight-2+'px':'100%';const p=e.querySelector('.pole');p.style.top='50%';p.style.height=i===3?h*.5+her*.8+'px':h*.5+20+'px';q+=h+8});
+    // four signs, and under them Loanna and her house with room around them
+    count.style.cssText+=`left:16px;right:16px;bottom:70px;text-align:left`;
+    const low=H-72,t0=top+(H<=760?14:20),gap=10,u=clamp((low-t0-3*gap)*.155,56,110),her=low-t0-4*u-3*gap-6;
+    set('--gw',clamp(u*.8,46,96));set('--gs',clamp(H*.0172,12.5,19));set('--gb',clamp(u*.33,20,36));set('--gi',clamp(u*.72,38,84));
+    const kw=Math.min(W-32,560),x=(W-kw)/2;let q=t0;y.go={her:{x:x+W*.05-y.lx,y:low-y.foot,k:her*.92/y.lh},home:{x:0,y:low-y.gy-H*.012,k:her*.9/y.hh}};
+    signs.forEach((e,i)=>{at(e,x,q,kw,u);const p=e.querySelector('.pole');e.querySelector('.board').style.height='100%';p.style.top='50%';p.style.height=i===3?u*.5+her*.86+'px':u*.5+20+'px';q+=u+gap});
   }else{
     const ground=H*.875,hers=Math.min(H*.44,W*.27),lw=hers*.403,x0=edge+lw+W*.018,x1=W-edge,gap=W*.014,sw=(x1-x0-3*gap)/4;
     y.go={her:{x:edge-y.lx,y:ground-y.foot,k:hers/y.lh},home:{x:W*.55,y:0,k:1}};
@@ -906,14 +951,14 @@ function drawCover(){
 }
 function placeCover(edge){
   const at=(e,o)=>{e=typeof e==='string'?$(e):e;for(const k in o)e.style[k]=o[k]===''?'':o[k]+'px'},w=$('coverWords'),go=$('start0'),low=H<=760,x=phone?Math.max(22,W*.06):edge+W*.005;
-  cover.style.setProperty('--cl',(phone?Math.min(W*.114,H*(low?.061:.066),84):Math.min(H*.105,W*.056))+'px');
-  const top=phone?H*(low?.03:.055):H*.06;at(w,{left:x,top});
-  const end=top+w.offsetHeight,foot=H*(phone?(low?.765:.8):.925),k=phone?Math.min(W*.76,foot-end-4):Math.min(H*.62,W*.36),wide=k*1483/1680,dw=.66*k,d=dw/330;
+  cover.style.setProperty('--cl',(phone?Math.min(W*.107,H*.062,84):Math.min(H*.105,W*.056))+'px');
+  const top=phone?H*(low?.035:.055):H*.06;at(w,{left:x,top});
+  const end=top+w.offsetHeight,foot=H*(phone?(low?.765:.8):.925),k=phone?Math.min(W*.8,(foot-end-6)/1.36):Math.min(H*.62,W*.36),wide=k*1483/1680,dw=.66*k,d=dw/330;
   const door=phone?Math.max(W*.69,wide*.98-.04*k):W-Math.max(24,W*.045)-dw,tip=door+30*d-.012*k,base=foot-(phone?.13:.19)*k,hy=foot-.79*k;
   front={k,x:tip-wide};
   at('roll',{left:tip-wide,top:foot-k,width:wide,height:k});
   at('door0',{left:door,top:hy-380*d,width:dw,height:800*d});$('door0').style.height=dw*800/330+'px';
-  {const y1=(base-hy)/d+380,y0=phone?-1800:-40,m=236;$('dA').setAttribute('d',`M0 ${y0}H330V${y1}H0z`);$('dB').setAttribute('d',`M30 ${y0+30}H300V${y1}H30z`);$('dC').setAttribute('d',`M62 ${y0+64}H268V${m}H62z`+`M62 500H268V${y1-56}H62z`)}
+  {const y1=(base-hy)/d+380,y0=phone?380-(hy-end-6)/d:-40,m=phone?Math.max(y0+90,236):236;$('dA').setAttribute('d',`M0 ${y0}H330V${y1}H0z`);$('dB').setAttribute('d',`M30 ${y0+30}H300V${y1}H30z`);$('dC').setAttribute('d',`M62 ${y0+64}H268V${m}H62z`+`M62 500H268V${y1-56}H62z`)}
   at('plate0',{left:phone?(door+W)/2:door+dw/2,top:hy-(phone?.26:.33)*k});$('plate0').style.fontSize=(phone?Math.min(.075*k,(W-door)*.155):.072*k)+'px';
   at('skirt',{top:base-.075*k,height:.075*k});at('floor0',{top:base});$('floor0').firstElementChild.style.height=phone?.34*k+'px':'';$('track0').style.borderWidth=.014*k+'px 0';
   at('track0',{left:0,top:foot-.075*k,width:tip-wide+.42*k,height:.052*k});
@@ -930,11 +975,11 @@ function drawBack(t){
 }
 // Everything that has to be measured again when the window changes.
 function placeMore(){
-  const set=(e,k,v)=>e.style.setProperty(k,v+'px'),edge=phone?24:Math.max(24,W*.05),room=$('room'),head=i=>$('say').offsetTop+words[i].offsetHeight;
+  const N8=500,UP=430,MX=1130,MY=14,set=(e,k,v)=>e.style.setProperty(k,v+'px'),edge=phone?24:Math.max(24,W*.05),room=$('room'),head=i=>$('say').offsetTop+words[i].offsetHeight;
   // scene 8 is the same walk as in scene 3, now in the light. Then the first door, at the moment we walk through it
   {const foot=H*(phone?.86:.92),s8=phone?Math.min(W/1190,(foot-head(8)-14)/1290):base,oy=phone?foot-1478*s8:clamp(foot-1478*s8,H-1530*s8,0),x8=phone?W-1405*s8:0;
    const s9=phone?W/600:s8*1.7,b={s:s9,x:clamp(W*(phone?.55:.5),W-1490*s9,1230*s9),y:phone?H*.52:Math.min(H*.5,760*s9)},K=phone?1.02*Math.max(1,.3/s8):clamp(.82*.53/s8,.8,1.15);
-   cam={a:{s:s8,x:x8+1230*s8,y:oy+760*s8},b,f:Math.max(30,(phone?16:17)/s8),n:phone?560:508,k:phone?1.15:1.05,up:phone?620:clamp(800-(head(8)+66-oy)/s8,10,120),h:phone?1:clamp((1470-(head(8)+62-oy)/s8)/984,.62,.92),m:phone?[1385-330*K,Math.max(235,(head(8)+8-oy)/s8),K]:[1425,560,K]};strip($('way'),hop);
+   cam={a:{s:s8,x:x8+1230*s8,y:oy+760*s8},b,f:Math.max(30,(phone?16:17)/s8),n:phone?N8:508,k:phone?1.15:1.05,up:phone?UP:clamp(800-(head(8)+66-oy)/s8,10,120),h:phone?1:clamp((1470-(head(8)+62-oy)/s8)/984,.62,.92),m:phone?[MX-330*K,Math.max((head(8)+MY-oy)/s8,N8-95-200*K),K]:[1425,560,K]};strip($('way'),hop);
    spot.door={l:Math.max(0,b.x-125*s9),r:Math.max(0,W-b.x-120*s9),t:Math.max(0,b.y-470*s9),b:Math.max(0,H-b.y-400*s9)}}
   // HR
   {const foot=H*(phone?.86:.92),s=phone?Math.min(W/760,H/1100,(foot-head(10)-8)/850):Math.min(W/(W/H<1.5?1240:1360),H/690);desk={s,ox:W-2720*s,oy:phone?foot-1140*s:Math.min(0,Math.max(foot-1132*s,H-1530*s))};
@@ -958,7 +1003,7 @@ function placeMore(){
   const at=(e,l,t,w,h)=>{e.style.left=l+'px';e.style.top=t+'px';if(w)e.style.width=w+'px';if(h)e.style.height=h+'px'};
   const top=head(13)+(phone?32:20),foot=H*(phone?.865:.93),gy=H*(phone?.74:.74);
   for(const i of[11,13,14,15])words[i].style.width=phone?'':Math.min(W*(i===13?.72:.66),W-2*edge)+'px';
-  const lh=phone?Math.min(H*.36,foot-top-H*.12):Math.min(foot-top-8,H*.64),lw=lh*.403,hw=phone?W*.5:Math.min(H*.62,W*.34),hh=hw*480/520,hx=W-hw-(phone?14:edge*.7),hy=gy-hh*(454/480)+H*.02,lx=phone?20:edge+W*.02;
+  const under13=head(13)+18+116,lh=phone?Math.min(H*.36,foot-under13):Math.min(foot-top-8,H*.64),lw=lh*.403,hw=phone?Math.min(W*.5,(gy+H*.02-under13+6)*520/454):Math.min(H*.62,W*.34),hh=hw*480/520,hx=W-hw-(phone?14:edge*.7),hy=gy-hh*(454/480)+H*.02,lx=phone?20:edge+W*.02;
   at($('happy'),lx,foot-lh,lw,lh);at($('under'),lx-lw*.02,foot-lh*.035,lw*1.05,lh*.06);at($('house'),hx,hy,hw,hh);
   yard={sun:hw*.72,lx,lw,lh,foot,hx,hw,hh,hy,gy};set($('out'),'--sun',yard.sun);at($('sun'),hx-hw*.12,hy-hh*.12);
   placeSigns(edge,head(14));placeData(edge,head(11));placeCover(edge);placeWhy();
@@ -1027,10 +1072,10 @@ function openCode(on){
 $('codeb').addEventListener('click',()=>openCode(true));$('shut2').addEventListener('click',()=>{openCode(false);$('codeb').focus({preventScroll:true})});
 function placeCode(){
   if(!(here in CODE))return;const b=$('codeb');b.style.right='auto';
-  if(!(here in HOW)){b.style.left='auto';b.style.right=Math.max(16,W*.022)+'px';b.style.top=Math.max(12,H*.019)+'px';b.style.bottom='auto';b.style.translate='none';return}
+  if(!(here in HOW)){b.style.left='auto';b.style.right=Math.max(16,W*.022)+'px';b.style.top=(phone?25:Math.max(12,H*.019))+'px';b.style.bottom='auto';b.style.translate='none';return}
   const low=!phone&&here!==9||!phone&&$('lid').getBoundingClientRect().bottom-stage.getBoundingClientRect().top+50>H-Math.max(50,H*.09);
   if(low){b.style.left=$('how').offsetLeft+$('how').offsetWidth+10+'px';b.style.top=$('how').offsetTop+'px';b.style.bottom='auto';b.style.translate='none'}
-  else if(phone){b.style.left=$('how').offsetLeft+$('how').offsetWidth+6+'px';b.style.top='auto';b.style.bottom='38px';b.style.translate='none'}
+  else if(phone){b.style.left=$('how').offsetLeft+$('how').offsetWidth+6+'px';b.style.top='auto';b.style.bottom='21px';b.style.translate='none'}
   else{const r=$('lid').getBoundingClientRect(),q=stage.getBoundingClientRect();b.style.left=(r.left+r.right)/2-q.left+'px';b.style.bottom='auto';b.style.top=r.bottom-q.top+Math.max(10,H*.02)+'px';b.style.translate='-50% 0'}
 }
 function placeWhy(){for(const w of[$('why'),$('code')])sizeWhy(w)}
@@ -1045,7 +1090,7 @@ function open(on){
 }
 $('shut').addEventListener('click',()=>{open(false);$('how').focus()});$('shadeout').addEventListener('click',()=>open(false));
 function placeHow(){
-  if(!(here in HOW))return; const h=$('how'); if(phone){h.style.left='16px';h.style.top='auto';h.style.bottom='38px'}
+  if(!(here in HOW))return; const h=$('how'); if(phone){h.style.left='16px';h.style.top='auto';h.style.bottom='21px'}
   else{h.style.left=(here===10?parseFloat(words[10].style.marginLeft)+W*.54:Math.max(24,W*.05))+'px';h.style.bottom='auto';h.style.top=$('say').offsetTop+words[here].offsetTop+words[here].offsetHeight+12+'px'}
 }
 $('how').addEventListener('click',()=>open($('how').getAttribute('aria-expanded')!=='true'));
@@ -1054,8 +1099,10 @@ let here=-1,playing=false,ahead=0,run=0;
 const next=$('next'),veil=$('veil');
 $('dots').innerHTML=ENDS.map((_,i)=>`<li><button aria-label="Scene ${i+1}"></button></li>`).join('');
 const dots=[...$('dots').querySelectorAll('button')];
-function mark(i){here=i;placeHow();words.forEach((e,k)=>e.classList.toggle('on',k===i));dots.forEach((e,k)=>{e.classList.toggle('past',k<i);e.classList.toggle('here',k===i);e.toggleAttribute('aria-current',k===i)});next.classList.remove('on');invite(false);pick=null;mine=null;asked=null;$('try5').classList.add('off');$('skip').classList.toggle('off',i===0||i>13);$('lock').classList.remove('no');$('try4').classList.add('off');open(false);$('how').classList.add('off');$('codeb').classList.add('off');stage.classList.toggle('has',i in HOW);if(i!==6&&tried){tried=false;salary.value=10}}
-function rest(){playing=false;if(here===6&&!tried)invite(true);if(here===7&&!mine){$('tryText').textContent='Try it: change her answers';$('try').classList.remove('off')}if(here===11)$('try5').classList.remove('off');if(here===9)$('try4').classList.remove('off');if(here in HOW)$('how').classList.remove('off');if(here in CODE){placeCode();$('codeb').classList.remove('off')}const last=here===ENDS.length-1;next.firstElementChild.textContent=last?'Start again':touch?'Swipe up':'Scroll';next.lastElementChild.style.display=last?'none':'';next.classList.toggle('on',here>0);if(ahead){ahead=0;play(here+1)}}
+function showCount(on){$('count').classList.toggle('shown',on);$('countb').setAttribute('aria-expanded',on)}
+$('countb').addEventListener('click',()=>showCount($('countb').getAttribute('aria-expanded')!=='true'));
+function mark(i){here=i;placeHow();words.forEach((e,k)=>e.classList.toggle('on',k===i));dots.forEach((e,k)=>{e.classList.toggle('past',k<i);e.classList.toggle('here',k===i);e.toggleAttribute('aria-current',k===i)});next.classList.remove('on');invite(false);pick=null;mine=null;asked=null;$('try5').classList.add('off');$('skip').classList.toggle('off',i===0||i>13);$('lock').classList.remove('no');$('try4').classList.add('off');open(false);$('how').classList.add('off');$('codeb').classList.add('off');stage.classList.toggle('has',i in HOW);stage.classList.toggle('known',i>2&&i<ENDS.length-1);showCount(false);$('countb').classList.add('off');if(i!==6&&tried){tried=false;salary.value=10}}
+function rest(){playing=false;if(here===6&&!tried)invite(true);if(here===7&&!mine){$('tryText').textContent='Try it: change her answers';$('try').classList.remove('off')}if(here===14)$('countb').classList.remove('off');if(here===11)$('try5').classList.remove('off');if(here===9)$('try4').classList.remove('off');if(here in HOW)$('how').classList.remove('off');if(here in CODE){placeCode();$('codeb').classList.remove('off')}const last=here===ENDS.length-1;next.firstElementChild.textContent=last?'Start again':touch?'Swipe up':'Scroll';next.lastElementChild.style.display=last?'none':'';next.classList.toggle('on',here>0);if(ahead){ahead=0;play(here+1)}}
 // Plays the piece of the film that belongs to scene i. A second scroll plays the rest of it faster, so nothing is skipped.
 function play(i){
   if(i>=ENDS.length||i<0)return; const me=++run; mark(i); playing=true;

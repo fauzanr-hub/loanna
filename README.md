@@ -13,7 +13,7 @@ A short office story about a staff loan portal. One scroll plays one scene.
 
 ## What is real and what is not
 
-- Loanna and the interest rate in the calculator are examples.
+- Loanna, her loan and the interest rate are examples. The results are real.
 - The code shown in the story is sample code. The company's own code stays private.
 
 Designed and built by Fauzan Rachmansyah.
